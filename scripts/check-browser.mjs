@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile, readdir, stat, mkdir } from "node:fs/promises";
+import { readFile, readdir, stat, mkdir, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { extname, join, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { allExperiments, visibleExperiments } from "../src/data/experiments.mjs";
 
@@ -12,6 +13,20 @@ const mime = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/jav
 const experimentPaths = new Set(allExperiments.map(item => item.link));
 let server;
 let browser;
+async function checkRingControlPlacement(page) {
+    const layout = await page.locator(".demo-controls").evaluate((toolbar) => {
+        toolbar.scrollIntoView({ block: "start", behavior: "instant" });
+        const play = toolbar.querySelector("#play-btn").getBoundingClientRect();
+        const diagram = document.querySelector("#circle-svg").getBoundingClientRect();
+        const chart = document.querySelector(".circle-panel").getBoundingClientRect();
+        return { playTop: play.top, diagramBottom: diagram.bottom, height: innerHeight,
+            gap: chart.top - toolbar.getBoundingClientRect().bottom };
+    });
+    assert.ok(layout.playTop >= 0 && layout.diagramBottom <= layout.height + 1,
+        "The play button and complete ring diagram must fit together in one viewport");
+    assert.ok(layout.gap >= 0 && layout.gap <= 16,
+        "The ring diagram must sit directly below the playback controls");
+}
 async function htmlPaths(dir, prefix = "") {
     const result = [];
     for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -146,6 +161,21 @@ try {
         await page.waitForFunction(() => document.body.dataset.printed === "true");
         assert.equal(await page.locator(".gaokao-print-question").count(), 2);
         await page.locator(".gaokao-print-close").click();
+        assert.equal(await page.locator(".question-demo").count(), 0, "Unrelated exam questions must not show a demo");
+        await yearButtons.filter({ hasText: "2024 年" }).click();
+        const paperFilter = page.locator("#paper-filter");
+        await paperFilter.locator('option[value="2024/湖南"]').waitFor({ state: "attached" });
+        await paperFilter.selectOption("2024/湖南");
+        await page.locator("#type-filter").selectOption("计算题");
+        const question15 = page.locator('[data-question-id="q_7075c6fa480954d394b55d4231be62f2"]');
+        const demoLink = question15.getByRole("link", { name: "看第（3）问演示", exact: true });
+        await demoLink.waitFor();
+        assert.equal(await page.locator(".question-demo").count(), 1);
+        const [demoTab] = await Promise.all([page.waitForEvent("popup"), demoLink.click()]);
+        await demoTab.locator("#circle-svg").waitFor();
+        assert.equal(decodeURIComponent(new URL(demoTab.url()).pathname), "/圆环碰撞.html");
+        await demoTab.close();
+        assert.equal(await paperFilter.inputValue(), "2024/湖南", "Opening the demo must leave the exam selection intact");
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Gaokao question bank must fit mobile width");
         assert.deepEqual(pageErrors, [], `Gaokao bank (${viewport.width}px)`);
         assert.deepEqual(assetFailures, [], `Gaokao bank resources (${viewport.width}px)`);
@@ -274,6 +304,7 @@ try {
             assert.equal(Number(await page.locator("#vb-value").innerText()), 3);
             assert.equal(Number(await page.locator("#vq-value").innerText()), 2);
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, "Ring page must fit mobile width");
+            await checkRingControlPlacement(page);
             await page.locator("#play-btn").click();
             await page.waitForFunction(() => Number(document.querySelector("#collision-fraction").value) > 0);
             await page.locator("#play-btn").click();
@@ -366,7 +397,27 @@ try {
             await page.locator(".pl-comments-launcher").click();
             await page.locator(".pl-comments-drawer[open]").waitFor();
             await page.getByRole("button", { name: "关闭留言", exact: true }).click();
-            console.log(`圆环 SVG、播放导航、分享精确状态与三图 PNG 导出通过：${viewport.width}px。`);
+            const offlineDownload = page.waitForEvent("download");
+            await page.locator("#download-offline").click();
+            const offlineFile = await offlineDownload;
+            assert.match(offlineFile.suggestedFilename(), /离线版\.html$/);
+            const offlineDir = await mkdtemp(join(tmpdir(), "ring-collision-"));
+            const offlinePage = await context.newPage();
+            try {
+                const offlinePath = join(offlineDir, "ring-collision.html");
+                await offlineFile.saveAs(offlinePath);
+                await offlinePage.goto(pathToFileURL(offlinePath).href);
+                await checkRingControlPlacement(offlinePage);
+                assert.equal(await offlinePage.locator("#download-offline").count(), 0);
+                await offlinePage.locator("#play-btn").click();
+                await offlinePage.waitForFunction(() => Number(document.querySelector("#collision-fraction").value) > 0);
+                await offlinePage.locator("#reset-btn").click();
+                assert.equal(await offlinePage.locator("#collision-fraction").inputValue(), "0");
+            } finally {
+                await offlinePage.close();
+                await rm(offlineDir, { recursive: true, force: true });
+            }
+            console.log(`圆环播放布局、精确分享、PNG 与离线导出通过：${viewport.width}px。`);
         }
 
         await page.goto(new URL("/课堂点名系统.html", baseUrl).href, { waitUntil: "networkidle" });

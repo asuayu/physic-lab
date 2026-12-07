@@ -141,6 +141,14 @@ function makeCard(question, selectedIds) {
   label.append(element('h3', '', title));
   const meta = [question.type, question.chapter].filter(Boolean).join(' · ');
   if (meta) label.append(element('p', 'question-meta', meta));
+  if (question.paper === '2024/湖南' && question.number === '15') {
+    const demo = element('a', 'question-demo', '看第（3）问演示');
+    demo.href = '/圆环碰撞.html';
+    demo.target = '_blank';
+    demo.rel = 'noopener';
+    demo.title = '在新标签页打开圆环碰撞演示';
+    label.append(demo);
+  }
 
   const add = button('', 'add-question');
   updateAddButton(add, selectedIds.has(question.id));

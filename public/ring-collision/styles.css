@@ -28,3 +28,43 @@
 #offline-status{display:block;color:#637b92}.app-footer{font-size:11px}.app-footer a{margin-left:0}
 .ring-collision-lab .lab-tools{letter-spacing:normal}
 @media(max-width:560px){.site-nav{margin-bottom:16px}.chart-heading{flex-wrap:wrap}.app-footer{font-size:10px}.parameter-panel .control-block{min-width:0}}
+
+
+/* Keep teaching actions and live collision status directly beside the charts. */
+.demo-controls {
+  padding: 12px 18px;
+  margin-bottom: -8px;
+}
+.demo-controls .status {
+  margin-top: 6px;
+}
+.playback-panel > .playback-mode-row {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.view-options-row {
+  display: flex;
+  justify-content: flex-start;
+}
+.view-options-row .view-toggles {
+  max-width: none;
+  justify-content: flex-start;
+}
+
+@media (max-width: 780px) {
+  .demo-controls { padding-inline: 14px; }
+}
+@media (max-width: 560px) {
+  .demo-controls { padding: 10px 12px; }
+  .demo-controls .transport-controls .button { min-height: 44px; }
+  .demo-controls #play-btn,
+  .demo-controls #reset-btn { grid-column: span 3; }
+  .demo-controls #prev-btn,
+  .demo-controls #next-btn,
+  .demo-controls #end-btn { grid-column: span 2; }
+}
+
+@media (max-height: 600px) {
+  .circle-panel #circle-svg { max-height: max(112px, calc(100dvh - 208px)); }
+}

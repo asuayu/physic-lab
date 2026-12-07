@@ -80,7 +80,7 @@
     </aside>
 
     <div class="main-content">
-      <section class="playback-panel card" aria-label="播放和时间控制">
+      <section class="demo-controls card" aria-label="圆环演示操作">
         <div class="playback-topline">
           <div class="transport-controls" role="group" aria-label="播放操作">
             <button type="button" id="play-btn" class="button button-primary">播放</button>
@@ -96,34 +96,7 @@
             </select>
           </label>
         </div>
-        <div class="playback-mode-row">
-          <label for="playback-mode">时间方式 <select id="playback-mode" aria-label="播放时间方式"><option value="physical" selected>真实时间</option><option value="interval">区间压缩</option></select></label>
-          <p id="sampling-note">真实时间播放；V 为辅助点恒定切向速率。圈数多时画面可能跳圈。</p>
-        </div>
-        <div class="timeline-row">
-          <output id="time-label" for="timeline" class="time-value">0.000 s</output>
-          <input id="timeline" data-lab-restore-order="10" type="range" min="0" max="10000" step="1" value="0" aria-label="全程真实时间进度">
-          <span id="duration-label" class="duration-value">12.566 s</span>
-        </div>
-        <div class="segment-control">
-          <div><label for="segment-timeline">当前碰撞区间</label><output id="segment-label" for="segment-timeline">第 1 → 2 次碰撞 · 0%</output></div>
-          <input id="segment-timeline" data-lab-restore-order="20" type="range" min="0" max="10000" step="1" value="0" aria-label="当前碰撞区间进度">
-        </div>
-        <div class="playback-bottomline">
-          <div class="status" aria-live="polite"><span id="collision-badge" class="collision-badge">第 1 次碰撞后</span><span id="status-label">准备播放</span></div>
-          <div class="view-toggles">
-            <label><input id="pause-collision" type="checkbox">碰撞时暂停</label>
-            <label><input id="show-trail" type="checkbox" checked>辅助点弧迹</label>
-            <label><input id="show-vectors" type="checkbox" checked>速度箭头</label>
-          </div>
-        </div>
-      </section>
-
-      <section class="speed-metrics" aria-label="当前速率">
-        <div class="speed-card metric-a"><div class="metric-label"><span class="series-mark mark-a" aria-hidden="true">A</span>A 球速率</div><div class="metric-value"><output id="va-value">1.500</output><span>m/s</span></div></div>
-        <div class="speed-card metric-b"><div class="metric-label"><span class="series-mark mark-b" aria-hidden="true">B</span>B 球速率</div><div class="metric-value"><output id="vb-value">3.000</output><span>m/s</span></div></div>
-        <div class="speed-card metric-q"><div class="metric-label"><span class="series-mark mark-q" aria-hidden="true">V</span>加权弧速率 <span class="constant-label">恒定</span></div><div class="metric-value"><output id="vq-value">2.000</output><span>m/s</span></div></div>
-        <div class="speed-card metric-q"><div class="metric-label"><span class="series-mark mark-q" aria-hidden="true">Ω</span>P 的角速度</div><div class="metric-value"><output id="omega-value">2.000</output><span>rad/s</span></div></div>
+        <div class="status" aria-live="polite"><span id="collision-badge" class="collision-badge">第 1 次碰撞后</span><span id="status-label">准备播放</span></div>
       </section>
 
       <div class="visualization-grid">
@@ -163,6 +136,36 @@
           </svg>
         </section>
       </div>
+
+      <section class="playback-panel card" aria-label="时间和画面设置">
+        <div class="playback-mode-row">
+          <label for="playback-mode">时间方式 <select id="playback-mode" aria-label="播放时间方式"><option value="physical" selected>真实时间</option><option value="interval">区间压缩</option></select></label>
+          <p id="sampling-note">真实时间播放；V 为辅助点恒定切向速率。圈数多时画面可能跳圈。</p>
+        </div>
+        <div class="timeline-row">
+          <output id="time-label" for="timeline" class="time-value">0.000 s</output>
+          <input id="timeline" data-lab-restore-order="10" type="range" min="0" max="10000" step="1" value="0" aria-label="全程真实时间进度">
+          <span id="duration-label" class="duration-value">12.566 s</span>
+        </div>
+        <div class="segment-control">
+          <div><label for="segment-timeline">当前碰撞区间</label><output id="segment-label" for="segment-timeline">第 1 → 2 次碰撞 · 0%</output></div>
+          <input id="segment-timeline" data-lab-restore-order="20" type="range" min="0" max="10000" step="1" value="0" aria-label="当前碰撞区间进度">
+        </div>
+        <div class="view-options-row">
+          <div class="view-toggles">
+            <label><input id="pause-collision" type="checkbox">碰撞时暂停</label>
+            <label><input id="show-trail" type="checkbox" checked>辅助点弧迹</label>
+            <label><input id="show-vectors" type="checkbox" checked>速度箭头</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="speed-metrics" aria-label="当前速率">
+        <div class="speed-card metric-a"><div class="metric-label"><span class="series-mark mark-a" aria-hidden="true">A</span>A 球速率</div><div class="metric-value"><output id="va-value">1.500</output><span>m/s</span></div></div>
+        <div class="speed-card metric-b"><div class="metric-label"><span class="series-mark mark-b" aria-hidden="true">B</span>B 球速率</div><div class="metric-value"><output id="vb-value">3.000</output><span>m/s</span></div></div>
+        <div class="speed-card metric-q"><div class="metric-label"><span class="series-mark mark-q" aria-hidden="true">V</span>加权弧速率 <span class="constant-label">恒定</span></div><div class="metric-value"><output id="vq-value">2.000</output><span>m/s</span></div></div>
+        <div class="speed-card metric-q"><div class="metric-label"><span class="series-mark mark-q" aria-hidden="true">Ω</span>P 的角速度</div><div class="metric-value"><output id="omega-value">2.000</output><span>rad/s</span></div></div>
+      </section>
 
       <section class="endpoint-panel card" aria-labelledby="endpoint-title">
         <div class="endpoint-heading"><span class="endpoint-tag">第三问的关键</span><h2 id="endpoint-title">奇数次碰撞时，两球累计路程相同</h2></div>

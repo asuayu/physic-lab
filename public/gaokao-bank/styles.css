@@ -177,6 +177,21 @@ h1, h2, h3, p { margin: 0; }
 .question-heading > div { min-width: 0; overflow-wrap: anywhere; }
 .question-heading h3 { font-size: 1rem; line-height: 1.45; }
 .question-meta { margin-top: 3px; color: #445872; font-size: .8125rem; }
+.question-demo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 7px;
+  padding: 5px 9px;
+  border: 1px solid #9dcce7;
+  border-radius: 8px;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.question-demo:hover { background: #c1e9ff; text-decoration: underline; }
 .add-question {
   flex: 0 0 auto;
   background: #e0f2fe;
