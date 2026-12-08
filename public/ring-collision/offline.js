@@ -5,8 +5,10 @@
 
   const ASSETS = Object.freeze([
     '/ring-collision/styles.css',
+    '/lab-precision.css',
     '/ring-collision/model.js',
-    '/ring-collision/app.js'
+    '/ring-collision/app.js',
+    '/lab-precision.js'
   ]);
 
   function preserveControls(copy) {
@@ -28,13 +30,13 @@
     });
   }
 
-  function buildOffline(css, model, app) {
+  function buildOffline(css, precisionCss, model, app, precision) {
     const copy = document.documentElement.cloneNode(true);
     preserveControls(copy);
     copy.querySelectorAll([
       'script', 'link', 'base', 'iframe', 'object', 'embed',
       '#download-offline', '#offline-status', '.site-home',
-      '#pl-comments-root', '.lab-tools',
+      '#pl-comments-root', '.lab-tools', '.lab-precision-entry', '.lab-precision-dialog',
       'meta[http-equiv="Content-Security-Policy" i]',
       'meta[http-equiv="refresh" i]',
       'meta[property^="og:"]', 'meta[name^="twitter:"]'
@@ -68,9 +70,9 @@
     if (!head || !body) throw new Error('页面结构不完整，无法打包');
     head.prepend(policy);
     const style = document.createElement('style');
-    style.textContent = css.replace(/<\/style/gi, '<\\/style');
+    style.textContent = [css, precisionCss].join('\n').replace(/<\/style/gi, '<\\/style');
     head.append(style);
-    for (const source of [model, app]) {
+    for (const source of [model, app, precision]) {
       const script = document.createElement('script');
       // HTML's raw-text parser recognizes this sequence even inside JS strings.
       script.textContent = source.replace(/<\/script/gi, '<\\/script');

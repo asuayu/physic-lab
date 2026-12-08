@@ -30,6 +30,12 @@ Astro 开发服务器默认位于 `http://localhost:4321`，仅预览静态实�
 
 内容检查刻意只验证可静态确定的资源与 DOM ID；计算生成的 ID、运行时状态、物理结果仍需对应模型测试或浏览器检查。通过构建不等于物理模型已获得实验验证。
 
+## 参数微调
+
+有数值滑块的实验在对应参数区提供“参数微调”。保留拖动和方向键操作；需要精确值时，可选择参数、输入数值后按回车（或“应用”），也可以按 − / + 每次调整一个原有步长。修改会直接更新图形；调节面板打开时仍可观看动画。隐藏或禁用的参数，以及时间进度条，不出现在微调列表。
+
+新增原生滑块时，请提供稳定的 `id` 和参数名（`label` / `aria-label`），并设置 `min` / `max` / `step`。若滑块储存值与课堂显示值不同，用 `data-lab-precision-scale` 指定显示倍率（如 `0.01`），可加 `data-lab-precision-unit` 标注单位。独立区域可用 `data-lab-precision-panel` 和可选的 `data-lab-precision-anchor` 指定入口位置。需排除的专用滑块可设 `data-lab-precision="off"`。
+
 ## 新增实验
 
 1. 在 `public/` 创建独立 HTML，加入 `<title>`、viewport、返回 `/` 的链接以及 Canvas 或 SVG 的可访问名称。

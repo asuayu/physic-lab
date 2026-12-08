@@ -77,7 +77,7 @@
             <div class="transport"><button id="playBtn">Ⅱ&nbsp; 暂停</button><button id="resetBtn">↺ 重置</button></div>
             <div class="control"><label for="mach"><span>马赫数 M = v / c</span><span class="value" id="machValue">2.00</span></label><input id="mach" type="range" min="0.3" max="3" value="2" step="0.01"></div>
             <div class="control"><label for="soundSpeed"><span>声速 c</span><span class="value" id="soundValue">85 px/s</span></label><input id="soundSpeed" type="range" min="50" max="125" value="85" step="1"></div>
-            <div class="control"><label for="timeScale"><span>时间倍率</span><span class="value" id="timeValue">1.0×</span></label><input id="timeScale" type="range" min="0.25" max="1.75" value="1" step="0.05"></div>
+            <div class="control"><label for="timeScale"><span>时间倍率</span><span class="value" id="timeValue">1.00×</span></label><input id="timeScale" type="range" min="0.25" max="1.75" value="1" step="0.05"></div>
             <div class="toggle-row"><span>显示几何构造</span><label class="switch"><input id="construction" type="checkbox" checked><i></i></label></div>
             <div class="toggle-row"><span>显示运动轨迹</span><label class="switch"><input id="showPath" type="checkbox" checked><i></i></label></div>
         </section>
@@ -126,7 +126,7 @@
     }
     function setPlaying(on){state.playing=on;ui.play.innerHTML=on?'Ⅱ&nbsp; 暂停':'▶&nbsp; 继续';animation?.start();}
     document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{state.mach=+b.dataset.mach;ui.mach.value=state.mach;reset();updateReadout();}));
-    ui.mach.addEventListener('input',e=>{state.mach=+e.target.value;reset();updateReadout();});ui.sound.addEventListener('input',e=>{state.c=+e.target.value;reset();updateReadout();});ui.time.addEventListener('input',e=>{state.timeScale=+e.target.value;ui.timeValue.textContent=state.timeScale.toFixed(1)+'×';});ui.play.addEventListener('click',()=>setPlaying(!state.playing));document.getElementById('resetBtn').addEventListener('click',reset);[ui.construction,ui.path].forEach(el=>el.addEventListener('change',draw));canvas.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();setPlaying(!state.playing)}});window.addEventListener('resize',resize);new ResizeObserver(resize).observe(stage);animation=PhysicsLab.createAnimation({update:advance,render:draw,isActive:()=>state.playing});resize();setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    ui.mach.addEventListener('input',e=>{state.mach=+e.target.value;reset();updateReadout();});ui.sound.addEventListener('input',e=>{state.c=+e.target.value;reset();updateReadout();});ui.time.addEventListener('input',e=>{state.timeScale=+e.target.value;ui.timeValue.textContent=state.timeScale.toFixed(2)+'×';});ui.play.addEventListener('click',()=>setPlaying(!state.playing));document.getElementById('resetBtn').addEventListener('click',reset);[ui.construction,ui.path].forEach(el=>el.addEventListener('change',draw));canvas.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();setPlaying(!state.playing)}});window.addEventListener('resize',resize);new ResizeObserver(resize).observe(stage);animation=PhysicsLab.createAnimation({update:advance,render:draw,isActive:()=>state.playing});resize();setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 })();
 </script>
 </body>

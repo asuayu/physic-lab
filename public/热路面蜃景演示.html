@@ -99,11 +99,11 @@
             <aside class="controls" aria-label="演示控制">
                 <div class="control">
                     <label for="heat"><span>路面与空气温差</span><output class="value" id="heatValue">强</output></label>
-                    <input id="heat" type="range" min="0" max="100" value="78" aria-label="路面与空气温差">
+                    <input id="heat" type="range" data-lab-precision-label="温差强度（演示刻度）" min="0" max="100" value="78" aria-label="路面与空气温差">
                 </div>
                 <div class="control">
-                    <label for="eye"><span>观察者视线高度</span><output class="value" id="eyeValue">1.6 m</output></label>
-                    <input id="eye" type="range" min="105" max="205" value="160" aria-label="观察者视线高度">
+                    <label for="eye"><span>观察者视线高度</span><output class="value" id="eyeValue">1.60 m</output></label>
+                    <input id="eye" type="range" data-lab-precision-scale="0.01" data-lab-precision-unit="m" min="105" max="205" value="160" aria-label="观察者视线高度">
                 </div>
                 <div class="control">
                     <label><span>对比环境</span></label>
@@ -229,7 +229,7 @@
         label(mode==='hot'?'光线逐层折射，向上弯曲':'空气均匀，光近似沿直线传播',w*.48,24,mode==='hot'?'#fde68a':'#bae6fd','center');
     }
 
-    function updateText(){ const v=+heat.value; heatValue.textContent=v<20?'很弱':v<50?'中等':v<80?'强':'很强'; eyeValue.textContent=(+eye.value/100).toFixed(1)+' m';invalidate(); }
+    function updateText(){ const v=+heat.value; heatValue.textContent=v<20?'很弱':v<50?'中等':v<80?'强':'很强'; eyeValue.textContent=(+eye.value/100).toFixed(2)+' m';invalidate(); }
     function setMode(next){mode=next;hotMode.classList.toggle('active',next==='hot');uniformMode.classList.toggle('active',next==='uniform');heat.disabled=next==='uniform';invalidate();}
     [heat,eye,showLayers,showExtension].forEach(el=>el.addEventListener('input',updateText));
     hotMode.addEventListener('click',()=>setMode('hot')); uniformMode.addEventListener('click',()=>setMode('uniform'));

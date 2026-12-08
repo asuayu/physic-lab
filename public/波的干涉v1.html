@@ -230,7 +230,7 @@
         </div>
         <div class="control-row">
             <label>波源延迟释放: <span id="val_t1">0.0</span> s</label>
-            <input type="range" id="param_t1" min="0" max="8" step="0.1" value="0">
+            <input type="range" id="param_t1" data-lab-precision-label="波源 S1 延迟释放" data-lab-precision-unit="s" min="0" max="8" step="0.1" value="0">
         </div>
         <div class="control-row">
             <label>起初振动方向:</label>
@@ -244,12 +244,12 @@
     <div class="box" style="border-left: 3px solid var(--s2)">
         <div class="box-title"><span class="dot" style="background:var(--s2)"></span> 波源 S2 (右侧)</div>
         <div class="control-row">
-            <label>初始振幅 (A2): <span id="val_a2">0.5</span></label>
+            <label>初始振幅 (A2): <span id="val_a2">0.50</span></label>
             <input type="range" id="param_a2" min="0" max="3" step="0.05" value="0.5">
         </div>
         <div class="control-row">
             <label>波源延迟释放: <span id="val_t2">0.0</span> s</label>
-            <input type="range" id="param_t2" min="0" max="8" step="0.1" value="0">
+            <input type="range" id="param_t2" data-lab-precision-label="波源 S2 延迟释放" data-lab-precision-unit="s" min="0" max="8" step="0.1" value="0">
         </div>
         <div class="control-row">
             <label>起初振动方向:</label>
@@ -358,8 +358,8 @@
 
     ui.lambda.addEventListener('input', e => { state.lambda = parseFloat(e.target.value); ui.val_lambda.textContent = state.lambda; updateDerived(); if (state.isPaused) drawCurrentView(); });
     ui.d.addEventListener('input', e => { state.d = parseFloat(e.target.value); ui.val_d.textContent = state.d; if (state.isPaused) drawCurrentView(); });
-    ui.a1.addEventListener('input', e => { state.amp1 = parseFloat(e.target.value); ui.val_a1.textContent = state.amp1.toFixed(1); if (state.isPaused) drawCurrentView(); });
-    ui.a2.addEventListener('input', e => { state.amp2 = parseFloat(e.target.value); ui.val_a2.textContent = state.amp2.toFixed(1); if (state.isPaused) drawCurrentView(); });
+    ui.a1.addEventListener('input', e => { state.amp1 = parseFloat(e.target.value); ui.val_a1.textContent = state.amp1.toFixed(2); if (state.isPaused) drawCurrentView(); });
+    ui.a2.addEventListener('input', e => { state.amp2 = parseFloat(e.target.value); ui.val_a2.textContent = state.amp2.toFixed(2); if (state.isPaused) drawCurrentView(); });
     ui.t1.addEventListener('input', e => { state.delay1 = parseFloat(e.target.value); ui.val_t1.textContent = state.delay1.toFixed(1); if (state.isPaused) drawCurrentView(); });
     ui.t2.addEventListener('input', e => { state.delay2 = parseFloat(e.target.value); ui.val_t2.textContent = state.delay2.toFixed(1); if (state.isPaused) drawCurrentView(); });
     ui.speed.addEventListener('input', e => { state.timeScale = parseFloat(e.target.value); ui.val_speed.textContent = state.timeScale.toFixed(1); });

@@ -116,11 +116,13 @@
     window.PhysicsLab = Object.freeze({ frameScale, resizeCanvas, observeResize, createFixedStepper, stepGravity, createAnimation });
 
     if (location.protocol === "http:" || location.protocol === "https:") {
-        const style = document.createElement("link");
-        style.rel = "stylesheet";
-        style.href = "/lab-comments.css";
-        document.head.appendChild(style);
-        for (const source of ["/lab-comments.js", "/lab-tools.js"]) {
+        for (const href of ["/lab-comments.css", "/lab-precision.css"]) {
+            const style = document.createElement("link");
+            style.rel = "stylesheet";
+            style.href = href;
+            document.head.appendChild(style);
+        }
+        for (const source of ["/lab-comments.js", "/lab-tools.js", "/lab-precision.js"]) {
             const script = document.createElement("script");
             script.src = source;
             script.defer = true;

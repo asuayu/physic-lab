@@ -209,6 +209,27 @@ try {
 
         await page.goto(new URL("/半波损失.html", baseUrl).href, { waitUntil: "networkidle" });
         await page.locator('[data-scene="film"]').click();
+        const precisionTrigger = page.getByRole("button", { name: "参数微调", exact: true });
+        await precisionTrigger.click();
+        const precision = page.getByRole("dialog", { name: "参数微调", exact: true });
+        const precisionParameter = precision.getByRole("combobox", { name: "选择参数" });
+        const precisionValue = precision.getByRole("textbox", { name: "参数数值" });
+        assert.equal(await precisionParameter.locator('option[value="nFrom"]').count(), 0, "Hidden scene sliders are excluded");
+        await precisionParameter.selectOption("nFilm");
+        assert.equal(await precisionValue.inputValue(), "1.33", "Scaled sliders use the displayed physical value");
+        await precision.getByRole("button", { name: "加一个步长" }).click();
+        assert.equal(await page.locator("#nFilmValue").textContent(), "1.34", "Nudge drives the original simulation listener");
+        await precisionValue.fill("1.506");
+        await precisionValue.press("Enter");
+        assert.equal(await page.locator("#nFilm").inputValue(), "151", "Direct entry snaps to the native range grid");
+        assert.match(await precision.getByRole("status").textContent(), /1.51/);
+        await precisionValue.fill("4");
+        await precisionValue.press("Enter");
+        assert.equal(await precisionValue.getAttribute("aria-invalid"), "true");
+        assert.equal(await page.locator("#nFilm").inputValue(), "151", "Out-of-range values do not modify the experiment");
+        await page.keyboard.press("Escape");
+        assert.equal(await precision.isVisible(), false);
+        assert.equal(await precisionTrigger.evaluate((element) => element === document.activeElement), true);
         for (const id of ["nTop", "nFilm", "nSub"]) {
             await page.locator(`#${id}`).focus();
             await page.keyboard.press("Home");
@@ -222,15 +243,63 @@ try {
         await page.locator("#animateLight").check();
 
         await page.goto(new URL("/有界磁场旋转圆.html", baseUrl).href, { waitUntil: "networkidle" });
+        const magneticCanvas = page.locator("#simCanvas");
+        const magneticLayout = await page.locator(".transport").evaluate(transport => {
+            transport.scrollIntoView({ block: "start", behavior: "instant" });
+            const controls = transport.getBoundingClientRect();
+            const stage = document.querySelector("#stage").getBoundingClientRect();
+            return { gap: stage.top - controls.bottom, canvasBottom: stage.bottom, height: innerHeight };
+        });
+        assert.ok(magneticLayout.gap >= 0 && magneticLayout.gap <= 12, "Playback sits directly above magnetic canvas");
+        assert.ok(magneticLayout.canvasBottom <= magneticLayout.height + 1, "Playback and full magnetic canvas fit together");
         for (const mode of ["translate", "focus", "diverge", "rotate"]) {
             await page.locator(`[data-mode="${mode}"]`).click();
             assert.equal(await page.locator(`[data-mode="${mode}"]`).getAttribute("aria-pressed"), "true");
             assert.equal(await page.locator("#angle").isDisabled(), mode !== "rotate");
+            assert.equal(await page.locator("#rotationControls").isVisible(), mode === "rotate");
             assert.equal((await page.locator("#modeExplanation").innerText()).length > 10, true);
         }
+        const waitMagneticStatus = (expected) => page.waitForFunction(value => document.querySelector("#stateText").textContent === value, expected);
+        await page.locator("#reachable").click();
+        await waitMagneticStatus("轨迹与上板相交");
         await page.locator("#tangent").click();
+        await waitMagneticStatus("临界相切");
+        assert.match(await page.locator("#positionLabel").innerText(), /切点/);
+        await page.locator("#unreachable").click();
+        await waitMagneticStatus("轨迹与上板不相交");
+        await page.locator('#chargeGroup [data-sign="-1"]').click();
+        await page.locator("#tangent").click();
+        await waitMagneticStatus("临界相切");
+        await page.locator("#speed").selectOption("0.5");
         await page.locator("#launch").click();
+        await page.waitForFunction(() => document.querySelector("#playbackStatus").textContent === "播放中");
+        await page.waitForTimeout(80);
+        await page.locator("#launch").click();
+        await page.waitForFunction(() => document.querySelector("#playbackStatus").textContent === "已暂停");
+        await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+        const pausedMagneticFrame = await magneticCanvas.evaluate(canvas => canvas.toDataURL());
+        await page.waitForTimeout(120);
+        assert.equal(await magneticCanvas.evaluate(canvas => canvas.toDataURL()), pausedMagneticFrame);
         await page.locator("#reset").click();
+        assert.equal(await page.locator("#angle").inputValue(), "62");
+        assert.equal(await page.locator("#height").inputValue(), "1.2");
+        assert.equal(await page.locator("#speed").inputValue(), "1");
+        assert.equal(await page.locator('#chargeGroup [data-sign="1"]').getAttribute("aria-pressed"), "true");
+        await page.locator("#angle").evaluate(input => {
+            input.value = "101.5";
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        assert.equal(await page.locator("#angleValue").innerText(), "101.5°", "An exact manual angle must not snap silently");
+        const shareMagnetic = new URL("/有界磁场旋转圆.html", baseUrl);
+        shareMagnetic.searchParams.set("lab-state", JSON.stringify({ angle: "101.5", height: "1.2", exactTangent: true }));
+        await page.goto(shareMagnetic.href, { waitUntil: "networkidle" });
+        await waitMagneticStatus("临界相切");
+        await page.locator("#reset").click();
+        if (process.env.BROWSER_SCREENSHOTS === "1") {
+            const output = join(root, "artifacts", "browser");
+            await mkdir(output, { recursive: true });
+            await page.locator(".demo").screenshot({ path: join(output, `magnetic-circle-${viewport.width}.png`) });
+        }
 
         await page.goto(new URL("/镜像法感应电荷.html", baseUrl).href, { waitUntil: "networkidle" });
         await page.locator("#negative").click();
@@ -409,6 +478,17 @@ try {
                 await offlinePage.goto(pathToFileURL(offlinePath).href);
                 await checkRingControlPlacement(offlinePage);
                 assert.equal(await offlinePage.locator("#download-offline").count(), 0);
+                const offlinePrecisionTrigger = offlinePage.getByRole("button", { name: "参数微调", exact: true });
+                assert.equal(await offlinePrecisionTrigger.count(), 1, "Offline export recreates exactly one precision editor");
+                await offlinePrecisionTrigger.click();
+                const offlinePrecision = offlinePage.getByRole("dialog", { name: "参数微调", exact: true });
+                const offlineParameter = offlinePrecision.getByRole("combobox", { name: "选择参数" });
+                assert.equal(await offlineParameter.locator('option[value$="timeline"]').count(), 0);
+                await offlineParameter.selectOption("restitution");
+                const previousRestitution = Number(await offlinePage.locator("#restitution").inputValue());
+                await offlinePrecision.getByRole("button", { name: "加一个步长" }).click();
+                assert.equal(Number(await offlinePage.locator("#restitution").inputValue()), Number((previousRestitution + 0.01).toFixed(2)));
+                await offlinePrecision.getByRole("button", { name: "关闭" }).click();
                 await offlinePage.locator("#play-btn").click();
                 await offlinePage.waitForFunction(() => Number(document.querySelector("#collision-fraction").value) > 0);
                 await offlinePage.locator("#reset-btn").click();

@@ -1,0 +1,94 @@
+/* The compact entry adds one row per parameter panel; slider layouts stay intact. */
+.lab-precision-entry {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    grid-column: 1 / -1;
+    margin: 4px 0 7px;
+}
+
+button.lab-precision-trigger {
+    width: auto;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 5px 11px;
+    margin: 0;
+    border: 1px solid #6597af;
+    border-radius: 7px;
+    background: #16364a;
+    color: #edfaff;
+    font: 650 12px/1.25 system-ui, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+button.lab-precision-trigger:hover { background: #21546f; }
+button.lab-precision-trigger:focus-visible,
+.lab-precision-dialog :is(button, select, input):focus-visible {
+    outline: 2px solid #65d3fa;
+    outline-offset: 2px;
+}
+
+.lab-precision-dialog {
+    position: fixed;
+    inset: auto auto max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    z-index: 9985;
+    width: min(322px, calc(100vw - 28px));
+    max-width: none;
+    max-height: calc(100dvh - 28px);
+    overflow: auto;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid #6492ae;
+    border-radius: 12px;
+    color: #e8f7ff;
+    background: #0d2335;
+    color-scheme: dark;
+    font: 14px/1.45 system-ui, sans-serif;
+    box-shadow: 0 9px 30px #00162188;
+}
+.lab-precision-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lab-precision-dialog label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    margin: 7px 0;
+    font: inherit;
+    color: inherit;
+}
+.lab-precision-edit {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px 60px;
+    gap: 6px;
+}
+.lab-precision-dialog :is(button, select, input) {
+    min-width: 0;
+    min-height: 42px;
+    padding: 5px 7px;
+    margin: 0;
+    border: 1px solid #527a95;
+    border-radius: 7px;
+    background: #152f46;
+    color: inherit;
+    font: inherit;
+    transform: none;
+}
+.lab-precision-dialog input {
+    width: 100%;
+    font-size: 16px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.lab-precision-dialog button { width: auto; touch-action: manipulation; }
+.lab-precision-dialog button:hover { background: #284d65; transform: none; }
+.lab-precision-dialog button:disabled { opacity: .45; }
+.lab-precision-dialog [type="submit"] { background: #215f80; font-weight: 650; }
+.lab-precision-dialog [aria-invalid="true"] { border-color: #fbc48a; }
+.lab-precision-dialog p { margin: 8px 0 0; min-width: 0; font-size: 12px; }
+.lab-precision-hint { color: #c5dfed; }
+.lab-precision-notice { color: #ffdba2; }
+.lab-precision-notice:empty { display: none; }
+@media (pointer: coarse) {
+    button.lab-precision-trigger, .lab-precision-dialog :is(button, select, input) { min-height: 44px; }
+}

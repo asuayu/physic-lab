@@ -35,21 +35,21 @@
             <aside class="controls" aria-label="演示控制">
                 <div class="control"><label><span>观察场景</span></label><div class="mode-group"><button class="mode active" data-scene="interface" type="button">界面</button><button class="mode" data-scene="film" type="button">薄膜</button><button class="mode" data-scene="rings" type="button">牛顿环</button></div></div>
                 <div class="control-bank">
-                    <div class="control"><label for="wavelength"><span>真空波长 λ</span><output class="value" id="wavelengthValue">550 nm</output></label><input id="wavelength" type="range" min="400" max="700" value="550"></div>
+                    <div class="control"><label for="wavelength"><span>真空波长 λ</span><output class="value" id="wavelengthValue">550 nm</output></label><input id="wavelength" type="range" data-lab-precision-unit="nm" min="400" max="700" value="550"></div>
                     <div class="pane" data-pane="interface">
-                        <div class="control"><label for="nFrom"><span>入射侧 n₁</span><output class="value" id="nFromValue">1.00</output></label><input id="nFrom" type="range" min="100" max="200" value="100"></div>
-                        <div class="control"><label for="nTo"><span>透射侧 n₂</span><output class="value" id="nToValue">1.50</output></label><input id="nTo" type="range" min="100" max="200" value="150"></div>
+                        <div class="control"><label for="nFrom"><span>入射侧 n₁</span><output class="value" id="nFromValue">1.00</output></label><input id="nFrom" type="range" data-lab-precision-scale="0.01" min="100" max="200" value="100"></div>
+                        <div class="control"><label for="nTo"><span>透射侧 n₂</span><output class="value" id="nToValue">1.50</output></label><input id="nTo" type="range" data-lab-precision-scale="0.01" min="100" max="200" value="150"></div>
                     </div>
                     <div class="pane" data-pane="film" hidden>
                         <div class="control"><label><span>经典案例</span></label><div class="preset-group"><button class="preset active" data-preset="soap" type="button">肥皂膜</button><button class="preset" data-preset="coating" type="button">增透膜</button></div></div>
-                        <div class="control"><label for="thickness"><span>膜厚 t</span><output class="value" id="thicknessValue">0 nm</output></label><input id="thickness" type="range" min="0" max="700" value="0"></div>
-                        <div class="control"><label for="nTop"><span>上层 n₀</span><output class="value" id="nTopValue">1.00</output></label><input id="nTop" type="range" min="100" max="180" value="100"></div>
-                        <div class="control"><label for="nFilm"><span>薄膜 n₁</span><output class="value" id="nFilmValue">1.33</output></label><input id="nFilm" type="range" min="100" max="200" value="133"></div>
-                        <div class="control"><label for="nSub"><span>基底 n₂</span><output class="value" id="nSubValue">1.00</output></label><input id="nSub" type="range" min="100" max="220" value="100"></div>
+                        <div class="control"><label for="thickness"><span>膜厚 t</span><output class="value" id="thicknessValue">0 nm</output></label><input id="thickness" type="range" data-lab-precision-unit="nm" min="0" max="700" value="0"></div>
+                        <div class="control"><label for="nTop"><span>上层 n₀</span><output class="value" id="nTopValue">1.00</output></label><input id="nTop" type="range" data-lab-precision-scale="0.01" min="100" max="180" value="100"></div>
+                        <div class="control"><label for="nFilm"><span>薄膜 n₁</span><output class="value" id="nFilmValue">1.33</output></label><input id="nFilm" type="range" data-lab-precision-scale="0.01" min="100" max="200" value="133"></div>
+                        <div class="control"><label for="nSub"><span>基底 n₂</span><output class="value" id="nSubValue">1.00</output></label><input id="nSub" type="range" data-lab-precision-scale="0.01" min="100" max="220" value="100"></div>
                     </div>
                     <div class="pane" data-pane="rings" hidden>
-                        <div class="control"><label for="radius"><span>透镜曲率半径 R</span><output class="value" id="radiusValue">1.00 m</output></label><input id="radius" type="range" min="50" max="200" value="100"></div>
-                        <div class="control"><label for="centerGap"><span>中心空气隙 t₀</span><output class="value" id="centerGapValue">0 nm</output></label><input id="centerGap" type="range" min="0" max="350" value="0"></div>
+                        <div class="control"><label for="radius"><span>透镜曲率半径 R</span><output class="value" id="radiusValue">1.00 m</output></label><input id="radius" type="range" data-lab-precision-scale="0.01" data-lab-precision-unit="m" min="50" max="200" value="100"></div>
+                        <div class="control"><label for="centerGap"><span>中心空气隙 t₀</span><output class="value" id="centerGapValue">0 nm</output></label><input id="centerGap" type="range" data-lab-precision-unit="nm" min="0" max="350" value="0"></div>
                     </div>
                     <div class="control"><label class="toggle"><input id="animateLight" type="checkbox" checked>播放波与光束传播</label><label class="toggle"><input id="showEquivalent" type="checkbox" checked>显示“等效 λ/2”相位账本</label></div>
                 </div>

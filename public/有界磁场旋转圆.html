@@ -6,229 +6,99 @@
     <meta name="theme-color" content="#07111f">
     <meta name="description" content="用旋转圆、平移圆、磁汇聚和磁发散模型观察有界磁场中带电粒子的轨迹、交点、荷质比与运动周期。">
     <title>有界磁场中的带电粒子｜旋转圆法</title>
-    <style>
-        :root {
-            --bg: #07111f;
-            --panel: #0e1b2e;
-            --panel-2: #12233a;
-            --line: #263b55;
-            --text: #eaf2ff;
-            --muted: #8fa5be;
-            --violet: #a78bfa;
-            --cyan: #38bdf8;
-            --green: #4ade80;
-            --amber: #fbbf24;
-            --rose: #fb7185;
-        }
-
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            color: var(--text);
-            background: var(--bg);
-            font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
-        }
-
-        .controls {
-            width: 336px;
-            flex: 0 0 auto;
-            padding: 22px 20px;
-            overflow-y: auto;
-            background: linear-gradient(180deg, #101f34 0%, #0b1728 100%);
-            border-right: 1px solid var(--line);
-            box-shadow: 12px 0 40px rgba(0, 0, 0, .24);
-            z-index: 2;
-        }
-
-        .eyebrow {
-            color: var(--violet);
-            font: 700 11px/1.2 ui-monospace, monospace;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-        }
-        h1 { margin: 8px 0 6px; font-size: 22px; line-height: 1.28; letter-spacing: .02em; }
-        .intro { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.65; }
-
-        .section {
-            padding: 15px 0;
-            border-top: 1px solid rgba(143, 165, 190, .16);
-        }
-        .section-title {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 13px;
-            font-size: 12px;
-            font-weight: 700;
-            color: #c7d7ea;
-            letter-spacing: .08em;
-        }
-        .section-title::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: var(--violet); }
-        label.value-row { display: flex; justify-content: space-between; gap: 12px; margin: 11px 0 7px; color: var(--muted); font-size: 13px; }
-        .value { color: var(--text); font: 700 13px ui-monospace, monospace; }
-
-        input[type="range"] { width: 100%; height: 5px; accent-color: var(--violet); cursor: pointer; }
-        .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        button {
-            min-height: 40px;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            color: #c8d7e8;
-            background: #142740;
-            font: 650 13px inherit;
-            cursor: pointer;
-            transition: .18s ease;
-        }
-        button:hover { border-color: #4c6787; background: #19304e; transform: translateY(-1px); }
-        button:disabled { cursor: default; opacity: .42; transform: none; }
-        .unavailable { opacity: .5; }
-        button.active { border-color: var(--violet); color: #f3efff; background: rgba(167, 139, 250, .15); box-shadow: inset 0 0 0 1px rgba(167,139,250,.1); }
-        button.primary { border-color: #7c5ce0; color: #fff; background: linear-gradient(135deg, #7c3aed, #6d5ce7); box-shadow: 0 8px 22px rgba(124, 58, 237, .24); }
-        .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .actions .primary { grid-column: 1 / -1; }
-
-        .checks { display: grid; gap: 9px; }
-        .check { display: flex; gap: 9px; align-items: center; color: #b9c9da; font-size: 13px; cursor: pointer; }
-        .check input { width: 16px; height: 16px; accent-color: var(--violet); }
-
-        .formula {
-            padding: 12px 13px;
-            border: 1px solid rgba(56,189,248,.22);
-            border-radius: 10px;
-            color: #b7cae0;
-            background: rgba(5,14,27,.5);
-            font-size: 12px;
-            line-height: 1.7;
-        }
-        .formula strong { color: var(--cyan); font-family: Cambria, serif; font-size: 15px; }
-
-        .canvas-container { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; }
-        .canvas-container::before {
-            content: ""; position: absolute; inset: 0; pointer-events: none;
-            background: radial-gradient(circle at 55% 48%, rgba(26, 52, 83, .3), transparent 50%),
-                        linear-gradient(rgba(92,124,158,.035) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(92,124,158,.035) 1px, transparent 1px);
-            background-size: auto, 32px 32px, 32px 32px;
-        }
-        canvas { display: block; width: 100%; height: 100%; position: relative; }
-
-        .btn-home {
-            position: absolute; z-index: 5; top: 18px; right: 20px;
-            padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
-            color: #afc2d8; background: rgba(10, 24, 41, .82); backdrop-filter: blur(8px);
-            text-decoration: none; font-size: 13px; font-weight: 650;
-        }
-        .btn-home:hover { border-color: var(--violet); color: #fff; }
-
-        .readout {
-            position: absolute; z-index: 3; left: 20px; top: 18px; min-width: 220px;
-            padding: 13px 15px; border: 1px solid rgba(70, 94, 124, .7); border-radius: 12px;
-            background: rgba(8, 20, 35, .78); backdrop-filter: blur(10px);
-            box-shadow: 0 16px 44px rgba(0,0,0,.2); pointer-events: none;
-        }
-        .readout-head { display: flex; align-items: center; gap: 8px; color: #c8d7e7; font-size: 12px; font-weight: 700; }
-        .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-        .readout-grid { display: grid; grid-template-columns: auto auto; gap: 5px 18px; margin-top: 9px; color: var(--muted); font: 12px/1.45 ui-monospace, monospace; }
-        .readout-grid b { color: var(--text); text-align: right; font-weight: 650; }
-
-        .hint {
-            position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%);
-            padding: 8px 13px; border: 1px solid rgba(70,94,124,.55); border-radius: 99px;
-            color: #9fb2c8; background: rgba(8,20,35,.72); backdrop-filter: blur(8px);
-            font-size: 12px; pointer-events: none; white-space: nowrap;
-        }
-
-        @media (max-width: 900px) {
-            .controls { width: 100%; max-height: 43dvh; padding: 14px 16px; }
-            h1 { font-size: 18px; }
-            .intro { display: none; }
-            .readout { left: 10px; top: 10px; min-width: 185px; padding: 9px 11px; }
-            .readout-grid { gap: 3px 12px; }
-            .hint { bottom: 10px; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; }
-        }
-    </style>
     <link rel="stylesheet" href="/lab-common.css">
+    <link rel="stylesheet" href="/magnetic-circle.css">
     <script src="/lab-runtime.js"></script>
 </head>
-<body>
-    <aside class="controls">
-        <div class="eyebrow">Electromagnetism · 02</div>
-        <h1>带电粒子 · 典型圆法</h1>
-        <p class="intro">对比平移圆、旋转圆以及粒子束的磁汇聚和磁发散，观察圆心、相位与荷质比的作用。</p>
-
-        <section class="section">
-            <div class="section-title">典型模型</div>
-            <div class="mode-grid" id="modeGroup">
-                <button type="button" data-mode="rotate" class="active">旋转圆</button>
-                <button type="button" data-mode="translate">平移圆</button>
-                <button type="button" data-mode="focus">磁汇聚</button>
-                <button type="button" data-mode="diverge">磁发散</button>
+<body class="document-lab magnetic-lab">
+    <main class="demo" aria-labelledby="demoTitle">
+        <header class="demo-header">
+            <div>
+                <div class="eyebrow">高中物理 · 有界磁场</div>
+                <h1 id="demoTitle">带电粒子 · 典型圆法</h1>
+            </div>
+            <a href="/" class="btn-home">返回展厅</a>
+        </header>
+        <div class="mode-grid" id="modeGroup" role="group" aria-label="典型模型">
+            <button type="button" data-mode="rotate" class="active" aria-pressed="true">旋转圆</button>
+            <button type="button" data-mode="translate" aria-pressed="false">平移圆</button>
+            <button type="button" data-mode="focus" aria-pressed="false">磁汇聚</button>
+            <button type="button" data-mode="diverge" aria-pressed="false">磁发散</button>
+        </div>
+        <section class="quick-controls" id="rotationControls" data-lab-precision-panel aria-label="发射参数与临界状态">
+            <input id="exactTangent" type="checkbox" hidden>
+            <div class="parameters">
+                <div class="parameter">
+                    <label class="value-row" for="angle"><span>发射方向 α</span><output id="angleValue" for="angle">62°</output></label>
+                    <input id="angle" type="range" min="0" max="360" step="0.1" value="62" aria-describedby="angleConvention">
+                </div>
+                <div class="parameter">
+                    <label class="value-row" for="height"><span>板距 h / r</span><output id="heightValue" for="height">1.20</output></label>
+                    <input id="height" type="range" min="0.35" max="1.90" step="0.01" value="1.20">
+                </div>
+            </div>
+            <div class="presets" role="group" aria-label="按临界角比较三种几何状态">
+                <span>临界对照</span>
+                <button type="button" id="reachable">相交</button>
+                <button type="button" id="tangent">相切</button>
+                <button type="button" id="unreachable">不相交</button>
+                <div data-lab-precision-anchor></div>
             </div>
         </section>
-
-        <section class="section">
-            <div class="section-title">发射与边界</div>
-            <label class="value-row" for="angle"><span>发射方向 α（0° 水平向左）</span><span class="value" id="angleValue">62°</span></label>
-            <input id="angle" type="range" min="0" max="360" step="0.1" value="62">
-            <label class="value-row" for="height"><span>板距 h / r</span><span class="value" id="heightValue">1.20</span></label>
-            <input id="height" type="range" min="0.35" max="1.90" step="0.01" value="1.20">
+        <section class="transport" aria-label="动态演示">
+            <button type="button" class="primary" id="launch">▶ 发射粒子</button>
+            <button type="button" id="rotate" aria-pressed="false">自动转向</button>
+            <button type="button" id="reset">重置</button>
+            <label class="speed"><span class="sr-only">播放速度</span>
+                <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </label>
         </section>
+        <div class="canvas-container" id="stage">
+            <canvas id="simCanvas" role="img" tabindex="0" aria-label="带电粒子轨迹演示。画布获焦后，按空格播放或暂停。"></canvas>
+        </div>
+        <section class="readout" aria-label="轨迹测量">
+            <div class="readout-head"><span class="pulse" id="pulse" aria-hidden="true"></span><span id="stateText" role="status">轨迹与上板相交</span><span id="playbackStatus" class="playback-status">待发射</span></div>
+            <dl class="readout-grid">
+                <div><dt id="positionLabel">交点位置 xₚ</dt><dd id="positionOut">—</dd></div>
+                <div><dt id="sweepLabel">圆心角 θ</dt><dd id="sweepOut">—</dd></div>
+                <div><dt id="lengthLabel">轨迹长度 s</dt><dd id="lengthOut">—</dd></div>
+                <div><dt id="timeLabel">运动时间 t</dt><dd id="timeOut">—</dd></div>
+            </dl>
+        </section>
+        <p class="hint" id="demoHint">依次切换相交、相切、不相交，比较轨迹圆最高点与上板的位置。</p>
+    </main>
 
-        <section class="section">
-            <div class="section-title">洛伦兹力方向</div>
-            <div class="segmented" id="chargeGroup">
-                <button type="button" data-sign="1" class="active">q &gt; 0</button>
-                <button type="button" data-sign="-1">q &lt; 0</button>
+    <aside class="controls" aria-label="模型说明与辅助设置">
+        <section class="section formula">
+            <h2 class="section-title">怎么看这张图</h2>
+            <strong>r = mv / |q|B　　s = rθ</strong>
+            <p id="modeExplanation">r 固定时，圆心 C 在以 O 为圆心、r 为半径的圆上移动。先求轨迹圆与直线 y = h 的首个交点 P，再由运动方向确定圆心角 θ 和弧长 s。</p>
+            <p id="angleConvention">角度约定：0° 水平向左，90° 竖直向下。</p>
+        </section>
+        <section class="section" id="forceControls">
+            <h2 class="section-title">洛伦兹力方向</h2>
+            <div class="segmented" id="chargeGroup" role="group" aria-label="电荷符号">
+                <button type="button" data-sign="1" class="active" aria-pressed="true">q &gt; 0</button>
+                <button type="button" data-sign="-1" aria-pressed="false">q &lt; 0</button>
             </div>
-            <div class="segmented" id="fieldGroup" style="margin-top:8px">
-                <button type="button" data-sign="1">⊙ B 向外</button>
-                <button type="button" data-sign="-1" class="active">⊗ B 向里</button>
+            <div class="segmented" id="fieldGroup" role="group" aria-label="磁场方向">
+                <button type="button" data-sign="1" aria-pressed="false">⊙ B 向外</button>
+                <button type="button" data-sign="-1" class="active" aria-pressed="true">⊗ B 向里</button>
             </div>
         </section>
-
-        <section class="section">
-            <div class="section-title">动态演示</div>
-            <div class="actions">
-                <button type="button" class="primary" id="launch">▶ 发射粒子</button>
-                <button type="button" id="rotate">⟳ 自动改变方向</button>
-                <button type="button" id="reset">↺ 回到初始</button>
-                <button type="button" id="tangent" style="grid-column:1 / -1">⊥ 跳到临界相切角</button>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-title">几何辅助</div>
+        <section class="section" id="geometryControls">
+            <h2 class="section-title">几何辅助</h2>
             <div class="checks">
                 <label class="check"><input id="showFamily" type="checkbox" checked> 显示不同角度的轨迹圆</label>
                 <label class="check"><input id="showVectors" type="checkbox" checked> 显示速度与洛伦兹力</label>
                 <label class="check"><input id="showGeometry" type="checkbox" checked> 显示半径与圆心角</label>
             </div>
         </section>
-
-        <div class="formula">
-            <strong>r = mv / |q|B　　s = rθ</strong><br>
-            <span id="modeExplanation">r 固定时，圆心 C 在以 O 为圆心、r 为半径的圆上移动。先求轨迹圆与直线 y = h 的首个交点 P，再由运动方向确定圆心角 θ 和弧长 s。</span>
-        </div>
+        <section class="section legend" aria-label="图例">
+            <h2 class="section-title">图例</h2>
+            <span class="key-particle">粒子</span><span class="key-orbit">轨迹</span><span class="key-velocity">速度 v</span><span class="key-force">洛伦兹力 F<sub>L</sub></span>
+        </section>
     </aside>
-
-    <main class="canvas-container" id="stage">
-        <a href="/" class="btn-home">⌂ 返回展厅</a>
-        <div class="readout">
-            <div class="readout-head"><span class="pulse" id="pulse"></span><span id="stateText">可到达上板</span></div>
-            <div class="readout-grid">
-                <span id="positionLabel">交点位置 xₚ</span><b id="positionOut">—</b>
-                <span id="sweepLabel">圆心角 θ</span><b id="sweepOut">—</b>
-                <span id="lengthLabel">轨迹长度 s</span><b id="lengthOut">—</b>
-                <span id="timeLabel">运动时间 t</span><b id="timeOut">—</b>
-            </div>
-        </div>
-        <div class="hint">改变 α：轨迹圆绕发射点 O 旋转，观察交点 P 和弧长 s 的变化</div>
-        <canvas id="simCanvas" role="img" tabindex="0" aria-label="带电粒子从固定点以不同方向发射并与磁场上边界相交的旋转圆动态演示"></canvas>
-    </main>
 
     <script type="module">
         import { magneticOrbit } from "/lab-physics.js";
@@ -242,7 +112,9 @@
         const heightValue = document.getElementById('heightValue');
         const launchBtn = document.getElementById('launch');
         const rotateBtn = document.getElementById('rotate');
-        const tangentBtn = document.getElementById('tangent');
+        const speedInput = document.getElementById('speed');
+        const exactTangentInput = document.getElementById('exactTangent');
+        const presetButtons = [...document.querySelectorAll('.presets button')];
         const pulse = document.getElementById('pulse');
 
         const state = {
@@ -286,15 +158,14 @@
         }
 
         function resize() {
-            const rect = stage.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-            canvas.width = Math.round(rect.width*dpr); canvas.height = Math.round(rect.height*dpr);
-            canvas.style.width = rect.width+'px'; canvas.style.height = rect.height+'px';
+            const w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+            canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
             ctx.setTransform(dpr,0,0,dpr,0,0);
             invalidate();
         }
         function viewport() {
             const w=stage.clientWidth, h=stage.clientHeight;
-            return {ox:w*.55, oy:h*.72, scale:Math.min(w*.17,h*.235,190)};
+            return {ox:w*.50, oy:h*.52, scale:Math.max(1, Math.min((w - 54)/4, (h - 64)/4, 190))};
         }
         function screen(p,vp) { return {x:vp.ox+p.x*vp.scale, y:vp.oy-p.y*vp.scale}; }
         function line(a,b,color,width=1,dash=[]) {
@@ -381,10 +252,9 @@
         function drawSpecialMode(mode) {
             const w=stage.clientWidth,h=stage.clientHeight;
             ctx.clearRect(0,0,w,h);drawSpecialField();
-            const t=(state.running||state.particleT>0)?state.particleT:.32;
-            const baseY=h*.60, baseX=w*.53, R=Math.min(92,w*.095,h*.16);
-            const title={translate:'平移圆：入射点与圆心同步平移',focus:'磁汇聚：同荷质比粒子同周期返回',diverge:'磁发散：不同荷质比导致半径与相位分离'}[mode];
-            text(title,{x:w*.58,y:h*.18},'#e5edf7','center',17);
+            const t=state.particleT;
+            const baseY=h*.56, baseX=w*.57, R=Math.min(92,w*.085,h*.16);
+
 
             if(mode==='translate') {
                 const offsets=[-2,-1,0,1,2].map(n=>n*R*1.12);
@@ -417,7 +287,7 @@
                     dot(item.P,5,`hsl(${35-i*5} 90% ${62+i*2}%)`);
                 });
                 dot(O,7,colors.green,'#eafff0');text('同一入射点',{x:O.x-10,y:O.y+25},colors.green,'right',13);
-                text('q/m 不同 → r = mv/|q|B、ω = |q|B/m 均不同',{x:w*.58,y:h*.84},'#9fb5cc','center',13);
+                text('荷质比不同，半径和角速度都不同',{x:w*.50,y:h*.84},'#9fb5cc','center',13);
                 specialReadout(['荷质比范围','轨道半径','角速度 ω','束流结果'],['0.62–1.45','各不相同','各不相同','逐渐分离'],'荷质比分散');
             }
             document.getElementById('positionOut').style.color=mode==='diverge'?colors.force:mode==='focus'?colors.velocity:'';
@@ -440,7 +310,7 @@
             }
             ctx.save();ctx.strokeStyle='rgba(167,139,250,.38)';ctx.lineWidth=1.4;ctx.setLineDash([7,6]);
             ctx.beginPath();ctx.arc(C.x,C.y,vp.scale,0,Math.PI*2);ctx.stroke();ctx.restore();
-            orbitArc(m,vp,1,m.hit?colors.orbit:'#64748b',m.hit?3:2,m.hit?1:.75);
+            orbitArc(m,vp,1,m.hit?colors.orbit:'#9baec5',m.hit?3:2.5,m.hit?1:.86);
 
             if(document.getElementById('showGeometry').checked) {
                 line(O,C,'rgba(56,189,248,.8)',1.5,[5,5]);
@@ -471,45 +341,86 @@
             updateReadout(m);
         }
         function updateReadout(m) {
-            setText('positionOut',m.hit?(m.P.x>=0?'+':'')+m.P.x.toFixed(3)+' r':'不可达');
+            setText('positionLabel',m.tangent?'切点位置 xₜ':'交点位置 xₚ');
+            setText('positionOut',m.hit?(m.P.x>=0?'+':'')+m.P.x.toFixed(3)+' r':'无交点');
             setText('sweepOut',m.hit?deg(m.sweep).toFixed(1)+'°':'—');
             setText('lengthOut',m.hit?m.sweep.toFixed(3)+' r':'—');
             setText('timeOut',m.hit?m.sweep.toFixed(3)+' / ω':'—');
         }
-        function resetParticle(){state.running=false;state.particleT=0;state.trail=[];state.lastTime=0;launchBtn.textContent=state.demoMode==='rotate'?'▶ 发射粒子':'▶ 播放粒子束';invalidate();}
-        function displayAngle(){const value=deg(state.alpha);return (Math.abs(value-Math.round(value))<.005?Math.round(value):value.toFixed(3))+'°';}
-        function syncInputs(){angleInput.value=deg(state.alpha);angleValue.textContent=displayAngle();heightValue.textContent=state.height.toFixed(2);}
+        function syncPlayback(){
+            const rotationMode=state.demoMode==='rotate', progressed=state.particleT>0;
+            setText('launch',state.running?'Ⅱ 暂停':state.particleT>=1?'↻ 重播':progressed?'▶ 继续':rotationMode?'▶ 发射粒子':'▶ 播放粒子束');
+            setText('rotate',state.rotating?'停止转向':'自动转向');
+            rotateBtn.setAttribute('aria-pressed',String(state.rotating));
+            rotateBtn.classList.toggle('active',state.rotating);
+            setText('playbackStatus',state.rotating?'自动转向中':state.running?'播放中':state.particleT>=1?'已完成':progressed?'已暂停':rotationMode?'待发射':'待播放');
+        }
+        function resetParticle(){
+            state.running=false;state.particleT=0;state.trail=[];state.lastTime=0;
+            syncPlayback();invalidate();
+        }
+        function displayAngle(){const value=deg(state.alpha);return (Math.abs(value-Math.round(value))<.005?Math.round(value):Number(value.toFixed(3)))+'°';}
+        function syncInputs(){
+            angleInput.value=deg(state.alpha);
+            heightInput.value=state.height;
+            setText('angleValue',displayAngle());setText('heightValue',state.height.toFixed(2));
+            angleInput.setAttribute('aria-valuetext',displayAngle());
+            exactTangentInput.checked=model().tangent;
+        }
         angleInput.addEventListener('input',()=>{
-            state.alpha=Number(angleInput.value)*Math.PI/180;
-            const critical=nearestTangentAngle();
-            if(critical!==null&&Math.abs(Math.atan2(Math.sin(critical-state.alpha),Math.cos(critical-state.alpha)))<0.06*Math.PI/180)state.alpha=critical;
+            state.rotating=false;state.alpha=Number(angleInput.value)*Math.PI/180;
             syncInputs();resetParticle();
         });
-        heightInput.addEventListener('input',()=>{state.height=Number(heightInput.value);heightValue.textContent=state.height.toFixed(2);resetParticle();});
-        document.querySelectorAll('#chargeGroup button').forEach(btn=>btn.addEventListener('click',()=>{state.q=Number(btn.dataset.sign);document.querySelectorAll('#chargeGroup button').forEach(b=>b.classList.toggle('active',b===btn));resetParticle();}));
-        document.querySelectorAll('#fieldGroup button').forEach(btn=>btn.addEventListener('click',()=>{state.B=Number(btn.dataset.sign);document.querySelectorAll('#fieldGroup button').forEach(b=>b.classList.toggle('active',b===btn));resetParticle();}));
+        heightInput.addEventListener('input',()=>{state.rotating=false;state.height=Number(heightInput.value);syncInputs();resetParticle();});
+        // A manually typed slider value stays exact to its step. An explicitly saved
+        // tangent remains geometric after share-link restoration, even between steps.
+        window.addEventListener('physicslab:state-restored',event=>{
+            if(state.demoMode!=='rotate')return;
+            const values=event.detail?.values??{};
+            if(typeof values.angle!=='string')return;
+            const target=nearestTangentAngle();
+            if(target===null)return;
+            const diff=Math.abs(Math.atan2(Math.sin(target-state.alpha),Math.cos(target-state.alpha)));
+            if(values.exactTangent===true||(!Object.hasOwn(values,'exactTangent')&&diff<0.06*Math.PI/180)){
+                state.alpha=target;syncInputs();resetParticle();
+            }
+        });
+        const forceGroups={chargeGroup:'q',fieldGroup:'B'};
+        function syncForceOptions(){
+            for(const [group,key] of Object.entries(forceGroups)){
+                document.querySelectorAll('#'+group+' button').forEach(button=>{
+                    const active=Number(button.dataset.sign)===state[key];
+                    button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+                });
+            }
+        }
+        for(const [group,key] of Object.entries(forceGroups)){
+            document.querySelectorAll('#'+group+' button').forEach(button=>button.addEventListener('click',()=>{
+                state[key]=Number(button.dataset.sign);state.rotating=false;syncForceOptions();syncInputs();resetParticle();
+            }));
+        }
         launchBtn.addEventListener('click',()=>{
             if(state.particleT>=1){state.particleT=0;state.trail=[];}
-            state.rotating=false;rotateBtn.classList.remove('active');rotateBtn.textContent='⟳ 自动改变方向';
-            state.running=!state.running;state.lastTime=0;
-            launchBtn.textContent=state.running?'Ⅱ 暂停粒子':'▶ 继续运动';invalidate();
+            state.rotating=false;state.running=!state.running;state.lastTime=0;syncPlayback();invalidate();
         });
         rotateBtn.addEventListener('click',()=>{
             state.rotating=!state.rotating;resetParticle();
-            rotateBtn.classList.toggle('active',state.rotating);
-            rotateBtn.textContent=state.rotating?'Ⅱ 停止改变':'⟳ 自动改变方向';invalidate();
         });
-        tangentBtn.addEventListener('click',()=>{
-            const angle=nearestTangentAngle();
-            if(angle===null){tangentBtn.textContent='当前板距不存在相切轨迹';setTimeout(()=>tangentBtn.textContent='⊥ 跳到临界相切角',1400);return;}
-            state.alpha=angle;state.rotating=false;rotateBtn.classList.remove('active');rotateBtn.textContent='⟳ 自动改变方向';resetParticle();syncInputs();
-        });
+        // Compare the two sides of the SAME nearest tangent; never hard-code a charge or field sign.
+        presetButtons.forEach(button=>button.addEventListener('click',()=>{
+            const tangent=nearestTangentAngle();
+            if(tangent===null)return;
+            const options=[mod(tangent-4*Math.PI/180),mod(tangent+4*Math.PI/180)];
+            const angle=button.id==='tangent'?tangent:options.find(candidate=>{
+                const orbit=model(candidate);
+                return !orbit.tangent&&orbit.hit===(button.id==='reachable');
+            });
+            if(angle===undefined)return;
+            state.alpha=angle;state.rotating=false;syncInputs();resetParticle();
+        }));
         document.getElementById('reset').addEventListener('click',()=>{
-            state.alpha=62*Math.PI/180;state.height=1.2;state.q=1;state.B=-1;state.rotating=false;heightInput.value=1.2;
-            setMode('rotate');
-            document.querySelectorAll('#chargeGroup button').forEach(b=>b.classList.toggle('active',b.dataset.sign==='1'));
-            document.querySelectorAll('#fieldGroup button').forEach(b=>b.classList.toggle('active',b.dataset.sign==='-1'));
-            rotateBtn.classList.remove('active');rotateBtn.textContent='⟳ 自动改变方向';resetParticle();syncInputs();
+            state.alpha=62*Math.PI/180;state.height=1.2;state.q=1;state.B=-1;speedInput.value='1';
+            syncInputs();setMode('rotate');
         });
         const modeDescriptions={
             rotate:'r 固定时，圆心 C 在以 O 为圆心、r 为半径的圆上移动。先求轨迹圆与直线 y = h 的首个交点 P，再由运动方向确定圆心角 θ 和弧长 s。',
@@ -520,28 +431,30 @@
         function setMode(mode){
             state.demoMode=mode;state.rotating=false;
             const rotationMode=mode==='rotate';
-            if(!rotationMode){
-                state.q=1;state.B=-1;
-                document.querySelectorAll('#chargeGroup button').forEach(button=>button.classList.toggle('active',button.dataset.sign==='1'));
-                document.querySelectorAll('#fieldGroup button').forEach(button=>button.classList.toggle('active',button.dataset.sign==='-1'));
-            }
+            if(!rotationMode){state.q=1;state.B=-1;}
+            syncForceOptions();syncInputs();
             document.querySelectorAll('#modeGroup button').forEach(button=>{
                 const active=button.dataset.mode===mode;
                 button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
             });
-            [angleInput,heightInput,rotateBtn,tangentBtn,...document.querySelectorAll('#chargeGroup button,#fieldGroup button,.checks input')]
+            [angleInput,heightInput,exactTangentInput,rotateBtn,...presetButtons,...document.querySelectorAll('#chargeGroup button,#fieldGroup button,.checks input')]
                 .forEach(control=>control.disabled=!rotationMode);
-            [angleInput.closest('section'),document.getElementById('chargeGroup').closest('section'),document.querySelector('.checks').closest('section')]
-                .forEach(section=>section.classList.toggle('unavailable',!rotationMode));
+            document.getElementById('rotationControls').hidden=!rotationMode;
+            document.getElementById('forceControls').hidden=!rotationMode;
+            document.getElementById('geometryControls').hidden=!rotationMode;
+            rotateBtn.hidden=!rotationMode;
+            document.getElementById('angleConvention').hidden=!rotationMode;
             setText('modeExplanation',modeDescriptions[mode]);
-            document.querySelector('.hint').textContent=rotationMode
-                ?'改变 α：轨迹圆绕发射点 O 旋转，观察交点 P 和弧长 s 的变化'
-                :'本模式采用说明中的固定参数；点击“播放粒子束”观察运动';
+            setText('demoHint',{
+                rotate:'依次切换相交、相切、不相交，比较轨迹圆最高点与上板的位置。',
+                translate:'保持发射方向、半径不变，观察入射点和圆心平移相同的距离。',
+                focus:'粒子速率不同、荷质比相同；观察一周后是否同时回到发射点。',
+                diverge:'粒子同速射入但荷质比不同；观察半径和转过的角度怎样分开。'
+            }[mode]);
             if(rotationMode){
                 specialReadout(['交点位置 xₚ','圆心角 θ','轨迹长度 s','运动时间 t'],['—','—','—','—'],'旋转圆');
                 document.getElementById('positionOut').style.color='';
             }
-            rotateBtn.classList.remove('active');rotateBtn.textContent='⟳ 自动改变方向';
             resetParticle();
         }
         document.querySelectorAll('#modeGroup button').forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
@@ -556,20 +469,20 @@
             if(state.running){
                 const m=model();
                 // Fixed cyclotron angular speed: short and long arcs differ only in flight time.
-                const increment=state.demoMode==='rotate'?.006*Math.PI*dt/m.sweep:.006*dt;
+                const increment=(state.demoMode==='rotate'?.006*Math.PI*dt/m.sweep:.006*dt)*Number(speedInput.value);
                 state.particleT=Math.min(1,state.particleT+increment);
                 if(state.demoMode==='rotate'&&Math.floor(timestamp/28)!==Math.floor((timestamp-16.7*dt)/28))state.trail.push(pointOnOrbit(m,state.particleT));
                 if(state.trail.length>60)state.trail.shift();
                 if(state.particleT>=1){
                     state.running=false;
-                    launchBtn.textContent=state.demoMode!=='rotate'?'↻ 再次播放':m.hit?'↻ 再次发射':'↻ 未碰板，再试一次';
+                    syncPlayback();
                 }
             }
             const m=model();
             if(state.demoMode==='rotate'){
-                setText('stateText',state.rotating?'发射方向改变中':state.running?'粒子运动中':m.tangent?'临界状态：轨迹与板相切':m.hit?(state.particleT>=1?'已到达上板':'轨迹与板相交'):'当前方向无法到达上板');
+                setText('stateText',m.tangent?'临界相切':m.hit?'轨迹与上板相交':'轨迹与上板不相交');
             }
-            const color=state.demoMode==='rotate'&&!m.hit?colors.force:state.running?colors.particle:colors.velocity;
+            const color=state.demoMode==='rotate'?(m.tangent?colors.particle:m.hit?colors.velocity:colors.force):colors.velocity;
             if(pulseColor!==color){pulseColor=color;pulse.style.background=color;pulse.style.boxShadow=`0 0 10px ${color}`;}
             draw();
             if(state.running||state.rotating)invalidate();
