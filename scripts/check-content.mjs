@@ -83,6 +83,17 @@ for (const file of htmlFiles) {
     const source = await readFile(file, "utf8");
     const nodes = elements(parseHtml(source));
     const label = relative(publicDir, file);
+    if (label === "留言工具区.html") {
+        // 演示仍保留在实验清单以接受全站检查，但只能从留言专区发现。
+        const section = nodes.find((node) => node.tagName === "section" && attr(node, "aria-labelledby") === "shipped-heading");
+        const links = section ? elements(section).filter((node) => node.tagName === "a").map((node) => attr(node, "href")) : [];
+        if (!links.length) errors.push(`${label}: 缺少留言需求演示入口`);
+        for (const link of links) {
+            if (!allExperiments.some((item) => item.link === link && item.hidden)) {
+                errors.push(`${label}: 留言需求演示须在清单中设置 hidden: true（${link}）`);
+            }
+        }
+    }
     const ids = new Set();
     for (const node of nodes) {
         const id = attr(node, "id");

@@ -63,6 +63,8 @@ Astro 开发服务器默认位于 `http://localhost:4321`，仅预览静态实�
 
    `image` 或 `icon` 至少填一项；路径必须以 `/` 开头。`hidden: true` 只隐藏首页入口，页面仍能直接访问，也会接受内容和浏览器检查，不用于访问控制。分类 ID、链接、发布日期和必填项由 `src/data/experiments.mjs` 的 Zod schema 校验，首页与检查脚本共享此数据。可见条目按发布时间倒序。
 
+   **留言需求动画**仅在 `public/留言工具区.html` 的「从留言做成的演示」添加入口；在实验清单中保留条目并设置 `"hidden": true`，不出现在首页和首页搜索。内容检查会校验专区中的链接。
+
 4. 将可独立验证的物理计算提取为纯函数，给出模型假设、单位与有效范围。共享模型位于 `public/lab-physics.js`。数值积分优先使用固定时间步 `PhysicsLab.createFixedStepper()`，重力轨道可使用 `PhysicsLab.stepGravity()`；`frameScale()` 适合既有视觉演示的帧率归一化，不替代稳定积分算法。Canvas 可使用 `resizeCanvas()` 与 `observeResize()` 处理设备像素比和容器变化。`createAnimation()` 提供统一动画生命周期。
    SVG 演示在根 `<svg>` 加 `data-lab-export` 和可访问名称，即可使用公共参数链接及 PNG 导出。数值恢复结束会发送 `physicslab:state-restored` 事件，`detail.values` 为原始保存值；依赖多组参数的页面可在此统一恢复局部时间或其它派生状态。
 5. 执行 `npm run validate:full`，检查桌面与手机布局、边界参数及暂停/重置状态。

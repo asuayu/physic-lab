@@ -9,7 +9,8 @@
         "desc": "用同一把刻度尺观察甲乙两车，逐步辨析速度相等、距离最大和位置相同。",
         "image": "/covers/pursuit.svg",
         "link": "/追及相遇.html",
-        "publishedAt": "2026-12-08T20:32:00+08:00"
+        "publishedAt": "2026-12-08T20:32:00+08:00",
+        "hidden": true
       },
       {
         "title": "科里奥利效应：南北半球偏转方向",
@@ -96,7 +97,8 @@
         "desc": "调整场源电荷量，观察平面电势热图；自由拖动 A、B，沿任意方向绘制电势随距离变化曲线。",
         "image": "/covers/electric-potential.svg",
         "link": "/电场电势分布.html",
-        "publishedAt": "2026-12-08T20:32:00+08:00"
+        "publishedAt": "2026-12-08T20:32:00+08:00",
+        "hidden": true
       },
       {
         "title": "镜像法：感应电荷与虚拟像电荷",
