@@ -140,3 +140,10 @@ GitHub Actions Secrets：
 - readiness 或业务探测失败会使发布 job 失败，但不会自动回退，避免在数据库变更后执行不兼容回滚；维护者应根据上面的兼容性条件决定恢复版本。
 
 `dist/`、`.astro/`、`node_modules/`、`.dev.vars` 不应提交。`artifacts/` 是本地检查输出，可按需保留需要审阅的截图或报告。
+## 新留言邮件提醒（可选）
+
+Cloudflare Email Sending 发到一个已验证的站长邮箱。先在 Cloudflare 的 Email Service 中配置发件域并验证收件地址。在 GitHub Actions secrets 中同时配置 `COMMENTS_NOTIFY_FROM` 和 `COMMENTS_NOTIFY_TO`，部署时才会启用邮件绑定和每 5 分钟的补发队列检查。不要把真实收件地址提交到仓库。不配置时站点按原方式保存留言。
+
+- 只处理启用后写入的新留言或回复，不回扫历史。已删除且未发送的留言不会发出。
+- 邮件纯文本包含实验页、编号、昵称和正文。站点接受留言不依赖邮件是否成功；重复提交不会触发第二封。未确认结果的发送不会自动重试，避免重复投递，检查 Worker 日志与 D1 的 `mail_state` / Cloudflare 投递日志确定后再处理。
+- 本地运行 `npm run test:comments`。实发验收时，用公开留言板提交明确标注为测试的留言，然后核对收件箱和投递日志；确认后按站长权限清理测试帖。只有收件箱可见才算验证收到。

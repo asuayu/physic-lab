@@ -35,6 +35,8 @@ function fixture(migrationCount = migrations.length) {
         },
     };
     const env = { COMMENTS_DB: db, COMMENTS_HASH_SALT: "isolated-test-salt", COMMENTS_ADMIN_TOKEN: "isolated-admin-token" };
+    const pendingWork = [];
+    const ctx = { waitUntil(work) { pendingWork.push(work); } };
     const request = async (path, options = {}) => {
         const headers = {
             origin: "https://lab.test",
@@ -43,7 +45,7 @@ function fixture(migrationCount = migrations.length) {
             ...(options.body ? { "content-type": "application/json" } : {}),
             ...options.headers,
         };
-        const response = await worker.fetch(new Request(`https://lab.test${path}`, { ...options, headers }), env);
+        const response = await worker.fetch(new Request(`https://lab.test${path}`, { ...options, headers }), env, ctx);
         return { status: response.status, data: await response.json() };
     };
     const create = (content = "留言", extra = {}, headers = {}) => request("/api/comments", {
@@ -57,7 +59,7 @@ function fixture(migrationCount = migrations.length) {
         return sqlite.prepare("INSERT INTO comments (page_key, parent_id, nickname, content, client_hash, created_at) VALUES (?, ?, '种子', ?, ?, ?) RETURNING id")
             .get(page, parentId, content, hash, createdAt).id;
     };
-    return { sqlite, env, request, create, remove, seed };
+    return { sqlite, env, request, create, remove, seed, pendingWork };
 }
 
 test("health verifies the migrated schema and required idempotency index", async (t) => {
@@ -268,4 +270,54 @@ test("cross-origin writes and invalid identifiers are rejected", async (t) => {
     }
     assert.equal((await f.request("/api/comments?page=%2Ffixture&before=bad")).data.code, "invalid_cursor");
     assert.equal((await f.request("/api/comments/99999999999999999999/replies?page=%2Ffixture")).status, 404);
+});
+
+function mockMail(f, send) {
+    f.env.COMMENTS_NOTIFY_FROM = "notify@example.test";
+    f.env.COMMENTS_NOTIFY_TO = "owner@example.test";
+    f.env.COMMENTS_MAILER = { send };
+}
+
+test("new comments generate one plain-text owner email; retry and cron never resend it", async (t) => {
+    const f = fixture(); t.after(() => f.sqlite.close());
+    f.seed("old comment, no backfill");
+    const sent = [];
+    mockMail(f, async email => { sent.push(email); return { messageId: "test-1" }; });
+    const extra = { page: "/圆环碰撞.html", requestId: "fc7a4f09-9698-413c-a2d6-ec349684714b" };
+    const content = "希望增加逐帧回放。\n<script>不应被解释为 HTML</script>";
+    const [a, b] = await Promise.all([f.create(content, extra), f.create(content, extra)]);
+    assert.deepEqual([a.status, b.status].sort(), [200, 201]);
+    await Promise.all([...f.pendingWork, worker.scheduled(null, f.env)]);
+    await worker.scheduled(null, f.env);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].to, "owner@example.test");
+    assert.match(sent[0].subject, /^\[物理实验室\] 新留言 #\d+$/);
+    assert.match(sent[0].text, /huang-physics\.top\/%E5%9C%86%E7%8E%AF/);
+    assert.match(sent[0].text, /> <script>/);
+    assert.equal(Object.hasOwn(sent[0], "html"), false);
+    const stored = f.sqlite.prepare("SELECT mail_state, mail_message_id FROM comments ORDER BY id").all().map(row => [...Object.values(row)]);
+    assert.deepEqual(stored, [["off", null], ["sent", "test-1"]]);
+});
+
+test("provider failure does not fail a posted comment or retry uncertain delivery", async (t) => {
+    const f = fixture(); t.after(() => f.sqlite.close());
+    let calls = 0;
+    mockMail(f, async () => { calls++; throw new Error("network unavailable"); });
+    assert.equal((await f.create("email failure fixture")).status, 201);
+    await Promise.all(f.pendingWork);
+    await worker.scheduled(null, f.env);
+    assert.equal(calls, 1);
+    assert.equal(f.sqlite.prepare("SELECT mail_state FROM comments").get().mail_state, "uncertain");
+});
+
+test("cron delivers pending mail after interrupted background task, skipping deleted comments", async (t) => {
+    const f = fixture(); t.after(() => f.sqlite.close());
+    const a = f.seed("queued"), b = f.seed("removed");
+    f.sqlite.exec("UPDATE comments SET mail_state = 'pending'");
+    await f.remove(b);
+    let calls = 0;
+    mockMail(f, async () => { calls++; return { messageId: "queued-1" }; });
+    await Promise.all([worker.scheduled(null, f.env), worker.scheduled(null, f.env)]);
+    assert.equal(calls, 1);
+    assert.equal(f.sqlite.prepare("SELECT mail_state FROM comments WHERE id = ?").get(a).mail_state, "sent");
 });

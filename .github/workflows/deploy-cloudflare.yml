@@ -50,6 +50,8 @@ jobs:
       TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
       COMMENTS_ADMIN_TOKEN: ${{ secrets.COMMENTS_ADMIN_TOKEN }}
       COMMENTS_HASH_SALT: ${{ secrets.COMMENTS_HASH_SALT }}
+      COMMENTS_NOTIFY_FROM: ${{ secrets.COMMENTS_NOTIFY_FROM }}
+      COMMENTS_NOTIFY_TO: ${{ secrets.COMMENTS_NOTIFY_TO }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -91,7 +93,16 @@ jobs:
              | if ($site | length) > 0 then .TURNSTILE_SITE_KEY = $site | .TURNSTILE_SECRET_KEY = $secret else . end' \
             | npx wrangler secret bulk
       - name: Publish Worker and validated static assets
-        run: npx wrangler deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "$COMMENTS_NOTIFY_FROM" ] || [ -n "$COMMENTS_NOTIFY_TO" ]; then
+            trap 'rm -f wrangler.comment-mail.generated.json' EXIT
+            node scripts/prepare-comment-mail-config.mjs
+            npx wrangler deploy --config wrangler.comment-mail.generated.json
+          else
+            npx wrangler deploy
+          fi
       - name: Check readiness and read a real comment list
         env:
           COMMENTS_PROBE_URL: https://huang-physics.top

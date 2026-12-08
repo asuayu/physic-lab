@@ -29,3 +29,5 @@ pnpm-debug.log*
 artifacts/npm-cache/
 artifacts/browser/
 artifacts/optimization-verification/
+
+/wrangler.comment-mail.generated.json

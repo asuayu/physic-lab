@@ -1,3 +1,5 @@
+import { deliverCommentMail, drainCommentMail, mailEnabled } from "./comment-mail.js";
+
 const JSON_HEADERS = {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
@@ -309,7 +311,7 @@ async function turnstileVerificationId(hash, id, token) {
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }
 
-async function createComment(request, env, config) {
+async function createComment(request, env, config, ctx) {
     if (!sameOrigin(request)) throw new ApiError(403, "拒绝跨站提交。", "origin_mismatch");
     const body = await parseBody(request);
 
@@ -333,12 +335,13 @@ async function createComment(request, env, config) {
     await validateTurnstile(request, config, body.turnstileToken,
         config.required ? await turnstileVerificationId(hash, id, body.turnstileToken) : null);
     const now = Math.floor(Date.now() / 1000);
+    const enqueueMail = mailEnabled(env);
 
     // SQLite serializes writes. Keep quota, duplicate and parent checks in this
     // one statement so concurrent requests cannot pass stale preflight SELECTs.
     const row = await env.COMMENTS_DB.prepare(`
-        INSERT INTO comments (page_key, parent_id, nickname, content, status, client_hash, created_at, request_id, request_fingerprint)
-        SELECT ?, ?, ?, ?, 'visible', ?, ?, ?, ?
+        INSERT INTO comments (page_key, parent_id, nickname, content, status, client_hash, created_at, request_id, request_fingerprint, mail_state)
+        SELECT ?, ?, ?, ?, 'visible', ?, ?, ?, ?, ?
         WHERE (SELECT COUNT(*) FROM comments WHERE client_hash = ? AND created_at >= ?) < ?
           AND (SELECT COUNT(*) FROM comments WHERE client_hash = ? AND created_at >= ?) < ?
           AND NOT EXISTS (SELECT 1 FROM comments WHERE client_hash = ? AND page_key = ? AND content = ? AND created_at >= ?)
@@ -348,11 +351,16 @@ async function createComment(request, env, config) {
         ON CONFLICT DO NOTHING
         RETURNING id, parent_id, nickname, content, status, created_at
     `).bind(
-        page, parentId, nickname, content, hash, now, id, fingerprint,
+        page, parentId, nickname, content, hash, now, id, fingerprint, enqueueMail ? "pending" : "off",
         hash, now - 60, MINUTE_LIMIT, hash, now - 86400, DAY_LIMIT,
         hash, page, content, now - 600, parentId, parentId, page,
     ).first();
-    if (row) return createdResponse(row);
+    if (row) {
+        if (enqueueMail && ctx?.waitUntil) {
+            ctx.waitUntil(deliverCommentMail(env, row.id).catch(() => console.warn("comment-mail database error", row.id)));
+        }
+        return createdResponse(row);
+    }
     const concurrentReplay = await findReplay(env, hash, id, fingerprint);
     if (concurrentReplay) return createdResponse(concurrentReplay, true);
     if (parentId) {
@@ -417,13 +425,13 @@ async function health(env, config) {
     return json({ ok: true, schemaVersion: SCHEMA_VERSION, turnstile: config.required });
 }
 
-async function apiRouter(request, env) {
+async function apiRouter(request, env, ctx) {
     if (!env.COMMENTS_DB) throw new ApiError(503, "留言数据库尚未配置。", "database_unavailable");
     const config = turnstileConfig(env);
     const url = new URL(request.url);
     if (url.pathname === "/api/comments/health" && request.method === "GET") return health(env, config);
     if (url.pathname === "/api/comments" && request.method === "GET") return listComments(request, env, config);
-    if (url.pathname === "/api/comments" && request.method === "POST") return createComment(request, env, config);
+    if (url.pathname === "/api/comments" && request.method === "POST") return createComment(request, env, config, ctx);
     const replyMatch = url.pathname.match(/^\/api\/comments\/(\d+)\/replies$/);
     if (replyMatch && request.method === "GET" && positiveInteger(replyMatch[1])) return listReplies(request, env, Number(replyMatch[1]));
     const match = url.pathname.match(/^\/api\/comments\/(\d+)$/);
@@ -432,11 +440,14 @@ async function apiRouter(request, env) {
 }
 
 export default {
-    async fetch(request, env) {
+    async scheduled(_controller, env) {
+        await drainCommentMail(env);
+    },
+    async fetch(request, env, ctx) {
         const url = new URL(request.url);
         if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
         try {
-            return await apiRouter(request, env);
+            return await apiRouter(request, env, ctx);
         } catch (error) {
             if (error instanceof ApiError) return json({ error: error.message, code: error.code }, error.status);
             console.error("comments-api", error);
