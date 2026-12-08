@@ -111,6 +111,36 @@ try {
             assert.deepEqual(pageErrors, [], `${path} (${viewport.width}px) pageerror`);
             assert.deepEqual(assetFailures, [], `${path} (${viewport.width}px) missing resources`);
         }
+        await page.goto(new URL("/追及相遇.html", baseUrl).href);
+        await page.getByRole("button", { name: "跳到速度相等" }).click();
+        assert.equal(await page.locator("#time").textContent(), "2.00 s");
+        assert.equal(await page.locator("#distance").textContent(), "12.00 m");
+        assert.match(await page.locator("#status").textContent(), /距离最大临界时刻/);
+        await page.getByRole("button", { name: "跳到两车相遇" }).click();
+        assert.equal(await page.locator("#time").textContent(), "6.90 s");
+        assert.equal(await page.locator("#distance").textContent(), "0.00 m");
+        assert.equal(await page.locator("#star").getAttribute("visibility"), "visible");
+        await page.locator("#forward").click();
+        assert.match(await page.locator("#status").textContent(), /甲已超过乙/);
+        await page.locator("#reset").click();
+        assert.equal(await page.locator("#distance").textContent(), "10.00 m");
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Pursuit must fit mobile width");
+
+        await page.goto(new URL("/电场电势分布.html", baseUrl).href);
+        await page.locator("#bisector").click();
+        await page.waitForFunction(() => document.querySelector("#readout").textContent.includes("φ(A) 0.0 V · φ(B) 0.0 V"));
+        const flat = await page.locator("#profile-trace").getAttribute("d");
+        assert.ok([...flat.matchAll(/[ML][0-9.]+ ([0-9.]+)/g)].every(([, y]) => Number(y) === 119));
+        await page.locator("#axis").click();
+        await page.waitForFunction(() => document.querySelector("#readout").textContent.includes("穿过点电荷"));
+        const split = await page.locator("#profile-trace").getAttribute("d");
+        assert.equal((split.match(/M/g) || []).length, 3);
+        await page.locator('[data-step="q1:1"]').click();
+        await page.waitForFunction(() => document.querySelector("#charge1").textContent === "+3.1 nC");
+        await page.locator("#pickA").click();
+        await page.locator("#map").press("ArrowUp");
+        await page.waitForFunction(() => document.querySelector("#points").textContent.includes("A (-3.00, 0.10)"));
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Potential must fit mobile width");
         console.log(`页面加载与资源检查通过：${pages.length} 页，${viewport.width}px。`);
         await page.goto(baseUrl, { waitUntil: "networkidle" });
         const search = page.locator("#experiment-search");

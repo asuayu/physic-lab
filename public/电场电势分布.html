@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="调整点电荷电荷量，观察电势热图并沿任意线段绘制电势剖面。">
+    <title>电场电势分布 · Physics Lab</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/lab-common.css">
+    <link rel="stylesheet" href="/potential-lab/style.css">
+    <script defer src="/lab-runtime.js"></script>
+    <script type="module" src="/potential-lab/view.mjs"></script>
+</head>
+<body class="document-lab">
+<header><div class="shell"><a href="/">‹ 返回展厅</a></div></header>
+<main class="shell">
+    <div class="tag">高中物理 · 静电场</div>
+    <h1>电场电势分布</h1>
+    <p class="muted">改变两个场源的电荷量，再沿任意线段观察电势怎样变化。</p>
+    <section class="card" aria-labelledby="controls">
+        <h2 id="controls">场源电荷</h2>
+        <div class="actions">
+            <button type="button" data-preset="single">单个正电荷</button>
+            <button type="button" data-preset="opposite">等量异号</button>
+            <button type="button" data-preset="same">等量同号</button>
+            <button type="button" id="animate" aria-pressed="false">播放 Q₂ 变号</button>
+        </div>
+        <div class="q-grid">
+            <div class="q">
+                <label for="q1">Q₁（左）<output id="charge1" for="q1"></output></label>
+                <div class="step range-steps">
+                    <button type="button" data-step="q1:-1" aria-label="减小 Q₁">−</button>
+                    <input type="range" min="-6" max="6" step="0.1" id="q1" value="3" data-lab-step="off" data-lab-precision="off">
+                    <button type="button" data-step="q1:1" aria-label="增大 Q₁">＋</button>
+                </div>
+            </div>
+            <div class="q">
+                <label for="q2">Q₂（右）<output id="charge2" for="q2"></output></label>
+                <div class="step range-steps">
+                    <button type="button" data-step="q2:-1" aria-label="减小 Q₂">−</button>
+                    <input type="range" min="-6" max="6" step="0.1" id="q2" value="-3" data-lab-step="off" data-lab-precision="off">
+                    <button type="button" data-step="q2:1" aria-label="增大 Q₂">＋</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="plots">
+        <section class="card">
+            <h2>xOy 平面电势热图</h2>
+            <p class="muted" id="directions">拖动 A、B，或选择端点后点击画面定位；也可用方向键，每次移动 0.1 m。</p>
+            <div class="actions">
+                <button id="pickA" type="button" aria-pressed="true">定位 A</button>
+                <button id="pickB" type="button" aria-pressed="false">定位 B</button>
+                <button id="axis" type="button">沿两电荷连线</button>
+                <button id="bisector" type="button">沿中垂线</button>
+            </div>
+            <div class="map" id="map" role="group" tabindex="0" aria-label="电势热图及可移动的剖面端点" aria-describedby="directions">
+                <canvas id="heat" data-lab-export width="240" height="160" aria-hidden="true"></canvas>
+                <svg id="overlay" viewBox="0 0 540 360" aria-hidden="true"></svg>
+            </div>
+            <div class="legend" aria-hidden="true"></div>
+            <div class="legend-labels"><span>≤ −60 V</span><span>0 V</span><span>≥ ＋60 V</span></div>
+            <p class="muted stats" id="points"></p>
+        </section>
+        <section class="card">
+            <h2>沿 A → B 的电势剖面</h2>
+            <p class="muted">横轴是从 A 点出发的距离 s，不是 x 坐标。</p>
+            <svg id="profile" viewBox="0 0 420 290" role="img" aria-label="沿线段 A 到 B 的电势距离图像"></svg>
+            <p class="stats" id="readout"></p>
+            <p class="muted">上下虚线标出显示范围。超出范围的部分不显示；经过非零点电荷时，电势发散，曲线断开。</p>
+            <p class="insight">先预测：当电荷等量异号时，为什么沿中垂线的电势处处为零？</p>
+        </section>
+    </div>
+    <section class="card">
+        <h2>电势是标量，可以代数相加</h2>
+        <p>以无穷远为零电势点，φ = k(Q₁/r₁ + Q₂/r₂)。r₁、r₂ 是观察点到场源的距离。正负电势能抵消，但 φ = 0 不代表电场强度为零。</p>
+    </section>
+</main>
+</body>
+</html>

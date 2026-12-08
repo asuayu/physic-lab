@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs><g id="car"><path d="M-51 6Q-49-9-31-13L-17-32Q-13-36-5-36H19Q28-36 34-24L42-12Q52-9 52 4V16H-51Z" fill="#162134"/><path d="M-18-13-6-28H16Q22-28 28-13Z" fill="#c5d9e8"/><circle cx="-28" cy="16" r="10" fill="#162134" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="10" fill="#162134" stroke="#fff" stroke-width="3"/></g></defs>
+<rect width="640" height="360" fill="#eaf1f7"/><rect x="41" y="38" width="558" height="284" rx="29" fill="#fff"/>
+<path d="M85 137h469M85 209h469" stroke="#dbe6f0" stroke-width="4"/><use href="#car" x="195" y="119"/><use href="#car" x="458" y="191"/>
+<path d="M195 137v106m263-34v34M195 236v12m0-6h263m0-6v12" stroke="#42789e" fill="none" stroke-width="3"/>
+<path d="M100 273h438m-438-13v13m55-7v7m55-13v13m55-7v7m55-13v13m55-7v7m55-13v13m55-7v7m54-13v13" stroke="#3a5673" stroke-width="3" fill="none"/>
+</svg>

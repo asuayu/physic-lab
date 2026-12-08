@@ -319,6 +319,15 @@
                 line-height: 1.65;
             }
 
+            .shipped-section { margin-bottom: 46px; }
+            .shipped-section .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .shipped-section .tool-card { display: flex; flex-direction: column; min-height: 0; }
+            .shipped-section img { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
+            .shipped-section .tool-copy { padding: 19px 22px; }
+            @media (max-width: 620px) {
+                .shipped-section .tool-grid { grid-template-columns: 1fr; }
+            }
+
             .tool-grid {
                 display: grid;
                 grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.7fr);
@@ -512,6 +521,33 @@
                             <h3>列出希望调节的量</h3>
                             <p>比如质量、速度、角度、场强，并说明希望同步显示哪些公式或曲线。</p>
                         </article>
+                    </div>
+                </section>
+
+                <section class="shipped-section" aria-labelledby="shipped-heading">
+                    <div class="section-heading">
+                        <h2 id="shipped-heading">从留言做成的演示</h2>
+                        <p>两条课堂需求已做成可以直接操作的实验。</p>
+                    </div>
+                    <div class="tool-grid">
+                        <a class="tool-card" href="/追及相遇.html">
+                            <img src="/covers/pursuit.svg" alt="">
+                            <div class="tool-copy">
+                                <span class="tool-kicker">已上线 · 力学</span>
+                                <h3>追及相遇</h3>
+                                <p>两车什么时候间距最大？什么时候才真正相遇？</p>
+                                <span class="tool-enter">打开演示 →</span>
+                            </div>
+                        </a>
+                        <a class="tool-card" href="/电场电势分布.html">
+                            <img src="/covers/electric-potential.svg" alt="">
+                            <div class="tool-copy">
+                                <span class="tool-kicker">已上线 · 电磁学</span>
+                                <h3>电场电势分布</h3>
+                                <p>调电荷量、任意选线，观察热图与电势剖面。</p>
+                                <span class="tool-enter">打开演示 →</span>
+                            </div>
+                        </a>
                     </div>
                 </section>
 

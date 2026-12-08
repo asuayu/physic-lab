@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="用同一把刻度尺观察匀加速追匀速，辨析速度相等、距离最大和位置相同。">
+    <title>追及相遇 | Physics Lab</title>
+    <link rel="stylesheet" href="/lab-common.css">
+    <link rel="stylesheet" href="/pursuit-lab/style.css">
+    <script src="/lab-runtime.js" defer></script>
+    <script type="module" src="/pursuit-lab/page.mjs"></script>
+</head>
+<body class="document-lab" data-lab-document>
+    <main>
+        <header class="mast">
+            <a href="/">‹ 返回展厅</a>
+            <span>PHYSICS LAB / 高一 · 运动学</span>
+        </header>
+        <section class="intro" aria-labelledby="lab-title">
+            <h1 id="lab-title">追及相遇</h1>
+            <p>甲从静止开始，以 1 m/s² 向右加速；乙领先 10 m，以 2 m/s 向右匀速行驶。</p>
+        </section>
+        <section class="lab" aria-label="双车运动演示">
+            <div class="readouts">
+                <div><span>时间 <i>t</i></span><strong id="time">0.00 s</strong></div>
+                <div><span>甲车速度</span><strong id="velocity-a">0.00 m/s</strong></div>
+                <div><span>乙车速度</span><strong id="velocity-b">2.00 m/s</strong></div>
+                <div><span>两车间距</span><strong id="distance">10.00 m</strong></div>
+            </div>
+            <div class="scene">
+                <svg id="scene" data-lab-export viewBox="0 0 800 235" role="img" aria-labelledby="diagram-title">
+                    <title id="diagram-title">共用同一条水平位置轴的甲乙两车与刻度尺</title>
+                    <defs>
+                        <g id="car-icon">
+                            <path d="M-30 1 Q-29 -8 -18 -9 L-10 -20 Q-8 -23 -4 -23 H10 Q16 -23 19 -16 L23 -8 Q31 -6 31 1 V10 H-30 Z" fill="#151a21"/>
+                            <path d="M-11 -10 L-5 -18 H9 Q13 -18 16 -10 Z" fill="#d6dfeb"/>
+                            <circle cx="-17" cy="10" r="6" fill="#151a21" stroke="#fff" stroke-width="2"/>
+                            <circle cx="18" cy="10" r="6" fill="#151a21" stroke="#fff" stroke-width="2"/>
+                        </g>
+                    </defs>
+                    <rect width="800" height="235" fill="#fff"/>
+                    <path d="M53 79H753 M53 138H753" stroke="#e1e7ef" stroke-width="3"/>
+                    <g id="ruler"></g>
+                    <path id="guides" d="" fill="none" stroke="#5e7896" stroke-width="1.6" stroke-dasharray="4 5"/>
+                    <path id="bracket" d="" fill="none" stroke="#426b96" stroke-width="2"/>
+                    <g id="car-a">
+                        <title>甲车（匀加速）</title><use href="#car-icon" />
+                        <text x="0" y="-32" text-anchor="middle" class="car-label">甲</text>
+                        <circle cy="15" r="3" fill="#2c688d"/>
+                    </g>
+                    <g id="car-b">
+                        <title>乙车（匀速）</title><use href="#car-icon" />
+                        <text x="0" y="-32" text-anchor="middle" class="car-label">乙</text>
+                        <circle cy="15" r="3" fill="#2c688d"/>
+                    </g>
+                    <g id="star" visibility="hidden" aria-label="五角星标注相遇点">
+                        <path d="M0 -13 3.8 -4.1 13 -4 5.8 1.9 8.2 11 -0 6.1 -8.2 11 -5.8 1.9 -13 -4 -3.8 -4.1Z" fill="#f3bc48" stroke="#7b5208" stroke-width="1.4"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="controls">
+                <div class="timeline">
+                    <button type="button" id="back" aria-label="后退 0.1 秒">−</button>
+                    <input id="seek" data-lab-precision="off" type="range" min="0" max="7.5" value="0" step="any" aria-label="演示进度">
+                    <button type="button" id="forward" aria-label="前进 0.1 秒">+</button>
+                </div>
+                <div class="actions">
+                    <button type="button" id="play" class="primary">播放</button>
+                    <button type="button" id="reset">从头开始</button>
+                    <button type="button" id="equal">跳到速度相等</button>
+                    <button type="button" id="meet">跳到两车相遇</button>
+                    <label class="pause"><input type="checkbox" id="autopause" checked> 关键时刻暂停</label>
+                </div>
+            </div>
+            <p id="status" class="status" role="status">起点：乙车在甲车前方 10.00 m。</p>
+            <p class="scene-note">上下两行只为方便看清车身；比较的是两车标记点在同一水平坐标轴上的位置。甲、乙视为质点，不模拟碰撞。</p>
+        </section>
+        <section class="explain" aria-labelledby="how-title">
+            <h2 id="how-title">为什么速度相等时还没追上？</h2>
+            <p>速度相等只意味着间距在那一刻不再增大。此前乙更快，间距增大；此后甲更快，间距缩小。直到两车<strong>位置相同</strong>，才真正相遇。</p>
+            <div class="formulas">
+                <p><span>甲的位移</span><b>x₁ = ½at²</b><small>从坐标原点出发</small></p>
+                <p><span>乙的位移</span><b>x₂ = v₀t</b><small>乙的位置为 s₀ + x₂</small></p>
+                <p><span>乙相对甲的位置差</span><b>Δx = x₂ + s₀ − x₁</b><small>实际间距 |Δx|；超过后 Δx &lt; 0</small></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

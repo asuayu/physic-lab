@@ -1,0 +1,56 @@
+:root {color-scheme:light; font-family:system-ui,"Microsoft YaHei",sans-serif; color:#172235; background:#f4f7fa}
+*,*::before,*::after{box-sizing:border-box}
+body.document-lab{margin:0; min-height:100vh; background:#f4f7fa;color:#172235}
+main{width:min(960px,calc(100% - 32px));margin:0 auto;padding:22px 0 44px}
+.mast{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#4a5d73;font-size:.8rem;letter-spacing:.04em}
+.mast a{color:#1b5576;text-decoration:none;font-size:.9rem;font-weight:700}
+.intro{margin:26px 0 18px}
+.intro h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.07;letter-spacing:-.04em;margin:0 0 12px}
+.intro p,.explain p{margin:0;color:#41536a;line-height:1.65}
+.lab,.explain{border:1px solid #d6e0ea;border-radius:18px;background:#fff}
+.lab{overflow:hidden}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f8fafd;border-bottom:1px solid #d6e0ea}
+.readouts>div{padding:14px clamp(9px,2vw,22px);display:grid;gap:4px}
+.readouts>div+div{border-left:1px solid #e1e7ef}
+.readouts span{color:#4a5e74;font-size:.82rem}
+.readouts strong{font-variant-numeric:tabular-nums;font-size:clamp(.98rem,2.7vw,1.45rem);white-space:nowrap}
+.scene{padding:8px 10px 0}
+.scene svg{display:block;width:100%;height:auto;max-height:34vh}
+.scene svg text{fill:#32465d;font:500 18px system-ui,sans-serif}
+.scene svg .car-label{fill:#182538;font-size:21px;font-weight:750}
+.controls{display:grid;gap:10px;padding:0 18px 12px}
+.timeline{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.timeline input{width:100%;height:40px;min-width:0;margin:0;accent-color:#265f85}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button{font:inherit;font-size:.92rem;font-weight:700;min-height:40px;border:1px solid #beccdb;border-radius:9px;padding:5px 12px;background:#fff;color:#23435c;cursor:pointer}
+button:hover{background:#eaf2f8}
+button.primary{color:#fff;background:#174f73;border-color:#174f73;min-width:70px}
+button.primary:hover{background:#1f628b}
+:focus-visible{outline:3px solid #287ea3;outline-offset:3px}
+.timeline button{line-height:1;min-width:43px;font-size:1.17rem}
+.pause{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:.88rem;color:#40556c;cursor:pointer}
+.pause input{width:16px;height:16px;accent-color:#174f73}
+.status{padding:9px 12px;margin:0 18px;border-radius:8px;background:#eef5fb;color:#244760;font-weight:700;line-height:1.45}
+.status[data-event="true"]{color:#533500;background:#fff0c9}
+.scene-note{margin:8px 18px 15px;color:#526379;font-size:.78rem;line-height:1.5}
+.explain{margin-top:15px;padding:20px}
+.explain h2{font-size:1.25rem;margin:0 0 8px}
+.formulas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0 0}
+.formulas p{display:grid;gap:4px;padding:10px;background:#f4f7fa;border-radius:8px;color:#2b4258}
+.formulas span,.formulas small{font-size:.82rem}
+.formulas b{color:#142f49}
+@media(max-width:570px){
+ main{width:calc(100% - 20px);padding-top:15px}
+ .intro{margin:20px 2px 14px}
+ .intro p{font-size:.87rem}
+ .lab,.explain{border-radius:12px}
+ .readouts>div{padding:9px 5px;text-align:center}
+ .readouts span{font-size:.75rem}
+ .readouts strong{font-size:.86rem}
+ .scene{padding:12px 0 5px}
+ .controls{padding:0 10px 10px}
+ .status,.scene-note{margin-left:10px;margin-right:10px}
+ .status{font-size:.88rem}
+ .explain{padding:15px}
+ .formulas{grid-template-columns:1fr}
+}
