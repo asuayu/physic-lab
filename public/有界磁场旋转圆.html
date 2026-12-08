@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
-    <meta name="description" content="用旋转圆、平移圆、磁汇聚和磁发散模型观察有界磁场中带电粒子的轨迹、交点、荷质比与运动周期。">
+    <meta name="description" content="用旋转圆、平移圆、放缩圆、磁汇聚和磁发散模型观察有界磁场中带电粒子的轨迹、交点、荷质比与运动周期。">
     <title>有界磁场中的带电粒子｜旋转圆法</title>
     <link rel="stylesheet" href="/lab-common.css">
     <link rel="stylesheet" href="/magnetic-circle.css">
@@ -22,10 +22,12 @@
         <div class="mode-grid" id="modeGroup" role="group" aria-label="典型模型">
             <button type="button" data-mode="rotate" class="active" aria-pressed="true">旋转圆</button>
             <button type="button" data-mode="translate" aria-pressed="false">平移圆</button>
+            <button type="button" data-mode="scale" aria-pressed="false">放缩圆</button>
             <button type="button" data-mode="focus" aria-pressed="false">磁汇聚</button>
             <button type="button" data-mode="diverge" aria-pressed="false">磁发散</button>
         </div>
-        <section class="quick-controls" id="rotationControls" data-lab-precision-panel aria-label="发射参数与临界状态">
+        <section class="quick-controls" id="parameterControls" data-lab-precision-panel aria-label="实验参数与课堂预设">
+            <div class="rotation-inputs" id="rotationControls">
             <input id="exactTangent" type="checkbox" hidden>
             <div class="parameters">
                 <div class="parameter">
@@ -42,8 +44,72 @@
                 <button type="button" id="reachable">相交</button>
                 <button type="button" id="tangent">相切</button>
                 <button type="button" id="unreachable">不相交</button>
-                <div data-lab-precision-anchor></div>
             </div>
+            </div>
+            <div id="group-translate" class="model-parameters" data-model-parameters="translate" hidden>
+                <div class="parameters">
+                    <div class="parameter">
+                        <label class="value-row" for="translate-entryHeight"><span>入射高度 h/r</span><output id="translate-entryHeight-out" for="translate-entryHeight">1</output></label>
+                        <input id="translate-entryHeight" type="range" min="0" max="1.41" step="0.01" value="1" data-scene-knob="entryHeight" disabled>
+                    </div>
+                    <div class="parameter">
+                        <label class="value-row" for="translate-fieldDirection"><span>磁场方向（−1 向里，+1 向外）</span><output id="translate-fieldDirection-out" for="translate-fieldDirection">1</output></label>
+                        <input id="translate-fieldDirection" type="range" min="-1" max="1" step="2" value="1" data-scene-knob="fieldDirection" disabled>
+                    </div>
+                </div>
+                <div class="presets" role="group" aria-label="快捷情景">
+                    <button type="button" data-scene-preset="0" disabled>较低：穿出 AC</button>
+                    <button type="button" data-scene-preset="1" disabled>临界：相切后仍在场内</button>
+                    <button type="button" data-scene-preset="2" disabled>较高：提前穿出 BC</button>
+                    <button type="button" data-scene-preset="3" disabled>反向：从 A 附近入射</button>
+                </div>
+            </div>
+            <div id="group-scale" class="model-parameters" data-model-parameters="scale" hidden>
+                <div class="parameters">
+                    <div class="parameter">
+                        <label class="value-row" for="scale-r"><span>半径比 r/ab（随速率增大）</span><output id="scale-r-out" for="scale-r">0.7</output></label>
+                        <input id="scale-r" type="range" min="0.18" max="1.35" step="0.01" value="0.7" data-scene-knob="r" disabled>
+                    </div>
+                </div>
+                <div class="presets" role="group" aria-label="快捷情景">
+                    <button type="button" data-scene-preset="0" disabled>从 ab 出射</button>
+                    <button type="button" data-scene-preset="1" disabled>恰好到 b</button>
+                    <button type="button" data-scene-preset="2" disabled>从 bc 出射</button>
+                </div>
+            </div>
+            <div id="group-focus" class="model-parameters" data-model-parameters="focus" hidden>
+                <div class="parameters">
+                    <div class="parameter">
+                        <label class="value-row" for="focus-focusSpread"><span>入射扇形半角</span><output id="focus-focusSpread-out" for="focus-focusSpread">55 °</output></label>
+                        <input id="focus-focusSpread" type="range" min="0" max="75" step="1" value="55" data-scene-knob="focusSpread" data-lab-precision-unit="°" disabled>
+                    </div>
+                    <div class="parameter">
+                        <label class="value-row" for="focus-lensCount"><span>粒子束条数</span><output id="focus-lensCount-out" for="focus-lensCount">5</output></label>
+                        <input id="focus-lensCount" type="range" min="3" max="9" step="2" value="5" data-scene-knob="lensCount" disabled>
+                    </div>
+                </div>
+                <div class="presets" role="group" aria-label="快捷情景">
+                    <button type="button" data-scene-preset="0" disabled>只沿 AO 入射</button>
+                    <button type="button" data-scene-preset="1" disabled>扇形入射</button>
+                </div>
+            </div>
+            <div id="group-diverge" class="model-parameters" data-model-parameters="diverge" hidden>
+                <div class="parameters">
+                    <div class="parameter">
+                        <label class="value-row" for="diverge-chargeSpread"><span>荷质比最大偏差</span><output id="diverge-chargeSpread-out" for="diverge-chargeSpread">35 %</output></label>
+                        <input id="diverge-chargeSpread" type="range" min="0" max="50" step="1" value="35" data-scene-knob="chargeSpread" data-lab-precision-unit="%" disabled>
+                    </div>
+                    <div class="parameter">
+                        <label class="value-row" for="diverge-lensCount"><span>粒子束条数</span><output id="diverge-lensCount-out" for="diverge-lensCount">5</output></label>
+                        <input id="diverge-lensCount" type="range" min="3" max="9" step="2" value="5" data-scene-knob="lensCount" disabled>
+                    </div>
+                </div>
+                <div class="presets" role="group" aria-label="快捷情景">
+                    <button type="button" data-scene-preset="0" disabled>同一荷质比</button>
+                    <button type="button" data-scene-preset="1" disabled>荷质比分散</button>
+                </div>
+            </div>
+            <div data-lab-precision-anchor></div>
         </section>
         <section class="transport" aria-label="动态演示">
             <button type="button" class="primary" id="launch">▶ 发射粒子</button>
@@ -56,14 +122,19 @@
         <div class="canvas-container" id="stage">
             <canvas id="simCanvas" role="img" tabindex="0" aria-label="带电粒子轨迹演示。画布获焦后，按空格播放或暂停。"></canvas>
         </div>
+        <div class="scene-scrubber" id="sceneScrubber" hidden>
+            <label for="sceneTimeline">演示进度</label>
+            <input id="sceneTimeline" type="range" min="0" max="1000" value="0" step="1" data-lab-precision="off" disabled>
+        </div>
         <section class="readout" aria-label="轨迹测量">
-            <div class="readout-head"><span class="pulse" id="pulse" aria-hidden="true"></span><span id="stateText" role="status">轨迹与上板相交</span><span id="playbackStatus" class="playback-status">待发射</span></div>
+            <div class="readout-head"><span class="pulse" id="pulse" aria-hidden="true"></span><span id="stateText" role="status">轨迹与上板相交</span><span id="playbackStatus" class="playback-status">待发射</span><span class="scene-clock" id="sceneClock" hidden></span><span class="scene-clock" id="scenePhase" hidden></span></div>
             <dl class="readout-grid">
                 <div><dt id="positionLabel">交点位置 xₚ</dt><dd id="positionOut">—</dd></div>
                 <div><dt id="sweepLabel">圆心角 θ</dt><dd id="sweepOut">—</dd></div>
                 <div><dt id="lengthLabel">轨迹长度 s</dt><dd id="lengthOut">—</dd></div>
                 <div><dt id="timeLabel">运动时间 t</dt><dd id="timeOut">—</dd></div>
             </dl>
+            <dl class="readout-grid" id="extraMetrics" hidden></dl>
         </section>
         <p class="hint" id="demoHint">依次切换相交、相切、不相交，比较轨迹圆最高点与上板的位置。</p>
     </main>
@@ -94,7 +165,11 @@
                 <label class="check"><input id="showGeometry" type="checkbox" checked> 显示半径与圆心角</label>
             </div>
         </section>
-        <section class="section legend" aria-label="图例">
+        <section class="section" id="sceneGeometry" hidden>
+            <h2 class="section-title">课堂辅助</h2>
+            <label class="check"><input id="sceneGuides" type="checkbox" checked> 显示未走过的路径和辅助圆</label>
+        </section>
+        <section class="section legend" id="rotationLegend" aria-label="图例">
             <h2 class="section-title">图例</h2>
             <span class="key-particle">粒子</span><span class="key-orbit">轨迹</span><span class="key-velocity">速度 v</span><span class="key-force">洛伦兹力 F<sub>L</sub></span>
         </section>
@@ -102,6 +177,10 @@
 
     <script type="module">
         import { magneticOrbit } from "/lab-physics.js";
+        import { translateScene } from "/magnetic-models/translate-circle.mjs";
+        import { scaleScene } from "/magnetic-models/scale-circle.mjs";
+        import { focusScene, divergeScene } from "/magnetic-models/focus-diverge.mjs";
+        import { paintScene } from "/magnetic-models/render-scenes.mjs";
 
         const canvas = document.getElementById('simCanvas');
         const ctx = canvas.getContext('2d');
@@ -113,6 +192,14 @@
         const launchBtn = document.getElementById('launch');
         const rotateBtn = document.getElementById('rotate');
         const speedInput = document.getElementById('speed');
+        const specialScenes = { translate: translateScene, scale: scaleScene, focus: focusScene, diverge: divergeScene };
+        let special = null;
+        const sceneClock = document.getElementById('sceneClock');
+        const sceneTimeline = document.getElementById('sceneTimeline');
+        const scenePhase = document.getElementById('scenePhase');
+        const extraMetrics = document.getElementById('extraMetrics');
+        const sceneGuides = document.getElementById('sceneGuides');
+        const sceneInputs = [...document.querySelectorAll('[data-scene-knob]')];
         const exactTangentInput = document.getElementById('exactTangent');
         const presetButtons = [...document.querySelectorAll('.presets button')];
         const pulse = document.getElementById('pulse');
@@ -223,78 +310,46 @@
             text('α',{x:O.x-43*Math.cos(state.alpha/2),y:O.y+43*Math.sin(state.alpha/2)},colors.geometry);
         }
 
-        function drawSpecialField() {
-            const w=stage.clientWidth,h=stage.clientHeight;
-            const gradient=ctx.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'rgba(124,58,237,.035)');gradient.addColorStop(1,'rgba(124,58,237,.12)');
-            ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
-            ctx.save();ctx.strokeStyle='rgba(167,139,250,.19)';ctx.lineWidth=1;
-            for(let x=28;x<w;x+=42)for(let y=32;y<h;y+=42){ctx.beginPath();ctx.moveTo(x-3,y-3);ctx.lineTo(x+3,y+3);ctx.moveTo(x+3,y-3);ctx.lineTo(x-3,y+3);ctx.stroke();}
-            ctx.restore();
-        }
-
-        function drawOrbitCircle(C,r,color='rgba(167,139,250,.35)',dash=[6,7]) {
-            ctx.save();ctx.strokeStyle=color;ctx.lineWidth=1.3;ctx.setLineDash(dash);ctx.beginPath();ctx.arc(C.x,C.y,r,0,Math.PI*2);ctx.stroke();ctx.restore();
-        }
-
-        function orbitParticle(O,r,phase) {
-            const C={x:O.x-r,y:O.y}, angle=-phase;
-            return {C,P:{x:C.x+r*Math.cos(angle),y:C.y+r*Math.sin(angle)}};
-        }
-
-        function specialReadout(labels,values,title) {
-            ['position','sweep','length','time'].forEach((key,i)=>{
-                setText(key+'Label',labels[i]);
-                setText(key+'Out',values[i]);
+        function setupSpecial(){
+            const definition=specialScenes[state.demoMode];
+            if(!definition){special=null;extraMetrics.hidden=true;return;}
+            const group=document.getElementById('group-'+state.demoMode);
+            const params=Object.fromEntries([...group.querySelectorAll('[data-scene-knob]')].map(input=>[input.dataset.sceneKnob,Number(input.value)]));
+            special=definition.create(params);
+            const keys=['position','sweep','length','time'];
+            keys.forEach((key,i)=>{
+                const [label,value]=special.metrics[i]??['—','—'];
+                setText(key+'Label',label);setText(key+'Out',value);
             });
-            setText('stateText',title);
+            const rows=special.metrics.slice(4).map(([label,value])=>{
+                const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+                dt.textContent=label;dd.textContent=value;div.append(dt,dd);return div;
+            });
+            extraMetrics.replaceChildren(...rows);extraMetrics.hidden=rows.length===0;
+            setText('stateText',special.status);
+            document.getElementById('positionOut').style.color='';
         }
-
-        function drawSpecialMode(mode) {
-            const w=stage.clientWidth,h=stage.clientHeight;
-            ctx.clearRect(0,0,w,h);drawSpecialField();
-            const t=state.particleT;
-            const baseY=h*.56, baseX=w*.57, R=Math.min(92,w*.085,h*.16);
-
-
-            if(mode==='translate') {
-                const offsets=[-2,-1,0,1,2].map(n=>n*R*1.12);
-                offsets.forEach((dx,i)=>{
-                    const O={x:baseX+dx,y:baseY}, item=orbitParticle(O,R,Math.PI*1.55*t);
-                    drawOrbitCircle(item.C,R,`rgba(167,139,250,${.18+i*.045})`);
-                    dot(O,3.5,'#4ade80');dot(item.C,2.8,'#38bdf8');dot(item.P,6,colors.particle,'#fff5c9');
-                    line(O,item.C,'rgba(56,189,248,.32)',1,[4,5]);
-                    if(i===2)arrow(O,{x:0,y:1},colors.velocity,'v',40);
-                });
-                line({x:baseX-2.4*R,y:baseY+22},{x:baseX+2.4*R,y:baseY+22},'rgba(74,222,128,.55)',1.2,[5,5]);
-                text('入射点整体平移 Δx',{x:baseX,y:baseY+46},'#9fb5cc','center',13);
-                specialReadout(['轨迹圆数量','半径关系','速度关系','圆心位移'],['5 个','r 相同','v 平行同速','ΔC = ΔO'],'平移圆演示');
-            } else if(mode==='focus') {
-                const radii=[.58,.72,.86,1,1.14,1.28,1.42].map(k=>R*k);
-                const O={x:baseX-R*.15,y:baseY+R*.55}, phase=Math.PI*2*t;
-                radii.forEach((r,i)=>{
-                    const item=orbitParticle(O,r,phase);drawOrbitCircle(item.C,r,`rgba(56,189,248,${.14+i*.035})`);
-                    dot(item.P,5,i===3?colors.particle:'rgba(251,191,36,.72)');
-                });
-                dot(O,7,colors.green,'#eafff0');text('焦点 O',{x:O.x-11,y:O.y+24},colors.green,'right',13);
-                text('不同速率 → 不同 r；相同 q/m → 相同 ω',{x:w*.58,y:h*.84},'#9fb5cc','center',13);
-                specialReadout(['速率范围','轨道半径','角速度 ω','汇聚时刻'],['0.58v–1.42v','∝ v','相同','T = 2π/ω'],'同周期磁汇聚');
-            } else {
-                const factors=[.62,.78,.92,1.08,1.25,1.45];
-                const O={x:baseX-R*.55,y:baseY+R*.55};
-                factors.forEach((k,i)=>{
-                    const r=R/k, phase=Math.PI*1.55*k*t, item=orbitParticle(O,r,phase);
-                    drawOrbitCircle(item.C,r,`rgba(251,113,133,${.12+i*.04})`);
-                    dot(item.P,5,`hsl(${35-i*5} 90% ${62+i*2}%)`);
-                });
-                dot(O,7,colors.green,'#eafff0');text('同一入射点',{x:O.x-10,y:O.y+25},colors.green,'right',13);
-                text('荷质比不同，半径和角速度都不同',{x:w*.50,y:h*.84},'#9fb5cc','center',13);
-                specialReadout(['荷质比范围','轨道半径','角速度 ω','束流结果'],['0.62–1.45','各不相同','各不相同','逐渐分离'],'荷质比分散');
+        function drawSpecialMode(){
+            const t=state.particleT*special.duration;
+            paintScene(ctx,stage.clientWidth,stage.clientHeight,special,t,sceneGuides.checked);
+            sceneTimeline.value=String(Math.round(state.particleT*1000));
+            sceneTimeline.setAttribute('aria-valuetext',Math.round(state.particleT*100)+'%');
+            setText('sceneClock','ω₀t = '+t.toFixed(2));
+            const beam=special.particles.find(particle=>particle.main);
+            const e=beam?.events;
+            scenePhase.hidden=!e;
+            if(e){
+                const phase=t<e.firstExit.t?'首次磁偏转'
+                    : !e.electricEntry||t<e.electricEntry.t?'离开磁场'
+                    : t<e.electricExit.t?(e.electricTurn&&t>=e.electricTurn.t?'电场折返':'进入电场')
+                    : !e.returnEntry||t<e.returnEntry.t?'离开电场'
+                    : t<e.finalExit.t?'再次磁偏转':'已从磁场出射';
+                setText('scenePhase','参考粒子：'+phase);
             }
-            document.getElementById('positionOut').style.color=mode==='diverge'?colors.force:mode==='focus'?colors.velocity:'';
         }
 
         function draw() {
-            if(state.demoMode!=='rotate'){drawSpecialMode(state.demoMode);return;}
+            if(special){drawSpecialMode();return;}
             const vp=viewport(), m=model(), O=screen(m.O,vp), C=screen(m.C,vp);
             const plateY=screen({x:0,y:state.height},vp).y;
             ctx.clearRect(0,0,stage.clientWidth,stage.clientHeight); drawField(vp,plateY);
@@ -419,15 +474,17 @@
             state.alpha=angle;state.rotating=false;syncInputs();resetParticle();
         }));
         document.getElementById('reset').addEventListener('click',()=>{
+            if(special){
+                const group=document.getElementById('group-'+state.demoMode);
+                group.querySelectorAll('[data-scene-knob]').forEach(input=>{
+                    input.value=input.defaultValue;input.dispatchEvent(new Event('input',{bubbles:true}));
+                });
+                speedInput.value='1';resetParticle();return;
+            }
             state.alpha=62*Math.PI/180;state.height=1.2;state.q=1;state.B=-1;speedInput.value='1';
             syncInputs();setMode('rotate');
         });
-        const modeDescriptions={
-            rotate:'r 固定时，圆心 C 在以 O 为圆心、r 为半径的圆上移动。先求轨迹圆与直线 y = h 的首个交点 P，再由运动方向确定圆心角 θ 和弧长 s。',
-            translate:'固定 q > 0、B 向里和竖直向上的初速度。平移发射点时，半径和转向不变，圆心随发射点平移相同距离。',
-            focus:'固定 q > 0、B 向里。不同速率粒子的半径不同，但荷质比相同时 ω = |q|B/m 相同，经过一个周期同时回到发射点。',
-            diverge:'固定同速、同方向入射和 B 向里。粒子的正荷质比不同，因此半径与角速度均不同，束流逐渐分离。',
-        };
+        const rotationDescription='r 固定时，圆心 C 在以 O 为圆心、r 为半径的圆上移动。先求轨迹圆与直线 y = h 的首个交点 P，再由运动方向确定圆心角 θ 和弧长 s。';
         function setMode(mode){
             state.demoMode=mode;state.rotating=false;
             const rotationMode=mode==='rotate';
@@ -439,24 +496,60 @@
             });
             [angleInput,heightInput,exactTangentInput,rotateBtn,...presetButtons,...document.querySelectorAll('#chargeGroup button,#fieldGroup button,.checks input')]
                 .forEach(control=>control.disabled=!rotationMode);
+            document.querySelectorAll('[data-model-parameters]').forEach(group=>{
+                const active=group.dataset.modelParameters===mode;
+                group.hidden=!active;
+                group.querySelectorAll('input,button').forEach(control=>control.disabled=!active);
+            });
             document.getElementById('rotationControls').hidden=!rotationMode;
             document.getElementById('forceControls').hidden=!rotationMode;
             document.getElementById('geometryControls').hidden=!rotationMode;
+            document.getElementById('sceneGeometry').hidden=rotationMode;
+            document.getElementById('rotationLegend').hidden=!rotationMode;
+            sceneGuides.disabled=rotationMode;
+            sceneClock.hidden=rotationMode;
+            scenePhase.hidden=true;
+            document.getElementById('sceneScrubber').hidden=rotationMode;
+            sceneTimeline.disabled=rotationMode;
             rotateBtn.hidden=!rotationMode;
             document.getElementById('angleConvention').hidden=!rotationMode;
-            setText('modeExplanation',modeDescriptions[mode]);
-            setText('demoHint',{
-                rotate:'依次切换相交、相切、不相交，比较轨迹圆最高点与上板的位置。',
-                translate:'保持发射方向、半径不变，观察入射点和圆心平移相同的距离。',
-                focus:'粒子速率不同、荷质比相同；观察一周后是否同时回到发射点。',
-                diverge:'粒子同速射入但荷质比不同；观察半径和转过的角度怎样分开。'
-            }[mode]);
+            const definition=specialScenes[mode];
+            setText('modeExplanation',definition?definition.title+'。'+definition.explanation:rotationDescription);
+            setText('demoHint',definition?definition.hint:'依次切换相交、相切、不相交，比较轨迹圆最高点与上板的位置。');
             if(rotationMode){
-                specialReadout(['交点位置 xₚ','圆心角 θ','轨迹长度 s','运动时间 t'],['—','—','—','—'],'旋转圆');
-                document.getElementById('positionOut').style.color='';
+                setText('sweepLabel','圆心角 θ');setText('lengthLabel','轨迹长度 s');setText('timeLabel','运动时间 t');
             }
+            setupSpecial();
             resetParticle();
         }
+        for(const input of sceneInputs){
+            const refresh=()=>{
+                const mode=input.closest('[data-model-parameters]').dataset.modelParameters;
+                const descriptor=specialScenes[mode].controls.find(option=>option.id===input.dataset.sceneKnob);
+                setText(input.id+'-out',input.value+(descriptor.unit?' '+descriptor.unit:''));
+            };
+            input.addEventListener('input',()=>{
+                refresh();
+                if(!input.disabled){setupSpecial();resetParticle();}
+            });
+            refresh();
+        }
+        document.querySelectorAll('[data-scene-preset]').forEach(button=>button.addEventListener('click',()=>{
+            const group=button.closest('[data-model-parameters]');
+            const definition=specialScenes[group.dataset.modelParameters];
+            const preset=definition.presets[Number(button.dataset.scenePreset)];
+            group.querySelectorAll('[data-scene-knob]').forEach(input=>{
+                if(Object.hasOwn(preset.values,input.dataset.sceneKnob)){
+                    input.value=preset.values[input.dataset.sceneKnob];
+                    input.dispatchEvent(new Event('input',{bubbles:true}));
+                }
+            });
+        }));
+        sceneGuides.addEventListener('change',invalidate);
+        sceneTimeline.addEventListener('input',()=>{
+            state.particleT=Number(sceneTimeline.value)/1000;state.running=false;state.lastTime=0;
+            syncPlayback();invalidate();
+        });
         document.querySelectorAll('#modeGroup button').forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
         document.querySelectorAll('.checks input').forEach(input=>input.addEventListener('change',invalidate));
         canvas.addEventListener('keydown',event=>{
@@ -469,7 +562,7 @@
             if(state.running){
                 const m=model();
                 // Fixed cyclotron angular speed: short and long arcs differ only in flight time.
-                const increment=(state.demoMode==='rotate'?.006*Math.PI*dt/m.sweep:.006*dt)*Number(speedInput.value);
+                const increment=(special?.duration ? .010*Math.PI*dt/special.duration : .006*Math.PI*dt/m.sweep)*Number(speedInput.value);
                 state.particleT=Math.min(1,state.particleT+increment);
                 if(state.demoMode==='rotate'&&Math.floor(timestamp/28)!==Math.floor((timestamp-16.7*dt)/28))state.trail.push(pointOnOrbit(m,state.particleT));
                 if(state.trail.length>60)state.trail.shift();

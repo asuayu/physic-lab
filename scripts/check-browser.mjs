@@ -252,13 +252,35 @@ try {
         });
         assert.ok(magneticLayout.gap >= 0 && magneticLayout.gap <= 12, "Playback sits directly above magnetic canvas");
         assert.ok(magneticLayout.canvasBottom <= magneticLayout.height + 1, "Playback and full magnetic canvas fit together");
-        for (const mode of ["translate", "focus", "diverge", "rotate"]) {
+        for (const mode of ["translate", "scale", "focus", "diverge", "rotate"]) {
             await page.locator(`[data-mode="${mode}"]`).click();
             assert.equal(await page.locator(`[data-mode="${mode}"]`).getAttribute("aria-pressed"), "true");
             assert.equal(await page.locator("#angle").isDisabled(), mode !== "rotate");
             assert.equal(await page.locator("#rotationControls").isVisible(), mode === "rotate");
             assert.equal((await page.locator("#modeExplanation").innerText()).length > 10, true);
         }
+        await page.locator('[data-mode="scale"]').click();
+        await page.locator('#group-scale [data-scene-preset="1"]').click();
+        await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("180°"));
+        assert.equal(await page.locator("#scale-r").inputValue(), "0.5");
+        await page.getByRole("button", { name: "参数微调", exact: true }).click();
+        const scalePrecision = page.getByRole("dialog", { name: "参数微调" });
+        assert.deepEqual(await scalePrecision.locator("option").evaluateAll(options => options.map(option => option.value)), ["scale-r"]);
+        await scalePrecision.getByRole("button", { name: "加一个步长" }).click();
+        assert.equal(await page.locator("#scale-r").inputValue(), "0.51");
+        await scalePrecision.getByRole("button", { name: "关闭" }).click();
+        await page.locator("#sceneTimeline").evaluate(input => {
+            input.value = "500";
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        assert.equal(await page.locator("#playbackStatus").innerText(), "已暂停");
+        await page.locator('[data-mode="translate"]').click();
+        await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("BC 相切"));
+        await page.locator('[data-mode="focus"]').click();
+        await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("A′"));
+        await page.locator('[data-mode="diverge"]').click();
+        assert.equal(await page.locator("#diverge-chargeSpread").inputValue(), "35");
+        await page.locator('[data-mode="rotate"]').click();
         const waitMagneticStatus = (expected) => page.waitForFunction(value => document.querySelector("#stateText").textContent === value, expected);
         await page.locator("#reachable").click();
         await waitMagneticStatus("轨迹与上板相交");

@@ -127,3 +127,23 @@ canvas:focus-visible { outline-offset: -4px; }
     .demo { gap: 6px; }
     .canvas-container { height: clamp(252px, calc(100dvh - 320px), 340px); }
 }
+.mode-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.rotation-inputs, .model-parameters {
+    display: flex; align-items: end; flex: 1 1 520px; min-width: 0; flex-wrap: wrap; gap: 5px 12px;
+}
+.model-parameters .parameters { flex: 1 1 230px; }
+.model-parameters .presets { flex: 1 1 230px; }
+.model-parameters .presets:empty { display: none; }
+.quick-controls [data-lab-precision-anchor] { flex: 0 0 auto; }
+.scene-clock { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.readout-head { flex-wrap: wrap; }
+#extraMetrics { border-top: 1px solid var(--line); padding-top: 4px; }
+@media (max-width: 720px) {
+    .mode-grid { gap: 4px; }
+    .mode-grid button { padding: 4px 2px; font-size: 12px; }
+    .model-parameters .presets { flex-basis: 100%; }
+    .model-parameters .presets button { padding-inline: 6px; }
+}
+.scene-scrubber { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.scene-scrubber label { flex: 0 0 auto; }
+.scene-scrubber input { flex: 1 1 auto; }
