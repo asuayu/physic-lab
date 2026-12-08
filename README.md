@@ -36,6 +36,8 @@ Astro 开发服务器默认位于 `http://localhost:4321`，仅预览静态实�
 
 新增原生滑块时，请提供稳定的 `id` 和参数名（`label` / `aria-label`），并设置 `min` / `max` / `step`。若滑块储存值与课堂显示值不同，用 `data-lab-precision-scale` 指定显示倍率（如 `0.01`），可加 `data-lab-precision-unit` 标注单位。独立区域可用 `data-lab-precision-panel` 和可选的 `data-lab-precision-anchor` 指定入口位置。需排除的专用滑块可设 `data-lab-precision="off"`。
 
+有界磁场页的参数和演示进度可直接用滑条两端的「− / +」步进。进度每次调整 0.1 个百分点，拖动或步进会暂停动画；需要直接输入参数时仍可使用「参数微调」面板。
+
 ## 新增实验
 
 1. 在 `public/` 创建独立 HTML，加入 `<title>`、viewport、返回 `/` 的链接以及 Canvas 或 SVG 的可访问名称。

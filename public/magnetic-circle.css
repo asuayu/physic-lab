@@ -146,4 +146,16 @@ canvas:focus-visible { outline-offset: -4px; }
 }
 .scene-scrubber { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
 .scene-scrubber label { flex: 0 0 auto; }
-.scene-scrubber input { flex: 1 1 auto; }
+.scene-scrubber .range-steps { flex: 1 1 auto; }
+.scene-scrubber output { flex: 0 0 5ch; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+.range-steps { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; min-width: 0; }
+.range-steps input[type="range"] { min-width: 0; margin: 0; }
+.range-step { min-width: 33px; min-height: 32px; padding: 0; font-size: 17px; line-height: 1; }
+.range-step[aria-disabled="true"] { opacity: .5; cursor: default; }
+.range-step:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+@media (pointer: coarse) {
+    .range-step { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 440px) {
+    .parameters { grid-template-columns: minmax(0, 1fr); }
+}

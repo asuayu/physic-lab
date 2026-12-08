@@ -259,9 +259,27 @@ try {
             assert.equal(await page.locator("#rotationControls").isVisible(), mode === "rotate");
             assert.equal((await page.locator("#modeExplanation").innerText()).length > 10, true);
         }
+        const stepButton = (inputId, direction) => page.locator(
+            `.range-steps:has(#${inputId}) [data-step-direction="${direction}"]`
+        );
+        const magneticProgress = page.locator("#sceneTimeline");
+        assert.ok(await magneticProgress.isVisible(), "Rotation mode exposes the timeline too");
+        assert.equal(await stepButton("sceneTimeline", "down").getAttribute("aria-disabled"), "true");
+        await stepButton("sceneTimeline", "up").click();
+        assert.equal(await magneticProgress.inputValue(), "1");
+        assert.equal(await page.locator("#sceneProgress").innerText(), "0.1%");
+        await stepButton("sceneTimeline", "down").click();
+        assert.equal(await magneticProgress.inputValue(), "0");
+        await stepButton("angle", "up").click();
+        assert.equal(await page.locator("#angle").inputValue(), "62.1");
+        assert.equal(await magneticProgress.inputValue(), "0");
         await page.locator('[data-mode="scale"]').click();
         await page.locator('#group-scale [data-scene-preset="1"]').click();
         await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("180°"));
+        assert.equal(await page.locator("#scale-r").inputValue(), "0.5");
+        await stepButton("scale-r", "down").click();
+        assert.equal(await page.locator("#scale-r").inputValue(), "0.49");
+        await stepButton("scale-r", "up").click();
         assert.equal(await page.locator("#scale-r").inputValue(), "0.5");
         await page.getByRole("button", { name: "参数微调", exact: true }).click();
         const scalePrecision = page.getByRole("dialog", { name: "参数微调" });
@@ -273,6 +291,14 @@ try {
             input.value = "500";
             input.dispatchEvent(new Event("input", { bubbles: true }));
         });
+        await stepButton("sceneTimeline", "up").click();
+        assert.equal(await magneticProgress.inputValue(), "501");
+        assert.equal(await page.locator("#sceneProgress").innerText(), "50.1%");
+        await magneticProgress.press("End");
+        assert.equal(await magneticProgress.inputValue(), "1000");
+        assert.equal(await stepButton("sceneTimeline", "up").getAttribute("aria-disabled"), "true");
+        await stepButton("sceneTimeline", "down").click();
+        assert.equal(await magneticProgress.inputValue(), "999");
         assert.equal(await page.locator("#playbackStatus").innerText(), "已暂停");
         await page.locator('[data-mode="translate"]').click();
         await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("BC 相切"));

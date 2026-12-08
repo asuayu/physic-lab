@@ -122,9 +122,10 @@
         <div class="canvas-container" id="stage">
             <canvas id="simCanvas" role="img" tabindex="0" aria-label="带电粒子轨迹演示。画布获焦后，按空格播放或暂停。"></canvas>
         </div>
-        <div class="scene-scrubber" id="sceneScrubber" hidden>
+        <div class="scene-scrubber" id="sceneScrubber">
             <label for="sceneTimeline">演示进度</label>
-            <input id="sceneTimeline" type="range" min="0" max="1000" value="0" step="1" data-lab-precision="off" disabled>
+            <input id="sceneTimeline" type="range" min="0" max="1000" value="0" step="1" aria-valuetext="0%" data-lab-precision="off">
+            <output id="sceneProgress" for="sceneTimeline" aria-hidden="true">0%</output>
         </div>
         <section class="readout" aria-label="轨迹测量">
             <div class="readout-head"><span class="pulse" id="pulse" aria-hidden="true"></span><span id="stateText" role="status">轨迹与上板相交</span><span id="playbackStatus" class="playback-status">待发射</span><span class="scene-clock" id="sceneClock" hidden></span><span class="scene-clock" id="scenePhase" hidden></span></div>
@@ -200,6 +201,47 @@
         const extraMetrics = document.getElementById('extraMetrics');
         const sceneGuides = document.getElementById('sceneGuides');
         const sceneInputs = [...document.querySelectorAll('[data-scene-knob]')];
+        const stepControls = new Map();
+        function syncStepControls(input){
+            const pair=stepControls.get(input);
+            if(!pair)return;
+            const value=input.valueAsNumber;
+            pair.forEach((button,i)=>{
+                const bound=i===0?Number(input.min):Number(input.max);
+                button.setAttribute('aria-disabled',String(input.disabled||(i===0?value<=bound:value>=bound)));
+            });
+        }
+        for(const input of [angleInput,heightInput,...sceneInputs,sceneTimeline]){
+            const label=input.labels?.[0];
+            const name=(label?.querySelector('span')||label)?.textContent.trim()||'数值';
+            const row=document.createElement('div');
+            row.className='range-steps';
+            input.before(row);
+            const pair=[-1,1].map(direction=>{
+                const button=document.createElement('button');
+                button.type='button';
+                button.className='range-step';
+                button.dataset.stepDirection=direction<0?'down':'up';
+                const oper=direction<0?'减少':'增加';
+                const amount=input===sceneTimeline?'0.1 个百分点':'一个步长';
+                button.textContent=direction<0?'−':'+';
+                button.setAttribute('aria-label',name+oper+amount);
+                button.title=name+oper+amount;
+                button.addEventListener('click',()=>{
+                    if(input.disabled||button.getAttribute('aria-disabled')==='true')return;
+                    const before=input.value;
+                    if(direction<0)input.stepDown();else input.stepUp();
+                    if(input.value===before)return;
+                    input.dispatchEvent(new Event('input',{bubbles:true}));
+                    input.dispatchEvent(new Event('change',{bubbles:true}));
+                });
+                return button;
+            });
+            row.append(pair[0],input,pair[1]);
+            stepControls.set(input,pair);
+            input.addEventListener('input',()=>syncStepControls(input));
+            syncStepControls(input);
+        }
         const exactTangentInput = document.getElementById('exactTangent');
         const presetButtons = [...document.querySelectorAll('.presets button')];
         const pulse = document.getElementById('pulse');
@@ -332,8 +374,6 @@
         function drawSpecialMode(){
             const t=state.particleT*special.duration;
             paintScene(ctx,stage.clientWidth,stage.clientHeight,special,t,sceneGuides.checked);
-            sceneTimeline.value=String(Math.round(state.particleT*1000));
-            sceneTimeline.setAttribute('aria-valuetext',Math.round(state.particleT*100)+'%');
             setText('sceneClock','ω₀t = '+t.toFixed(2));
             const beam=special.particles.find(particle=>particle.main);
             const e=beam?.events;
@@ -348,7 +388,16 @@
             }
         }
 
+        function syncTimeline(){
+            const step=Math.round(state.particleT*1000);
+            sceneTimeline.value=String(step);
+            const percent=(step/10)+'%';
+            sceneTimeline.setAttribute('aria-valuetext',percent);
+            setText('sceneProgress',percent);
+            syncStepControls(sceneTimeline);
+        }
         function draw() {
+            syncTimeline();
             if(special){drawSpecialMode();return;}
             const vp=viewport(), m=model(), O=screen(m.O,vp), C=screen(m.C,vp);
             const plateY=screen({x:0,y:state.height},vp).y;
@@ -412,7 +461,7 @@
         }
         function resetParticle(){
             state.running=false;state.particleT=0;state.trail=[];state.lastTime=0;
-            syncPlayback();invalidate();
+            syncTimeline();syncPlayback();invalidate();
         }
         function displayAngle(){const value=deg(state.alpha);return (Math.abs(value-Math.round(value))<.005?Math.round(value):Number(value.toFixed(3)))+'°';}
         function syncInputs(){
@@ -421,6 +470,7 @@
             setText('angleValue',displayAngle());setText('heightValue',state.height.toFixed(2));
             angleInput.setAttribute('aria-valuetext',displayAngle());
             exactTangentInput.checked=model().tangent;
+            syncStepControls(angleInput);syncStepControls(heightInput);
         }
         angleInput.addEventListener('input',()=>{
             state.rotating=false;state.alpha=Number(angleInput.value)*Math.PI/180;
@@ -509,8 +559,7 @@
             sceneGuides.disabled=rotationMode;
             sceneClock.hidden=rotationMode;
             scenePhase.hidden=true;
-            document.getElementById('sceneScrubber').hidden=rotationMode;
-            sceneTimeline.disabled=rotationMode;
+            stepControls.forEach((_,input)=>syncStepControls(input));
             rotateBtn.hidden=!rotationMode;
             document.getElementById('angleConvention').hidden=!rotationMode;
             const definition=specialScenes[mode];
@@ -547,8 +596,8 @@
         }));
         sceneGuides.addEventListener('change',invalidate);
         sceneTimeline.addEventListener('input',()=>{
-            state.particleT=Number(sceneTimeline.value)/1000;state.running=false;state.lastTime=0;
-            syncPlayback();invalidate();
+            state.particleT=Number(sceneTimeline.value)/1000;state.running=false;state.rotating=false;state.trail=[];state.lastTime=0;
+            syncTimeline();syncPlayback();invalidate();
         });
         document.querySelectorAll('#modeGroup button').forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
         document.querySelectorAll('.checks input').forEach(input=>input.addEventListener('change',invalidate));
