@@ -33,6 +33,12 @@
   function buildOffline(css, precisionCss, model, app, precision) {
     const copy = document.documentElement.cloneNode(true);
     preserveControls(copy);
+    // Keep the original range and state, but recreate the live button handlers offline.
+    copy.querySelectorAll('.lab-range-steps').forEach((row) => {
+      const range = row.querySelector(':scope > input[type="range"]');
+      if (range) row.replaceWith(range);
+    });
+    copy.removeAttribute('data-lab-steps-ready');
     copy.querySelectorAll([
       'script', 'link', 'base', 'iframe', 'object', 'embed',
       '#download-offline', '#offline-status', '.site-home',

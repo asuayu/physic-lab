@@ -92,3 +92,40 @@ button.lab-precision-trigger:focus-visible,
 @media (pointer: coarse) {
     button.lab-precision-trigger, .lab-precision-dialog :is(button, select, input) { min-height: 44px; }
 }
+
+/* Direct nudges retain the original native slider, labels and events. */
+.lab-range-steps {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 6px;
+    min-width: 0;
+}
+.lab-range-steps:has(> input[hidden]) { display: none; }
+.lab-range-steps > input[type="range"] { min-width: 0; }
+button.lab-range-step {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, currentColor 48%, transparent);
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    font: 650 18px/1 system-ui, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+    transform: none;
+    box-shadow: none;
+}
+button.lab-range-step:hover:not(:disabled) { background: color-mix(in srgb, currentColor 12%, transparent); }
+button.lab-range-step:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+button.lab-range-step:disabled { opacity: .45; cursor: default; }
+.timeline-row > .lab-range-steps { flex: 1 1 auto; }
+@media (pointer: coarse) {
+    button.lab-range-step { width: 44px; height: 44px; }
+}

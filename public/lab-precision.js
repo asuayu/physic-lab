@@ -19,7 +19,8 @@
     function caption(input) {
         if (input.dataset.labPrecisionLabel) return input.dataset.labPrecisionLabel;
         let label = input.labels[0];
-        for (let previous = input.previousElementSibling; !label && previous; previous = previous.previousElementSibling) {
+        const position = input.closest(".lab-range-steps") || input;
+        for (let previous = position.previousElementSibling; !label && previous; previous = previous.previousElementSibling) {
             if (previous.matches("label")) label = previous;
         }
         if (label) {
@@ -40,7 +41,63 @@
         return { scale, min, max, step, unit: input.dataset.labPrecisionUnit || "" };
     }
 
+    const DIRECT_RANGE = 'input[type="range"][id]:not([step="any"]):not([data-lab-step="off"])';
+
+    function initInlineSteps() {
+        // The bounded magnetic-field experiment already has its own, finer classroom toolbar.
+        if (document.body.matches(".magnetic-lab") || document.documentElement.hasAttribute("data-lab-steps-ready")) return;
+        document.documentElement.setAttribute("data-lab-steps-ready", "");
+        const mounted = new WeakSet();
+
+        function mount(input) {
+            if (mounted.has(input) || input.closest(".lab-range-steps, label")) return;
+            mounted.add(input);
+            const name = caption(input);
+            const row = node("div", "", { className: "lab-range-steps" });
+            const buttons = [-1, 1].map((direction) => {
+                const button = node("button", direction < 0 ? "−" : "+", { className: "lab-range-step", type: "button" });
+                const label = name + (direction < 0 ? "减少一个步长" : "增加一个步长");
+                button.setAttribute("aria-label", label);
+                button.setAttribute("aria-controls", input.id);
+                button.dataset.labStep = direction < 0 ? "down" : "up";
+                button.title = label;
+                button.addEventListener("click", () => {
+                    if (!input.matches(DIRECT_RANGE) || input.matches(":disabled")) return;
+                    const old = input.value;
+                    if (direction < 0) input.stepDown();
+                    else input.stepUp();
+                    if (input.value !== old) {
+                        input.dispatchEvent(new Event("input", { bubbles: true }));
+                        input.dispatchEvent(new Event("change", { bubbles: true }));
+                    }
+                    sync();
+                });
+                return button;
+            });
+            function sync() {
+                const disabled = input.matches(":disabled") || !input.matches(DIRECT_RANGE);
+                for (const button of buttons) button.disabled = disabled;
+            }
+            input.before(row);
+            row.append(buttons[0], input, buttons[1]);
+            new MutationObserver(sync).observe(input, { attributes: true, attributeFilter: ["disabled", "type", "step", "data-lab-step"] });
+            row.addEventListener("focusin", sync);
+            sync();
+        }
+
+        document.querySelectorAll(DIRECT_RANGE).forEach(mount);
+        // Some experiments generate parameter sliders when a new mode is opened.
+        new MutationObserver((records) => {
+            for (const record of records) for (const added of record.addedNodes) {
+                if (!(added instanceof HTMLElement)) continue;
+                if (added.matches(DIRECT_RANGE)) mount(added);
+                added.querySelectorAll(DIRECT_RANGE).forEach(mount);
+            }
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+
     function init() {
+        initInlineSteps();
         if (document.querySelector(".lab-precision-dialog") || !window.HTMLDialogElement?.prototype.show) return;
         const panels = new Set([...document.querySelectorAll(RANGE)]
             .filter((input) => !input.matches(excluded))

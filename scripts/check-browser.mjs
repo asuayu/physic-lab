@@ -97,6 +97,16 @@ try {
                 }));
                 const launcherBox = await page.locator(".pl-comments-launcher").boundingBox();
                 assert.ok(launcherBox.width < 180, `${path} comment launcher must not inherit full-width page buttons`);
+                const malformedSteps = await page.locator('input[type="range"][id]:not([step="any"]):not([data-lab-step="off"])').evaluateAll(ranges => ranges.filter(input => {
+                    const row = input.closest(".lab-range-steps, .range-steps");
+                    if (!row || row.children.length !== 3 || row.children[1] !== input
+                        || row.firstElementChild.tagName !== "BUTTON" || row.lastElementChild.tagName !== "BUTTON") return true;
+                    if (!input.getClientRects().length) return false;
+                    const [less, slider, more] = [...row.children].map(el => el.getBoundingClientRect());
+                    return less.right > slider.left + 1 || slider.right > more.left + 1 || slider.width < 24;
+                }).map(input => input.id));
+                assert.deepEqual(malformedSteps, [], `${path} slider buttons must flank the native slider`);
+
             }
             assert.deepEqual(pageErrors, [], `${path} (${viewport.width}px) pageerror`);
             assert.deepEqual(assetFailures, [], `${path} (${viewport.width}px) missing resources`);
@@ -209,6 +219,11 @@ try {
 
         await page.goto(new URL("/半波损失.html", baseUrl).href, { waitUntil: "networkidle" });
         await page.locator('[data-scene="film"]').click();
+        const filmStep = direction => page.locator(`.lab-range-steps:has(#nFilm) [data-lab-step="${direction}"]`);
+        await filmStep("up").click();
+        assert.equal(await page.locator("#nFilmValue").textContent(), "1.34");
+        await filmStep("down").click();
+        assert.equal(await page.locator("#nFilmValue").textContent(), "1.33");
         const precisionTrigger = page.getByRole("button", { name: "参数微调", exact: true });
         await precisionTrigger.click();
         const precision = page.getByRole("dialog", { name: "参数微调", exact: true });
@@ -526,6 +541,12 @@ try {
                 await offlinePage.goto(pathToFileURL(offlinePath).href);
                 await checkRingControlPlacement(offlinePage);
                 assert.equal(await offlinePage.locator("#download-offline").count(), 0);
+                const ringOfflinePlus = offlinePage.locator('.lab-range-steps:has(#restitution) [data-lab-step="up"]');
+                assert.equal(await ringOfflinePlus.count(), 1, "Offline export rebinds one set of step buttons");
+                const initialOfflineRestitution = Number(await offlinePage.locator("#restitution").inputValue());
+                await ringOfflinePlus.click();
+                assert.equal(Number(await offlinePage.locator("#restitution").inputValue()), Number((initialOfflineRestitution + 0.01).toFixed(2)));
+
                 const offlinePrecisionTrigger = offlinePage.getByRole("button", { name: "参数微调", exact: true });
                 assert.equal(await offlinePrecisionTrigger.count(), 1, "Offline export recreates exactly one precision editor");
                 await offlinePrecisionTrigger.click();
