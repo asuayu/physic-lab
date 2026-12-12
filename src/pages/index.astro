@@ -83,7 +83,14 @@ const structuredData = {
                 margin-bottom: 50px;
                 flex-wrap: wrap;
             }
-            .practice-links { display: flex; gap: inherit; }
+            .practice-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: inherit;
+                max-width: 100%;
+            }
+            .practice-links .filter-btn { white-space: nowrap; }
 
             .filter-btn {
                 all: unset; /* 完全重置按钮默认样式，防止浏览器内置样式覆盖 */
@@ -121,6 +128,12 @@ const structuredData = {
                 transition: all 0.3s ease;
             }
             .question-bank-link .tab-indicator { background-color: #38bdf8; }
+            .conclusions-link .tab-indicator { background-color: #fbbf24; }
+
+            @media (min-width: 1160px) {
+                .filter-tabs { gap: 12px; }
+                .filter-btn { padding-inline: 12px; gap: 9px; }
+            }
 
             /* 激活状态：采用各分类的专有颜色(--tab-color) */
             .filter-btn.active {
@@ -287,6 +300,16 @@ const structuredData = {
                 }
             }
 
+            @media (max-width: 480px) {
+                .practice-links { gap: 6px; }
+                .practice-links .filter-btn {
+                    padding-inline: clamp(5px, 5vw - 11px, 12px);
+                    gap: 5px;
+                    font-size: clamp(0.85rem, 4vw, 0.95rem);
+                }
+                .practice-links .tab-indicator { width: 4px; }
+            }
+
             @media (prefers-reduced-motion: reduce) {
                 *,
                 *::before,
@@ -315,7 +338,7 @@ const structuredData = {
         </section>
 
         <!-- 横向分类栏 -->
-        <nav class="filter-tabs" id="filter-tabs" aria-label="实验分类与题库">
+        <nav class="filter-tabs" id="filter-tabs" aria-label="实验分类、题库与常用二级结论">
             <button
                 class="filter-btn active"
                 data-filter="all"
@@ -346,6 +369,10 @@ const structuredData = {
                             <a class="filter-btn question-bank-link" href="/gaokao-bank/">
                                 <span class="tab-indicator" aria-hidden="true"></span>
                                 <span>高考题库</span>
+                            </a>
+                            <a class="filter-btn conclusions-link" href="/高中物理二级结论速查卡.html">
+                                <span class="tab-indicator" aria-hidden="true"></span>
+                                <span>常用二级结论</span>
                             </a>
                         </div>
                     ) : filter;

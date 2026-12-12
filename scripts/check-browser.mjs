@@ -170,6 +170,19 @@ try {
         const [practiceBox, bankBox] = await Promise.all([practiceFilter.boundingBox(), bankLink.boundingBox()]);
         assert.ok(practiceBox && bankBox && Math.abs(practiceBox.y - bankBox.y) < 1
             && bankBox.x >= practiceBox.x + practiceBox.width, "Gaokao bank must sit next to the practice demos");
+        const conclusions = page.getByRole("link", { name: "常用二级结论", exact: true });
+        const conclusionsBox = await conclusions.boundingBox();
+        assert.ok(conclusionsBox && Math.abs(conclusionsBox.y - bankBox.y) < 1
+            && conclusionsBox.x >= bankBox.x + bankBox.width, "Conclusion cards must sit next to the question bank");
+        await conclusions.click();
+        await page.getByRole("heading", { name: "目录与使用说明" }).waitFor();
+        assert.equal(await page.locator(".chapter").count(), 14);
+        await page.locator('.toc a[href="#c01"]').click();
+        await page.locator("#k01-01 button").click();
+        await page.locator("#focus[open]").waitFor();
+        await page.keyboard.press("Escape");
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Conclusion cards must fit the viewport");
+        await page.locator("#home").click();
         await practiceFilter.click();
         assert.equal(new URL(page.url()).searchParams.get("category"), "exercise-demo");
         await bankLink.click();
