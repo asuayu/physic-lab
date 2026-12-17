@@ -1,5 +1,9 @@
 ---
 import { categories, visibleExperiments as animations } from '../data/experiments.mjs';
+// DAILY EXHIBIT: newest date first. Not part of the main gallery catalog.
+const dailyExhibits = [
+    { date: '2026-12-17', title: '拍频：两把音叉一起响，为什么忽强忽弱？', description: '改变频差，观察振幅包络如何忽强忽弱。', href: '/daily-lab/2026-12-17.html' },
+];
 const description = '通过可交互的 Canvas 仿真实验探索力学、电磁学、光学和波动；支持关键词搜索与分类筛选。';
 const canonical = new URL('/', Astro.site);
 const structuredData = {
@@ -65,6 +69,15 @@ const structuredData = {
                 margin-bottom: 0;
             }
             [hidden] { display: none !important; }
+            #daily-gallery { width: min(1200px, calc(100% - 32px)); margin: 0 auto 28px; padding: clamp(14px, 3vw, 24px); border: 1px solid #315267; border-radius: 16px; background: #102332; }
+            #daily-gallery h2 { margin: 0 0 8px; font-size: 1.5rem; }
+            #daily-gallery .daily-lead { color: #b7d1df; margin: 0 0 12px; }
+            .daily-entry { border-top: 1px solid #2d4959; padding: 12px 0 0; margin: 12px 0 0; }
+            .daily-entry summary { cursor: pointer; min-height: 44px; color: #d9f8fa; line-height: 1.55; }
+            .daily-entry time { color: #7ce5d6; margin-right: 8px; white-space: nowrap; }
+            .daily-entry a { color: #89e8da; }
+            .daily-entry iframe { display: block; border: 1px solid #385668; border-radius: 10px; width: 100%; height: 615px; margin-top: 12px; background: #091927; }
+            @media (max-width: 520px) { .daily-entry iframe { height: 680px; } }
             .skip-link { position: absolute; top: -80px; left: 16px; background: #0f172a; padding: 12px; color: #38bdf8; z-index: 10; }
             .skip-link:focus { top: 12px; }
             .search-tools { max-width: 680px; margin: 0 auto 24px; }
@@ -331,7 +344,7 @@ const structuredData = {
         <section class="search-tools" aria-label="搜索实验">
             <label for="experiment-search">搜索实验名称、现象或物理领域</label>
             <div class="search-row">
-                <input id="experiment-search" type="search" maxlength="120" placeholder="例如：干涉、粒子、圆周运动" autocomplete="off" aria-controls="gallery" />
+                <input id="experiment-search" type="search" maxlength="120" placeholder="例如：干涉、粒子、圆周运动" autocomplete="off" aria-controls="gallery daily-gallery" />
                 <button id="clear-filters" type="button">清除筛选</button>
             </div>
             <p class="result-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">共 {animations.length} 个实验与工具</p>
@@ -380,6 +393,18 @@ const structuredData = {
             }
         </nav>
 
+        <section id="daily-gallery" aria-label="每日互动展" hidden></section>
+        <template id="daily-template">
+            <h2>每日互动展</h2>
+            <p class="daily-lead">每天一个可以动手试试的现象。</p>
+            {dailyExhibits.map((entry, index) => (
+                <details class="daily-entry" data-exhibit={entry.href} data-title={entry.title}
+                    data-search={`${entry.title} ${entry.description} ${entry.date}`} open={index === 0}>
+                    <summary><time datetime={entry.date}>{entry.date}</time>{entry.title}</summary>
+                    <p>{entry.description} <a href={entry.href} target="_blank" rel="noopener noreferrer">全屏打开</a></p>
+                </details>
+            ))}
+        </template>
         <main class="grid-gallery" id="gallery">
             <!-- 遍历所有分类中的所有动画渲染在一维列表里 -->
             {
@@ -432,7 +457,42 @@ const structuredData = {
             const search = document.querySelector<HTMLInputElement>("#experiment-search")!;
             const emptyState = document.querySelector<HTMLElement>("#empty-state")!;
             const count = document.querySelector<HTMLElement>("#result-count")!;
+            const dailyGallery = document.querySelector<HTMLElement>("#daily-gallery")!;
+            const dailyTemplate = document.querySelector<HTMLTemplateElement>("#daily-template")!;
             let category = "all";
+
+            function syncPreview(entry: HTMLDetailsElement) {
+                const existing = entry.querySelector("iframe");
+                if (!entry.open || entry.hidden || dailyGallery.hidden) { existing?.remove(); return; }
+                if (existing || !entry.dataset.exhibit) return;
+                const frame = document.createElement("iframe");
+                frame.title = entry.dataset.title || "每日互动演示";
+                frame.loading = "lazy";
+                frame.src = entry.dataset.exhibit;
+                entry.append(frame);
+            }
+
+            function filterDaily(terms: string[]) {
+                if (category !== "community-tools") {
+                    dailyGallery.hidden = true;
+                    if (dailyGallery.childNodes.length) dailyGallery.replaceChildren();
+                    return 0;
+                }
+                dailyGallery.hidden = false;
+                if (!dailyGallery.childNodes.length) {
+                    dailyGallery.append(dailyTemplate.content.cloneNode(true));
+                    dailyGallery.querySelectorAll<HTMLDetailsElement>(".daily-entry").forEach(entry =>
+                        entry.addEventListener("toggle", () => syncPreview(entry)));
+                }
+                let matched = 0;
+                dailyGallery.querySelectorAll<HTMLDetailsElement>(".daily-entry").forEach(entry => {
+                    entry.hidden = !terms.every(term => (entry.dataset.search || "").toLocaleLowerCase("zh-CN").includes(term));
+                    if (!entry.hidden) matched++;
+                    syncPreview(entry);
+                });
+                dailyGallery.hidden = matched === 0;
+                return matched;
+            }
 
             function applyFilters(updateUrl = false) {
                 const terms = search.value.trim().toLocaleLowerCase('zh-CN').split(/\s+/).filter(Boolean);
@@ -448,8 +508,10 @@ const structuredData = {
                     button.classList.toggle('active', selected);
                     button.setAttribute('aria-pressed', String(selected));
                 });
-                emptyState.hidden = visibleCount > 0;
-                count.textContent = `显示 ${visibleCount} / ${cards.length} 个实验与工具`;
+                const exhibitCount = filterDaily(terms);
+                emptyState.hidden = visibleCount + exhibitCount > 0;
+                count.textContent = `显示 ${visibleCount} / ${cards.length} 个实验与工具`
+                    + (category === "community-tools" && exhibitCount ? `，${exhibitCount} 个每日互动` : "");
                 if (updateUrl) {
                     const url = new URL(location.href);
                     category === 'all' ? url.searchParams.delete('category') : url.searchParams.set('category', category);
