@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>拍频｜Physics Lab 每日互动展</title>
+<style>
+:root{color-scheme:dark;background:#091927;color:#e6f6ff;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0}main{width:min(860px,100%);margin:auto;padding:16px}
+.back{color:#9ce7db}.home{color:#a7b9c8;margin-left:16px}h3{font-size:clamp(1.1rem,3vw,1.55rem);line-height:1.35;margin:.2em 0}p{margin:.55em 0;color:#c0d1df}.tool-kicker{color:#83daca;font-size:.85rem;font-weight:700}.demo-copy{padding:10px 0}
+@media(max-width:480px){main{padding:10px}.daily-label{font-size:.95rem}}
+            #daily-lab .daily-controls { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+            #daily-lab button { min-height:44px; min-width:44px; padding:6px 12px; border:1px solid #3b5a6a; border-radius:8px; color:#e6f6ff; background:#102839; font:inherit; cursor:pointer; }
+            #daily-lab button:focus-visible, #daily-lab input:focus-visible, #daily-lab summary:focus-visible { outline:2px solid #5eead4; outline-offset:3px; }
+            #daily-lab .daily-label { display:block; margin-top:10px; }
+            #daily-lab .daily-step { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:8px; align-items:center; }
+            #daily-lab input { width:100%; min-width:0; accent-color:#5eead4; }
+            #daily-lab .daily-plot { display:block; width:100%; height:auto; margin:12px 0 0; background:#091b29; border-radius:10px; }
+            #daily-lab summary { cursor:pointer; margin-top:10px; color:#5eead4; }
+</style></head>
+<body><main id="daily-lab"><a class="back" href="/?category=community-tools#daily-gallery" target="_top">返回留言工具区分类</a><a class="home" href="/" target="_top">返回展厅</a>
+                    <article id="daily-2026-12-17" aria-labelledby="daily-beat-title">
+                        <div class="demo-copy">
+                            <span class="tool-kicker"><time datetime="2026-12-17">12 月 17 日</time> · 振动与波</span>
+                            <h3 id="daily-beat-title">拍频：两把音叉一起响，为什么忽强忽弱？</h3>
+                            <p>两列等振幅简谐振动相加。先猜：频差加倍后，相邻两次「最响」之间隔多久？</p>
+                            <div class="daily-controls">
+                                <button type="button" id="beat-play">播放</button>
+                                <button type="button" id="beat-reset">回到起点</button>
+                                <button type="button" id="beat-zero">设为同频</button>
+                                <button type="button" id="beat-double">频差 1.6 Hz</button>
+                            </div>
+                            <label class="daily-label" for="beat-delta">两列振动的频差：<output id="beat-delta-value" for="beat-delta">0.8 Hz</output></label>
+                            <div class="daily-step">
+                                <button type="button" id="beat-delta-minus" aria-label="减小频差">−</button>
+                                <input id="beat-delta" type="range" data-lab-precision="off" min="0" max="2" step="0.1" value="0.8">
+                                <button type="button" id="beat-delta-plus" aria-label="增大频差">＋</button>
+                            </div>
+                            <label class="daily-label" for="beat-time">观察时刻：<output id="beat-time-value" for="beat-time">0.00 s</output></label>
+                            <div class="daily-step">
+                                <button type="button" id="beat-time-minus" aria-label="后退 0.02 秒">−</button>
+                                <input id="beat-time" type="range" data-lab-precision="off" min="0" max="5" step="0.02" value="0">
+                                <button type="button" id="beat-time-plus" aria-label="前进 0.02 秒">＋</button>
+                            </div>
+                            <svg class="daily-plot" viewBox="0 0 560 172" role="img" aria-label="合振动时间图，青色为合振动，虚线为振幅包络，金色竖线为当前时刻">
+                                <path d="M34 18 V144 H538 M34 81 H538" stroke="#526b7a" fill="none"/>
+                                <text x="34" y="163" fill="#b7cdd9" font-size="13">0 s</text>
+                                <text x="538" y="163" text-anchor="end" fill="#b7cdd9" font-size="13">5 s</text>
+                                <polyline id="beat-upper" fill="none" stroke="#b3a0fb" stroke-dasharray="4 3" stroke-width="1.7"/>
+                                <polyline id="beat-lower" fill="none" stroke="#b3a0fb" stroke-dasharray="4 3" stroke-width="1.7"/>
+                                <polyline id="beat-wave" fill="none" stroke="#5eead4" stroke-width="1.6"/>
+                                <line id="beat-cursor" x1="34" x2="34" y1="18" y2="144" stroke="#f9cc72" stroke-width="1.5"/>
+                                <circle id="beat-dot" cx="34" cy="25" r="4" fill="#f9cc72"/>
+                            </svg>
+                            <p id="beat-result" aria-live="polite">频差 0.8 Hz，每 1.25 s 出现一次振幅峰值。</p>
+                            <details><summary>为什么不是半个或两个频差？</summary>
+                                <p>和差化积给出慢因子 cos(πΔf t)，但振幅看的是它的绝对值。慢因子转半圈，振幅就再达到一次最大，因此拍频等于 Δf。同频时振幅不再起伏。这里把频率放慢到 4 Hz 附近便于看图，不播放声音。</p>
+                            </details>
+                        </div>
+                    </article>
+</main>
+        <script>
+            (() => {
+                const delta = document.getElementById("beat-delta");
+                const slider = document.getElementById("beat-time");
+                const play = document.getElementById("beat-play");
+                const upper = document.getElementById("beat-upper");
+                const lower = document.getElementById("beat-lower");
+                const wave = document.getElementById("beat-wave");
+                const cursor = document.getElementById("beat-cursor");
+                const dot = document.getElementById("beat-dot");
+                const deltaValue = document.getElementById("beat-delta-value");
+                const timeValue = document.getElementById("beat-time-value");
+                const result = document.getElementById("beat-result");
+                let time = 0, start = 0, frame = 0, running = false;
+                const x = t => 34 + 100.8 * t;
+                const y = amplitude => 81 - 28 * amplitude;
+                const height = (t, df) => Math.cos(8 * Math.PI * t) + Math.cos(2 * Math.PI * (4 + df) * t);
+                const envelope = (t, df) => 2 * Math.abs(Math.cos(Math.PI * df * t));
+                const points = fn => Array.from({length: 601}, (_, i) => {
+                    const t = i / 120;
+                    return x(t).toFixed(2) + "," + y(fn(t)).toFixed(2);
+                }).join(" ");
+                function draw() {
+                    const df = Number(delta.value);
+                    wave.setAttribute("points", points(t => height(t, df)));
+                    upper.setAttribute("points", points(t => envelope(t, df)));
+                    lower.setAttribute("points", points(t => -envelope(t, df)));
+                    deltaValue.textContent = df.toFixed(1) + " Hz";
+                    result.textContent = df === 0 ? "同频同相：振幅保持不变，不产生拍。" :
+                        "频差 " + df.toFixed(1) + " Hz，每 " + (1 / df).toFixed(2) + " s 出现一次振幅峰值。";
+                    sample();
+                }
+                function sample() {
+                    const dx = x(time);
+                    slider.value = (Math.round(time * 50) / 50).toFixed(2);
+                    timeValue.textContent = time.toFixed(2) + " s";
+                    cursor.setAttribute("x1", dx);
+                    cursor.setAttribute("x2", dx);
+                    dot.setAttribute("cx", dx);
+                    dot.setAttribute("cy", y(height(time, Number(delta.value))));
+                }
+                function pause() {
+                    running = false;
+                    cancelAnimationFrame(frame);
+                    play.textContent = "播放";
+                }
+                function tick(now) {
+                    if (!running) return;
+                    time = Math.min(5, (now - start) / 1000);
+                    sample();
+                    if (time >= 5) pause();
+                    else frame = requestAnimationFrame(tick);
+                }
+                play.addEventListener("click", () => {
+                    if (running) { pause(); return; }
+                    if (time >= 5) time = 0;
+                    start = performance.now() - 1000 * time;
+                    running = true;
+                    play.textContent = "暂停";
+                    frame = requestAnimationFrame(tick);
+                });
+                function seek(t) { pause(); time = Math.max(0, Math.min(5, t)); sample(); }
+                function setDelta(df) { pause(); delta.value = Math.max(0, Math.min(2, df)).toFixed(1); draw(); }
+                delta.addEventListener("input", () => setDelta(Number(delta.value)));
+                slider.addEventListener("input", () => seek(Number(slider.value)));
+                document.getElementById("beat-reset").addEventListener("click", () => seek(0));
+                document.getElementById("beat-zero").addEventListener("click", () => setDelta(0));
+                document.getElementById("beat-double").addEventListener("click", () => setDelta(1.6));
+                document.getElementById("beat-delta-minus").addEventListener("click", () => setDelta(Number(delta.value) - 0.1));
+                document.getElementById("beat-delta-plus").addEventListener("click", () => setDelta(Number(delta.value) + 0.1));
+                document.getElementById("beat-time-minus").addEventListener("click", () => seek(Number(slider.value) - 0.02));
+                document.getElementById("beat-time-plus").addEventListener("click", () => seek(Number(slider.value) + 0.02));
+                draw();
+            })();
+        </script>
+</body></html>
