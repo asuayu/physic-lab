@@ -1,8 +1,8 @@
 ---
 import { categories, visibleExperiments as animations } from '../data/experiments.mjs';
 // DAILY EXHIBIT: newest date first. Not part of the main gallery catalog.
-const dailyExhibits = [
-    { date: '2026-12-17', title: '拍频：两把音叉一起响，为什么忽强忽弱？', description: '改变频差，观察振幅包络如何忽强忽弱。', href: '/daily-lab/2026-12-17.html' },
+const dailyExhibits: { date: string; title: string; description: string; href: string; cover?: string; icon?: string }[] = [
+    { date: '2026-12-17', title: '拍频：两把音叉一起响，为什么忽强忽弱？', description: '改变频差，观察振幅包络如何忽强忽弱。', href: '/daily-lab/2026-12-17.html', cover: '/daily-lab/covers/beats.svg' },
 ];
 const description = '通过可交互的 Canvas 仿真实验探索力学、电磁学、光学和波动；支持关键词搜索与分类筛选。';
 const canonical = new URL('/', Astro.site);
@@ -69,15 +69,19 @@ const structuredData = {
                 margin-bottom: 0;
             }
             [hidden] { display: none !important; }
-            #daily-gallery { width: min(1200px, calc(100% - 32px)); margin: 0 auto 28px; padding: clamp(14px, 3vw, 24px); border: 1px solid #315267; border-radius: 16px; background: #102332; }
+            #daily-gallery { margin: 0 0 32px; scroll-margin-top: 18px; }
             #daily-gallery h2 { margin: 0 0 8px; font-size: 1.5rem; }
-            #daily-gallery .daily-lead { color: #b7d1df; margin: 0 0 12px; }
-            .daily-entry { border-top: 1px solid #2d4959; padding: 12px 0 0; margin: 12px 0 0; }
-            .daily-entry summary { cursor: pointer; min-height: 44px; color: #d9f8fa; line-height: 1.55; }
-            .daily-entry time { color: #7ce5d6; margin-right: 8px; white-space: nowrap; }
-            .daily-entry a { color: #89e8da; }
-            .daily-entry iframe { display: block; border: 1px solid #385668; border-radius: 10px; width: 100%; height: 615px; margin-top: 12px; background: #091927; }
-            @media (max-width: 520px) { .daily-entry iframe { height: 680px; } }
+            #daily-gallery .daily-lead { color: #b7d1df; margin: 0 0 16px; }
+            #daily-gallery .grid-gallery { min-height: 0; }
+            .daily-card { border-top: 3px solid #14b8a6; }
+            .daily-card img { background: #102736; }
+            .daily-card .card-tag { background: #0c766e; }
+            .daily-card .card-content time { display: block; margin-bottom: 8px; color: #81e6da; font-size: 0.82rem; }
+            .daily-card:focus-visible { outline: 3px solid #5eead4; outline-offset: 4px; }
+            @media (prefers-reduced-motion: reduce) {
+                .daily-card { transition: none; }
+                .daily-card:hover { transform: none; }
+            }
             .skip-link { position: absolute; top: -80px; left: 16px; background: #0f172a; padding: 12px; color: #38bdf8; z-index: 10; }
             .skip-link:focus { top: 12px; }
             .search-tools { max-width: 680px; margin: 0 auto 24px; }
@@ -397,13 +401,22 @@ const structuredData = {
         <template id="daily-template">
             <h2>每日互动展</h2>
             <p class="daily-lead">每天一个可以动手试试的现象。</p>
-            {dailyExhibits.map((entry, index) => (
-                <details class="daily-entry" data-exhibit={entry.href} data-title={entry.title}
-                    data-search={`${entry.title} ${entry.description} ${entry.date}`} open={index === 0}>
-                    <summary><time datetime={entry.date}>{entry.date}</time>{entry.title}</summary>
-                    <p>{entry.description} <a href={entry.href} target="_blank" rel="noopener noreferrer">全屏打开</a></p>
-                </details>
-            ))}
+            <div class="grid-gallery">
+                {dailyExhibits.map((entry) => (
+                    <a class="card daily-card" href={entry.href}
+                        data-search={`${entry.title} ${entry.description} ${entry.date}`}>
+                        {entry.cover
+                            ? <img src={entry.cover} alt="" loading="lazy" decoding="async" width="640" height="400" />
+                            : <div class="card-visual" aria-hidden="true"><span>{entry.icon ?? '✦'}</span></div>}
+                        <span class="card-tag">每日互动</span>
+                        <div class="card-content">
+                            <time datetime={entry.date}>{entry.date}</time>
+                            <h3>{entry.title}</h3>
+                            <p>{entry.description}</p>
+                        </div>
+                    </a>
+                ))}
+            </div>
         </template>
         <main class="grid-gallery" id="gallery">
             <!-- 遍历所有分类中的所有动画渲染在一维列表里 -->
@@ -461,17 +474,6 @@ const structuredData = {
             const dailyTemplate = document.querySelector<HTMLTemplateElement>("#daily-template")!;
             let category = "all";
 
-            function syncPreview(entry: HTMLDetailsElement) {
-                const existing = entry.querySelector("iframe");
-                if (!entry.open || entry.hidden || dailyGallery.hidden) { existing?.remove(); return; }
-                if (existing || !entry.dataset.exhibit) return;
-                const frame = document.createElement("iframe");
-                frame.title = entry.dataset.title || "每日互动演示";
-                frame.loading = "lazy";
-                frame.src = entry.dataset.exhibit;
-                entry.append(frame);
-            }
-
             function filterDaily(terms: string[]) {
                 if (category !== "community-tools") {
                     dailyGallery.hidden = true;
@@ -481,14 +483,11 @@ const structuredData = {
                 dailyGallery.hidden = false;
                 if (!dailyGallery.childNodes.length) {
                     dailyGallery.append(dailyTemplate.content.cloneNode(true));
-                    dailyGallery.querySelectorAll<HTMLDetailsElement>(".daily-entry").forEach(entry =>
-                        entry.addEventListener("toggle", () => syncPreview(entry)));
                 }
                 let matched = 0;
-                dailyGallery.querySelectorAll<HTMLDetailsElement>(".daily-entry").forEach(entry => {
+                dailyGallery.querySelectorAll<HTMLAnchorElement>(".daily-card").forEach(entry => {
                     entry.hidden = !terms.every(term => (entry.dataset.search || "").toLocaleLowerCase("zh-CN").includes(term));
                     if (!entry.hidden) matched++;
-                    syncPreview(entry);
                 });
                 dailyGallery.hidden = matched === 0;
                 return matched;
@@ -539,6 +538,7 @@ const structuredData = {
             });
             window.addEventListener('popstate', readUrl);
             readUrl();
+            if (location.hash === '#daily-gallery' && !dailyGallery.hidden) dailyGallery.scrollIntoView();
         </script>
     </body>
 </html>

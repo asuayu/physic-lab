@@ -165,6 +165,26 @@ try {
             await page.screenshot({ path: join(output, `gallery-${viewport.width}.png`) });
         }
 
+        assert.equal(await page.locator("#daily-gallery .daily-card").count(), 0, "Daily cards must not mount on the homepage");
+        await search.fill("拍频");
+        assert.equal(await page.locator("#daily-gallery .daily-card").count(), 0, "Homepage search must not mount daily cards");
+        await page.locator('[data-filter="community-tools"]').click();
+        const beatCard = page.locator('#daily-gallery a.daily-card[href="/daily-lab/2026-12-17.html"]');
+        await beatCard.waitFor({ state: "visible" });
+        await beatCard.scrollIntoViewIfNeeded();
+        await beatCard.locator("img").evaluate(img => img.decode());
+        assert.equal(await page.locator("#daily-gallery iframe, #daily-gallery details").count(), 0);
+        assert.equal(await page.locator(".anim-card:visible").count(), 0, "Search still filters tool cards separately");
+        await Promise.all([page.waitForURL("**/daily-lab/2026-12-17.html"), beatCard.press("Enter")]);
+        await page.locator("#beat-zero").click();
+        assert.match(await page.locator("#beat-result").textContent(), /没有拍频|无拍频|同频/);
+        await page.getByRole("link", { name: "返回留言工具区分类" }).click();
+        await beatCard.waitFor({ state: "visible" });
+        assert.equal(new URL(page.url()).hash, "#daily-gallery");
+        await page.locator('[data-filter="all"]').click();
+        assert.equal(await page.locator("#daily-gallery .daily-card").count(), 0);
+        await page.goto(baseUrl, { waitUntil: "networkidle" });
+
         const practiceFilter = page.getByRole("button", { name: "练习题演示", exact: true });
         const bankLink = page.getByRole("link", { name: "高考题库", exact: true });
         const [practiceBox, bankBox] = await Promise.all([practiceFilter.boundingBox(), bankLink.boundingBox()]);
@@ -612,18 +632,16 @@ try {
             console.log(`圆环播放布局、精确分享、PNG 与离线导出通过：${viewport.width}px。`);
         }
 
-        await page.goto(new URL("/追及相遇.html", baseUrl).href);
-        assert.equal(await page.locator("#pursuit-3d canvas").count(), 0, "Pursuit loads WebGL only by request");
-        await page.locator("#view-3d").click();
+        await page.goto(new URL("/留言工具区.html", baseUrl).href);
+        await page.getByRole("link", { name: /3D 演示.*追及相遇/ }).click();
         await page.locator("#pursuit-3d canvas").waitFor();
         await page.getByRole("button", { name: "跳到两车相遇" }).click();
         assert.equal(await page.locator("#distance").textContent(), "0.00 m");
         await page.locator("#view-3d").click();
         assert.equal(await page.locator("#pursuit-3d").isVisible(), false, "2D mode remains available");
 
-        await page.goto(new URL("/电场电势分布.html", baseUrl).href);
-        assert.equal(await page.locator("#surface-stage canvas").count(), 0, "Potential loads WebGL only by request");
-        await page.locator("#surface-open").click();
+        await page.goto(new URL("/留言工具区.html", baseUrl).href);
+        await page.getByRole("link", { name: /3D 演示.*电场电势分布/ }).click();
         const surfaceCanvas = page.locator("#surface-stage canvas");
         await surfaceCanvas.waitFor();
         const canvasBox = await surfaceCanvas.boundingBox();
@@ -632,6 +650,30 @@ try {
         await page.waitForFunction(() => document.querySelector("#readout").textContent.includes("φ(A) 0.0 V · φ(B) 0.0 V"));
         assert.deepEqual(pageErrors, [], `Three.js views (${viewport.width}px)`);
         assert.deepEqual(assetFailures, [], `Three.js resources (${viewport.width}px)`);
+        if (viewport.width <= 390) {
+            const fallback = await browser.newContext({ viewport });
+            try {
+                await fallback.addInitScript(() => {
+                    const getContext = HTMLCanvasElement.prototype.getContext;
+                    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+                        if (kind.startsWith("webgl")) return null;
+                        return getContext.call(this, kind, ...args);
+                    };
+                });
+                const flat = await fallback.newPage();
+                await flat.goto(new URL("/留言工具区.html", baseUrl).href);
+                await flat.getByRole("link", { name: /3D 演示.*追及相遇/ }).click();
+                await flat.getByText("此浏览器未能加载 3D，仍可完整使用 2D 演示。").waitFor();
+                await flat.getByRole("button", { name: "跳到两车相遇" }).click();
+                assert.equal(await flat.locator("#distance").textContent(), "0.00 m");
+                await flat.goto(new URL("/留言工具区.html", baseUrl).href);
+                await flat.getByRole("link", { name: /3D 演示.*电场电势分布/ }).click();
+                await flat.getByRole("button", { name: "2D 兼容模式" }).waitFor();
+                await flat.locator("#bisector").click();
+                await flat.waitForFunction(() => document.querySelector("#readout").textContent.includes("φ(A) 0.0 V · φ(B) 0.0 V"));
+            } finally { await fallback.close(); }
+        }
+
 
         await page.goto(new URL("/课堂点名系统.html", baseUrl).href, { waitUntil: "networkidle" });
         await page.locator("#rosterInput").fill("ONLY_BROWSER_TEST_PERSON");
