@@ -35,8 +35,7 @@ function showFlat(message = "2D 刻度尺 · 同一水平坐标轴") {
     toggle.setAttribute("aria-pressed", "false");
     hint.textContent = message;
 }
-toggle.addEventListener("click", async () => {
-    if (!stage.hidden) { showFlat(); return; }
+async function showRoad() {
     toggle.disabled = true;
     hint.textContent = "正在加载 3D 道路…";
     try {
@@ -46,6 +45,7 @@ toggle.addEventListener("click", async () => {
             view = createScene(stage);
             stage.querySelector("canvas").addEventListener("webglcontextlost", () => {
                 lost = true;
+                toggle.disabled = true;
                 showFlat("3D 图形暂不可用，已切回 2D。");
             });
         }
@@ -58,8 +58,9 @@ toggle.addEventListener("click", async () => {
         render();
     } catch {
         showFlat("此浏览器未能加载 3D，仍可完整使用 2D 演示。");
-    } finally { toggle.disabled = false; }
-});
+    } finally { toggle.disabled = lost; }
+}
+toggle.addEventListener("click", () => { if (!stage.hidden) showFlat(); else void showRoad(); });
 
 function render() {
     const s = motion(time);
@@ -141,3 +142,4 @@ ui.reset.addEventListener("click", () => seek(0));
 ui.equal.addEventListener("click", () => seek(events.equalTime));
 ui.meet.addEventListener("click", () => seek(events.meetTime));
 render();
+void showRoad();
