@@ -612,18 +612,16 @@ try {
             console.log(`圆环播放布局、精确分享、PNG 与离线导出通过：${viewport.width}px。`);
         }
 
-        await page.goto(new URL("/追及相遇.html", baseUrl).href);
-        assert.equal(await page.locator("#pursuit-3d canvas").count(), 0, "Pursuit loads WebGL only by request");
-        await page.locator("#view-3d").click();
+        await page.goto(new URL("/留言工具区.html", baseUrl).href);
+        await page.getByRole("link", { name: /3D 演示.*追及相遇/ }).click();
         await page.locator("#pursuit-3d canvas").waitFor();
         await page.getByRole("button", { name: "跳到两车相遇" }).click();
         assert.equal(await page.locator("#distance").textContent(), "0.00 m");
         await page.locator("#view-3d").click();
         assert.equal(await page.locator("#pursuit-3d").isVisible(), false, "2D mode remains available");
 
-        await page.goto(new URL("/电场电势分布.html", baseUrl).href);
-        assert.equal(await page.locator("#surface-stage canvas").count(), 0, "Potential loads WebGL only by request");
-        await page.locator("#surface-open").click();
+        await page.goto(new URL("/留言工具区.html", baseUrl).href);
+        await page.getByRole("link", { name: /3D 演示.*电场电势分布/ }).click();
         const surfaceCanvas = page.locator("#surface-stage canvas");
         await surfaceCanvas.waitFor();
         const canvasBox = await surfaceCanvas.boundingBox();
@@ -632,6 +630,30 @@ try {
         await page.waitForFunction(() => document.querySelector("#readout").textContent.includes("φ(A) 0.0 V · φ(B) 0.0 V"));
         assert.deepEqual(pageErrors, [], `Three.js views (${viewport.width}px)`);
         assert.deepEqual(assetFailures, [], `Three.js resources (${viewport.width}px)`);
+        if (viewport.width <= 390) {
+            const fallback = await browser.newContext({ viewport });
+            try {
+                await fallback.addInitScript(() => {
+                    const getContext = HTMLCanvasElement.prototype.getContext;
+                    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+                        if (kind.startsWith("webgl")) return null;
+                        return getContext.call(this, kind, ...args);
+                    };
+                });
+                const flat = await fallback.newPage();
+                await flat.goto(new URL("/留言工具区.html", baseUrl).href);
+                await flat.getByRole("link", { name: /3D 演示.*追及相遇/ }).click();
+                await flat.getByText("此浏览器未能加载 3D，仍可完整使用 2D 演示。").waitFor();
+                await flat.getByRole("button", { name: "跳到两车相遇" }).click();
+                assert.equal(await flat.locator("#distance").textContent(), "0.00 m");
+                await flat.goto(new URL("/留言工具区.html", baseUrl).href);
+                await flat.getByRole("link", { name: /3D 演示.*电场电势分布/ }).click();
+                await flat.getByRole("button", { name: "2D 兼容模式" }).waitFor();
+                await flat.locator("#bisector").click();
+                await flat.waitForFunction(() => document.querySelector("#readout").textContent.includes("φ(A) 0.0 V · φ(B) 0.0 V"));
+            } finally { await fallback.close(); }
+        }
+
 
         await page.goto(new URL("/课堂点名系统.html", baseUrl).href, { waitUntil: "networkidle" });
         await page.locator("#rosterInput").fill("ONLY_BROWSER_TEST_PERSON");
