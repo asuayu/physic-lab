@@ -53,7 +53,7 @@ try {
         await new Promise((done) => server.listen(0, "127.0.0.1", done));
         baseUrl = `http://127.0.0.1:${server.address().port}`;
     }
-    browser = await chromium.launch({ headless: true, ...(process.env.BROWSER_TEST_CHANNEL ? { channel: process.env.BROWSER_TEST_CHANNEL } : {}) });
+    browser = await chromium.launch({ headless: true, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"], ...(process.env.BROWSER_TEST_CHANNEL ? { channel: process.env.BROWSER_TEST_CHANNEL } : {}) });
     const pages = await htmlPaths(join(root, "public"));
     for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
         const context = await browser.newContext({ viewport });
@@ -611,6 +611,27 @@ try {
             }
             console.log(`圆环播放布局、精确分享、PNG 与离线导出通过：${viewport.width}px。`);
         }
+
+        await page.goto(new URL("/追及相遇.html", baseUrl).href);
+        assert.equal(await page.locator("#pursuit-3d canvas").count(), 0, "Pursuit loads WebGL only by request");
+        await page.locator("#view-3d").click();
+        await page.locator("#pursuit-3d canvas").waitFor();
+        await page.getByRole("button", { name: "跳到两车相遇" }).click();
+        assert.equal(await page.locator("#distance").textContent(), "0.00 m");
+        await page.locator("#view-3d").click();
+        assert.equal(await page.locator("#pursuit-3d").isVisible(), false, "2D mode remains available");
+
+        await page.goto(new URL("/电场电势分布.html", baseUrl).href);
+        assert.equal(await page.locator("#surface-stage canvas").count(), 0, "Potential loads WebGL only by request");
+        await page.locator("#surface-open").click();
+        const surfaceCanvas = page.locator("#surface-stage canvas");
+        await surfaceCanvas.waitFor();
+        const canvasBox = await surfaceCanvas.boundingBox();
+        assert.ok(canvasBox.width <= viewport.width && canvasBox.height > 0, "3D potential fits the viewport");
+        await page.locator("#bisector").click();
+        await page.waitForFunction(() => document.querySelector("#readout").textContent.includes("φ(A) 0.0 V · φ(B) 0.0 V"));
+        assert.deepEqual(pageErrors, [], `Three.js views (${viewport.width}px)`);
+        assert.deepEqual(assetFailures, [], `Three.js resources (${viewport.width}px)`);
 
         await page.goto(new URL("/课堂点名系统.html", baseUrl).href, { waitUntil: "networkidle" });
         await page.locator("#rosterInput").fill("ONLY_BROWSER_TEST_PERSON");

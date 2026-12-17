@@ -27,6 +27,11 @@
                 <div><span>乙车速度</span><strong id="velocity-b">2.00 m/s</strong></div>
                 <div><span>两车间距</span><strong id="distance">10.00 m</strong></div>
             </div>
+            <div class="view-switch">
+                <button type="button" id="view-3d" aria-pressed="false">开启 3D 道路</button>
+                <span id="view-hint" role="status">2D 刻度尺 · 同一水平坐标轴</span>
+            </div>
+            <div id="pursuit-3d" class="pursuit-3d" hidden role="img" aria-label="立体双车道路，蓝色甲车在近道、金色乙车在远道"></div>
             <div class="scene">
                 <svg id="scene" data-lab-export viewBox="0 0 800 235" role="img" aria-labelledby="diagram-title">
                     <title id="diagram-title">共用同一条水平位置轴的甲乙两车与刻度尺</title>

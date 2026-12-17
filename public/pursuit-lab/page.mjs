@@ -26,6 +26,41 @@ for (let m = 0; m <= 30; m++) {
 }
 svg("text", { x: 747, y: 227 }, "m");
 
+const stage = $("pursuit-3d"), toggle = $("view-3d"), hint = $("view-hint");
+let view = null, lost = false;
+function showFlat(message = "2D 刻度尺 · 同一水平坐标轴") {
+    stage.hidden = true;
+    ui.scene.parentElement.hidden = false;
+    toggle.textContent = "开启 3D 道路";
+    toggle.setAttribute("aria-pressed", "false");
+    hint.textContent = message;
+}
+toggle.addEventListener("click", async () => {
+    if (!stage.hidden) { showFlat(); return; }
+    toggle.disabled = true;
+    hint.textContent = "正在加载 3D 道路…";
+    try {
+        if (lost) throw Error("WebGL context unavailable");
+        if (!view) {
+            const {createScene} = await import("./scene-3d.mjs");
+            view = createScene(stage);
+            stage.querySelector("canvas").addEventListener("webglcontextlost", () => {
+                lost = true;
+                showFlat("3D 图形暂不可用，已切回 2D。");
+            });
+        }
+        stage.hidden = false;
+        ui.scene.parentElement.hidden = true;
+        toggle.textContent = "切回 2D 刻度尺";
+        toggle.setAttribute("aria-pressed", "true");
+        hint.textContent = "近道蓝色甲 · 远道金色乙 · 金环标记相遇位置";
+        view.resize();
+        render();
+    } catch {
+        showFlat("此浏览器未能加载 3D，仍可完整使用 2D 演示。");
+    } finally { toggle.disabled = false; }
+});
+
 function render() {
     const s = motion(time);
     const equal = same(time, events.equalTime);
@@ -52,6 +87,7 @@ function render() {
         : "甲已超过乙；Δx 为负，实际间距仍取 |Δx|。★ 为先前的相遇点。";
     if (status !== ui.status.textContent) ui.status.textContent = status;
     ui.status.dataset.event = String(equal || meet);
+    if (view && !stage.hidden) view.update(s, events.meetX, time + 1e-8 >= events.meetTime);
     ui.play.textContent = active ? "暂停" : time === endTime ? "重播" : time === 0 ? "播放" : "继续";
 }
 

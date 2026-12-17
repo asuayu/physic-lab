@@ -196,7 +196,10 @@ for (const file of publicFiles) {
     if (extname(file) === ".css") await checkCss(await readFile(file, "utf8"), file);
     if ([".js", ".mjs"].includes(extname(file))) {
         const source = await readFile(file, "utf8");
-        const tree = syntaxTree(source, relative(publicDir, file), extname(file) === ".mjs" || /^\s*(?:import|export)\s/m.test(source));
+        const label = relative(publicDir, file);
+        // Upstream minification keeps ES module declarations after a block comment or inline.
+        const vendorModule = /^vendor[\\/]three[\\/]three\.(?:module|core)\.min\.js$/.test(label);
+        const tree = syntaxTree(source, label, vendorModule || extname(file) === ".mjs" || /^\s*(?:import|export)\s/m.test(source));
         if (tree) await scriptResources(tree, file);
     }
 }
