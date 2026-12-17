@@ -35,8 +35,7 @@ function showFlat(message = "2D 刻度尺 · 同一水平坐标轴") {
     toggle.setAttribute("aria-pressed", "false");
     hint.textContent = message;
 }
-toggle.addEventListener("click", async () => {
-    if (!stage.hidden) { showFlat(); return; }
+async function showRoad() {
     toggle.disabled = true;
     hint.textContent = "正在加载 3D 道路…";
     try {
@@ -46,6 +45,7 @@ toggle.addEventListener("click", async () => {
             view = createScene(stage);
             stage.querySelector("canvas").addEventListener("webglcontextlost", () => {
                 lost = true;
+                toggle.disabled = true;
                 showFlat("3D 图形暂不可用，已切回 2D。");
             });
         }
@@ -58,8 +58,9 @@ toggle.addEventListener("click", async () => {
         render();
     } catch {
         showFlat("此浏览器未能加载 3D，仍可完整使用 2D 演示。");
-    } finally { toggle.disabled = false; }
-});
+    } finally { toggle.disabled = lost; }
+}
+toggle.addEventListener("click", () => { if (!stage.hidden) showFlat(); else void showRoad(); });
 
 function render() {
     const s = motion(time);
@@ -87,7 +88,14 @@ function render() {
         : "甲已超过乙；Δx 为负，实际间距仍取 |Δx|。★ 为先前的相遇点。";
     if (status !== ui.status.textContent) ui.status.textContent = status;
     ui.status.dataset.event = String(equal || meet);
-    if (view && !stage.hidden) view.update(s, events.meetX, time + 1e-8 >= events.meetTime);
+    if (view && !stage.hidden) {
+        try { view.update(s, events.meetX, time + 1e-8 >= events.meetTime); }
+        catch {
+            lost = true;
+            toggle.disabled = true;
+            showFlat("3D 图形暂不可用，已切回 2D。");
+        }
+    }
     ui.play.textContent = active ? "暂停" : time === endTime ? "重播" : time === 0 ? "播放" : "继续";
 }
 
@@ -141,3 +149,4 @@ ui.reset.addEventListener("click", () => seek(0));
 ui.equal.addEventListener("click", () => seek(events.equalTime));
 ui.meet.addEventListener("click", () => seek(events.meetTime));
 render();
+void showRoad();

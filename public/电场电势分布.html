@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/lab-common.css">
     <link rel="stylesheet" href="/potential-lab/style.css">
     <script defer src="/lab-runtime.js"></script>
-    <script type="module" src="/potential-lab/view.mjs"></script>
+    <script type="module" src="/potential-lab/view.mjs?v=3d-default-1"></script>
 </head>
 <body class="document-lab">
 <header><div class="shell"><a href="/">‹ 返回展厅</a></div></header>
@@ -44,6 +44,18 @@
             </div>
         </div>
     </section>
+    <section class="card" aria-labelledby="surface-title">
+        <h2 id="surface-title">立体电势地形</h2>
+        <p class="muted">高度是电势 φ，不是第三个空间坐标，也不是电场强度。暖色是正电势，冷色是负电势；金线跟随上方 A → B，水平网格表示 0 V。</p>
+        <div class="actions">
+            <button type="button" id="surface-open" aria-expanded="false" aria-controls="surface-stage">展开 3D 电势地形</button>
+            <button type="button" data-v-orbit="-1" hidden>左转</button>
+            <button type="button" data-v-orbit="1" hidden>右转</button>
+            <button type="button" data-v-orbit="0" hidden>恢复视角</button>
+        </div>
+        <div id="surface-stage" hidden style="width:100%;height:clamp(230px,48vw,480px);border-radius:14px;overflow:hidden"></div>
+        <p class="muted" id="surface-note" role="status">正在尝试打开立体视图，热图和剖面始终可用。高度在 ±60 V 截顶；非零点电荷附近留空，表示模型在电荷处无定义。</p>
+    </section>
     <div class="plots">
         <section class="card">
             <h2>xOy 平面电势热图</h2>
@@ -71,18 +83,6 @@
             <p class="insight">先预测：当电荷等量异号时，为什么沿中垂线的电势处处为零？</p>
         </section>
     </div>
-    <section class="card" aria-labelledby="surface-title">
-        <h2 id="surface-title">立体电势地形</h2>
-        <p class="muted">高度是电势 φ，不是第三个空间坐标，也不是电场强度。暖色是正电势，冷色是负电势；金线跟随上方 A → B，水平网格表示 0 V。</p>
-        <div class="actions">
-            <button type="button" id="surface-open" aria-controls="surface-stage">打开 3D 电势地形</button>
-            <button type="button" data-v-orbit="-1" hidden>左转</button>
-            <button type="button" data-v-orbit="1" hidden>右转</button>
-            <button type="button" data-v-orbit="0" hidden>恢复视角</button>
-        </div>
-        <div id="surface-stage" hidden style="width:100%;height:clamp(230px,48vw,480px);border-radius:14px;overflow:hidden"></div>
-        <p class="muted" id="surface-note" role="status">可拖动画面旋转，也可用转向按钮。高度在 ±60 V 截顶；非零点电荷附近留空，表示模型在电荷处无定义。</p>
-    </section>
     <section class="card">
         <h2>电势是标量，可以代数相加</h2>
         <p>以无穷远为零电势点，φ = k(Q₁/r₁ + Q₂/r₂)。r₁、r₂ 是观察点到场源的距离。正负电势能抵消，但 φ = 0 不代表电场强度为零。</p>

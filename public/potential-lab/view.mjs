@@ -102,7 +102,9 @@ function render() {
     if (key !== lastQ) { drawHeat(qs); lastQ = key; }
     drawOverlay(qs);
     drawProfile(qs);
-    surfaceUpdate?.(qs, a, b);
+    if (surfaceUpdate && !$("surface-stage").hidden) {
+        try { surfaceUpdate(qs, a, b); } catch { surfaceFallback(); }
+    }
     $('points').textContent = `A (${display(a.x, 2)}, ${display(a.y, 2)}) m · B (${display(b.x, 2)}, ${display(b.y, 2)}) m`;
 }
 function queue() { if (!pending) pending = requestAnimationFrame(render); }
@@ -167,23 +169,43 @@ map.addEventListener('keydown', (e) => {
     const p = selected === 'A' ? a : b;
     setPoint(point(p.x + move[0], p.y + move[1]));
 });
-let surfaceUpdate;
-$('surface-open').onclick = async () => {
-    const trigger = $('surface-open'), host = $('surface-stage');
-    trigger.disabled = true;
-    trigger.textContent = '正在加载 3D…';
+const surfaceHost = $('surface-stage'), surfaceTrigger = $('surface-open'), surfaceNote = $('surface-note');
+const orbitButtons = [...document.querySelectorAll('[data-v-orbit]')];
+let surfaceUpdate, failed3D = false;
+function surfaceMode(active) {
+    surfaceHost.hidden = !active;
+    orbitButtons.forEach(control => { control.hidden = !active; });
+    surfaceTrigger.setAttribute('aria-expanded', String(active));
+    surfaceTrigger.textContent = active ? '收起 3D 电势地形' : '展开 3D 电势地形';
+}
+function surfaceFallback() {
+    failed3D = true;
+    surfaceMode(false);
+    surfaceTrigger.disabled = true;
+    surfaceTrigger.textContent = '2D 兼容模式';
+    surfaceNote.textContent = '此浏览器未能显示 3D；下方热图与电势剖面仍可操作。';
+}
+async function showSurface() {
+    if (failed3D) return;
+    surfaceTrigger.disabled = true;
+    surfaceNote.textContent = '正在加载立体电势地形；下方热图与剖面仍可操作。';
     try {
-        const [{ mountSurface }, THREE] = await Promise.all([import('./surface.mjs'), import('../vendor/three/three.module.min.js')]);
-        surfaceUpdate = mountSurface(host, THREE);
-        host.hidden = false;
-        for (const control of document.querySelectorAll('[data-v-orbit]')) control.hidden = false;
-        trigger.hidden = true;
-        document.querySelector('[data-v-orbit]')?.focus();
-        queue();
-    } catch {
-        host.hidden = true;
-        trigger.textContent = '3D 暂不可用';
-        $('surface-note').textContent = '这个浏览器目前无法打开 3D，请继续使用上方热图和电势剖面。';
-    }
+        if (!surfaceUpdate) {
+            const [{ mountSurface }, THREE] = await Promise.all([import('./surface.mjs'), import('../vendor/three/three.module.min.js')]);
+            surfaceUpdate = mountSurface(surfaceHost, THREE);
+            surfaceHost.querySelector('canvas').addEventListener('webglcontextlost', surfaceFallback);
+        }
+        surfaceMode(true);
+        surfaceUpdate(qEls.map(el => +el.value), a, b);
+        surfaceNote.textContent = '可拖动旋转。高度在 ±60 V 截顶；非零点电荷处无定义，附近留空。';
+        surfaceTrigger.disabled = false;
+    } catch { surfaceFallback(); }
+}
+surfaceTrigger.onclick = () => {
+    if (!surfaceHost.hidden) {
+        surfaceMode(false);
+        surfaceNote.textContent = '下方热图和 A → B 剖面保持可用；可随时重新展开三维视图。';
+    } else void showSurface();
 };
 render();
+void showSurface();
