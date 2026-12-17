@@ -102,6 +102,7 @@ function render() {
     if (key !== lastQ) { drawHeat(qs); lastQ = key; }
     drawOverlay(qs);
     drawProfile(qs);
+    surfaceUpdate?.(qs, a, b);
     $('points').textContent = `A (${display(a.x, 2)}, ${display(a.y, 2)}) m · B (${display(b.x, 2)}, ${display(b.y, 2)}) m`;
 }
 function queue() { if (!pending) pending = requestAnimationFrame(render); }
@@ -166,4 +167,23 @@ map.addEventListener('keydown', (e) => {
     const p = selected === 'A' ? a : b;
     setPoint(point(p.x + move[0], p.y + move[1]));
 });
+let surfaceUpdate;
+$('surface-open').onclick = async () => {
+    const trigger = $('surface-open'), host = $('surface-stage');
+    trigger.disabled = true;
+    trigger.textContent = '正在加载 3D…';
+    try {
+        const [{ mountSurface }, THREE] = await Promise.all([import('./surface.mjs'), import('../vendor/three/three.module.min.js')]);
+        surfaceUpdate = mountSurface(host, THREE);
+        host.hidden = false;
+        for (const control of document.querySelectorAll('[data-v-orbit]')) control.hidden = false;
+        trigger.hidden = true;
+        document.querySelector('[data-v-orbit]')?.focus();
+        queue();
+    } catch {
+        host.hidden = true;
+        trigger.textContent = '3D 暂不可用';
+        $('surface-note').textContent = '这个浏览器目前无法打开 3D，请继续使用上方热图和电势剖面。';
+    }
+};
 render();
