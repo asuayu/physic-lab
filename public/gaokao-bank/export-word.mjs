@@ -31,6 +31,25 @@ function imageSource(node) {
   return new URL(node.getAttribute('src'), document.baseURI).href;
 }
 
+const IMAGE_BOXES = {
+  stem: { maxWidth: 330, maxHeight: 205, wideWidth: 450, wideHeight: 190 },
+  solution: { maxWidth: 310, maxHeight: 185, wideWidth: 420, wideHeight: 175 },
+  grid2: { maxWidth: 235, maxHeight: 148 },
+  grid3: { maxWidth: 165, maxHeight: 132 },
+};
+
+function imageExtent(naturalWidth, naturalHeight, preset = 'stem') {
+  const box = IMAGE_BOXES[preset] || IMAGE_BOXES.stem;
+  const wide = box.wideWidth && naturalWidth / Math.max(1, naturalHeight) > 2.1;
+  const maxWidth = wide ? box.wideWidth : box.maxWidth;
+  const maxHeight = wide ? box.wideHeight : box.maxHeight;
+  const scale = Math.min(1, maxWidth / Math.max(1, naturalWidth), maxHeight / Math.max(1, naturalHeight));
+  return {
+    width: Math.max(9525, Math.round(naturalWidth * scale * 9525)),
+    height: Math.max(9525, Math.round(naturalHeight * scale * 9525)),
+  };
+}
+
 async function prepareImage(url, filename, label) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`无法读取题图：${label}。`);
@@ -40,20 +59,22 @@ async function prepareImage(url, filename, label) {
     const image = new Image();
     image.src = objectURL;
     await image.decode();
-    const scale = Math.min(1, 605 / image.naturalWidth, 397 / image.naturalHeight);
-    const width = Math.round(image.naturalWidth * scale * 9525);
-    const height = Math.round(image.naturalHeight * scale * 9525);
+    const naturalWidth = Math.max(1, image.naturalWidth);
+    const naturalHeight = Math.max(1, image.naturalHeight);
     if (blob.type === 'image/png' || blob.type === 'image/jpeg') {
       const extension = blob.type === 'image/png' ? 'png' : 'jpg';
-      return { filename: `${filename}.${extension}`, width, height, bytes: new Uint8Array(await blob.arrayBuffer()) };
+      return { filename: `${filename}.${extension}`, naturalWidth, naturalHeight, bytes: new Uint8Array(await blob.arrayBuffer()) };
     }
+    const rasterScale = naturalWidth < 600 ? 2 : 1;
     const canvas = document.createElement('canvas');
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    canvas.getContext('2d').drawImage(image, 0, 0);
+    canvas.width = Math.round(naturalWidth * rasterScale);
+    canvas.height = Math.round(naturalHeight * rasterScale);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(rasterScale, rasterScale);
+    ctx.drawImage(image, 0, 0, naturalWidth, naturalHeight);
     const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
     if (!png) throw new Error('PNG conversion failed');
-    return { filename: `${filename}.png`, width, height, bytes: new Uint8Array(await png.arrayBuffer()) };
+    return { filename: `${filename}.png`, naturalWidth, naturalHeight, bytes: new Uint8Array(await png.arrayBuffer()) };
   } catch {
     throw new Error(`无法嵌入题图：${label}。`);
   } finally {
@@ -82,8 +103,9 @@ async function prepareImages(bodies) {
   return images;
 }
 
-function imageRun(node, context) {
-  const { width, height, relationship } = context.images.get(imageSource(node));
+function imageRun(node, context, preset = 'stem') {
+  const { naturalWidth, naturalHeight, relationship } = context.images.get(imageSource(node));
+  const { width, height } = imageExtent(naturalWidth, naturalHeight, preset);
   const id = ++context.drawingId;
   const label = xml(node.alt || '试题配图');
   return `<w:r><w:drawing><wp:inline>
@@ -121,6 +143,57 @@ function tableBlock(table, context, indent) {
   });
   return `<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="${width * columns}"/>${indentation}${borders}
     <w:tblLayout w:type="fixed"/></w:tblPr>${grid}${tableRows.join('')}</w:tbl>`;
+}
+
+function borderlessGrid(cellContents, columns, indent = 0) {
+  const available = Math.max(2400, textWidth - (indent || 0));
+  const width = Math.floor(available / columns);
+  const grid = `<w:tblGrid>${`<w:gridCol w:w="${width}"/>`.repeat(columns)}</w:tblGrid>`;
+  const borders = '<w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
+    .map((side) => `<w:${side} w:val="none" w:sz="0" w:space="0" w:color="auto"/>`).join('') + '</w:tblBorders>';
+  const margins = '<w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar>';
+  const indentation = indent ? `<w:tblInd w:type="dxa" w:w="${indent}"/>` : '';
+  const rows = [];
+  for (let i = 0; i < cellContents.length; i += columns) {
+    const cells = [];
+    for (let c = 0; c < columns; c++) {
+      const content = cellContents[i + c] || '<w:p/>';
+      cells.push(`<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="${width}"/><w:vAlign w:val="top"/></w:tcPr>${content}</w:tc>`);
+    }
+    rows.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells.join('')}</w:tr>`);
+  }
+  return `<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="${width * columns}"/>${indentation}${borders}${margins}<w:tblLayout w:type="fixed"/></w:tblPr>${grid}${rows.join('')}</w:tbl>`;
+}
+
+function choiceGridBlock(items, context, indent) {
+  const cells = items.map((item) => {
+    const lead = item.querySelector(':scope > b, :scope > strong')?.textContent.trim().replace(/[.．、]$/, '');
+    return blocks(item, context, {
+      indent: 0,
+      imagePreset: 'grid2',
+      centerImages: true,
+      skipCaptionText: lead || '',
+    }) || '<w:p/>';
+  });
+  return borderlessGrid(cells, 2, indent);
+}
+
+function figureContent(figure, context, { imagePreset = 'stem', centerImages = true, skipCaptionText = '' } = {}) {
+  const image = figure.querySelector('img[src]');
+  if (!image) return '';
+  const rawCaption = figure.querySelector('figcaption')?.textContent.trim() || '';
+  const caption = skipCaptionText && rawCaption === skipCaptionText ? '' : rawCaption;
+  const align = centerImages ? 'center' : undefined;
+  let xmlOut = paragraph(imageRun(image, context, imagePreset), { keepNext: Boolean(caption), align });
+  if (caption) xmlOut += paragraph(textRun(caption), { style: 'Caption', align });
+  return xmlOut;
+}
+
+function figuresGridBlock(figures, context, indent) {
+  const columns = figures.length === 3 ? 3 : 2;
+  const imagePreset = columns === 3 ? 'grid3' : 'grid2';
+  const cells = figures.map((figure) => figureContent(figure, context, { imagePreset, centerImages: true }) || '<w:p/>');
+  return borderlessGrid(cells, columns, indent);
 }
 
 function blocks(root, context, options = {}) {
@@ -163,31 +236,39 @@ function blocks(root, context, options = {}) {
       case 'ol': case 'ul': {
         flush();
         const choices = node.classList.contains('choices');
+        const items = [...node.children].filter((item) => item.localName === 'li');
+        if (choices && items.length >= 2 && items.some((item) => item.querySelector('img[src]'))) {
+          output.push(choiceGridBlock(items, context, options.indent));
+          break;
+        }
         let number = node.start || 1;
-        for (const item of node.children) {
-          if (item.localName !== 'li') continue;
+        for (const item of items) {
           const marker = choices ? '' : (node.localName === 'ol' ? `（${item.getAttribute('value') ?? number}）` : '• ');
-          output.push(blocks(item, context, { indent: (options.indent ?? 0) + (choices ? 240 : 320), prefix: textRun(marker) }));
+          output.push(blocks(item, context, {
+            indent: (options.indent ?? 0) + (choices ? 240 : 320),
+            prefix: textRun(marker),
+            imagePreset: options.imagePreset,
+          }));
           number = Number(item.getAttribute('value') ?? number) + 1;
         }
         break;
       }
       case 'figure': {
         flush();
-        const image = node.querySelector('img[src]');
-        const caption = node.querySelector('figcaption')?.textContent.trim();
-        if (image) {
-          write(imageRun(image, context), { keepNext: Boolean(caption) });
-          write(textRun(caption), { style: 'Caption' });
-        } else {
-          children();
-          flush();
-        }
+        const rendered = figureContent(node, context, {
+          imagePreset: options.imagePreset || 'stem',
+          centerImages: options.centerImages ?? true,
+          skipCaptionText: options.skipCaptionText || '',
+        });
+        if (rendered) output.push(rendered);
+        else { children(); flush(); }
         break;
       }
       case 'img':
         flush();
-        if (node.hasAttribute('src')) write(imageRun(node, context));
+        if (node.hasAttribute('src')) {
+          write(imageRun(node, context, options.imagePreset || 'stem'), { align: options.centerImages === false ? undefined : 'center' });
+        }
         break;
       case 'table':
         flush();
@@ -205,7 +286,19 @@ function blocks(root, context, options = {}) {
       case 'sup': case 'sub':
         children({ ...style, vertical: node.localName === 'sup' ? 'superscript' : 'subscript' });
         break;
-      case 'p': case 'div': case 'blockquote':
+      case 'div':
+        flush();
+        if (node.classList.contains('figures')) {
+          const figures = [...node.children].filter((child) => child.localName === 'figure');
+          if (figures.length >= 2 && figures.length === node.children.length) {
+            output.push(figuresGridBlock(figures, context, options.indent));
+            break;
+          }
+        }
+        children();
+        flush();
+        break;
+      case 'p': case 'blockquote':
         flush();
         children();
         flush();
@@ -288,7 +381,7 @@ function appendSolutionSection(content, label, fragment, context) {
     return;
   }
   content.push(paragraph(textRun(label), { style: 'SolutionLabel', keepNext: true }));
-  content.push(blocks(fragment, context, { style: 'SolutionBody', indent: 200 }));
+  content.push(blocks(fragment, context, { style: 'SolutionBody', indent: 200, imagePreset: 'solution' }));
 }
 
 export async function createWordDocument(questions, { macros, title, mode = 'student', usePaperNumber = false }) {
