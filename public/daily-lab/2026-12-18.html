@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101827">
+<title>多加一片偏振片，为什么反而亮了？｜每日互动展</title>
+<style>
+:root{color-scheme:dark;--ink:#eef9fc;--muted:#adc5d6;--panel:#162438;--edge:#36546a;--mint:#80f4de;--light:#ffe493;background:#101827;color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(15px,4vw,52px)}a{color:var(--mint)}h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,4.8vw,3.25rem);line-height:1.18;letter-spacing:-.035em;margin:.3em 0}.kicker{color:var(--mint);font-weight:750;font-size:.83rem;letter-spacing:.13em;margin-top:1.5rem}.intro{color:var(--muted);max-width:68ch}.bench{margin:1.4rem 0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1rem}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:18px;min-width:0;overflow:hidden}.art{display:flex;flex-direction:column;justify-content:center;min-height:230px;background:radial-gradient(ellipse at 66% 52%,#253b50,#101a2b 74%)}.art svg{display:block;width:100%;height:auto}.art figcaption{padding:0 1rem 1rem;color:var(--muted);font-size:.85rem}.art figure{margin:0}.control{padding:clamp(12px,2.4vw,22px);display:flex;flex-direction:column;gap:.7rem}.control h2{font-size:1.1rem}.positions,.presets{display:flex;flex-wrap:wrap;gap:.4rem}.control p{color:var(--muted)}button{font:inherit;padding:5px 10px;color:var(--ink);border:1px solid #45637a;background:#20334a;border-radius:9px;min-height:44px;cursor:pointer}button:hover{background:#2e465d}button[aria-pressed=true]{border-color:var(--mint);background:#234b4d;color:#b7ffed}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button:disabled,input:disabled{opacity:.5;cursor:not-allowed}.angle{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.5rem}.angle input{width:100%;margin:0;accent-color:var(--mint)}.angle button{min-width:44px}.status{display:grid;gap:.2rem;border-top:1px solid #36546a;padding-top:.65rem}.status output{font-size:1.6rem;color:var(--light);font-weight:800;font-variant-numeric:tabular-nums}.steps{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}.steps li{flex:1 1 72px;min-width:0;border-radius:8px;background:#0f1b2c;padding:.45rem;color:var(--muted);font-size:.77rem}.steps b{display:block;font-size:.95rem;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.lesson{padding:1rem 1.2rem}.lesson h2{font-size:1.14rem;margin-bottom:.38rem}.lesson p+p{margin-top:.55rem}.muted{color:var(--muted);font-size:.9rem}.plate{fill:#446281;fill-opacity:.56;stroke:#75a0bf;stroke-width:2.5}.third .plate{fill:#267b76;stroke:#8ff5df}.angle-label{fill:#e7f2f8;font:700 23px system-ui;text-anchor:middle}.axis{stroke:#bbfff1;stroke-width:5;stroke-linecap:round}.segment{stroke:#ffe490;stroke-width:5;stroke-linecap:round}.gridline{stroke:#b4d4e9;stroke-opacity:.10}.screen{transition:opacity .18s}.legend{fill:#bed5e3;font:700 20px system-ui;text-anchor:middle}
+@media(max-width:760px){.bench{grid-template-columns:minmax(0,1fr)}.art{min-height:0}}
+@media(prefers-reduced-motion:reduce){.screen{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="展厅导航"><a href="/?category=community-tools#daily-gallery">← 返回每日互动展</a> <span aria-hidden="true"> · </span> <a href="/">返回展厅</a></nav>
+<header>
+<p class="kicker">光学台 02 · 偏振</p>
+<h1>多加一片偏振片，为什么反而亮了？</h1>
+<p class="intro">0° 和 90° 的两片交叉，屏幕是暗的。猜一猜：同一片 45° 偏振片，放在前面、中间和后面，哪一次会让屏幕亮起来？</p>
+</header>
+<div class="bench">
+<section class="panel art" aria-label="偏振片和屏幕示意">
+<figure>
+<svg id="scene" viewBox="0 0 640 270" role="img" aria-label="两片交叉，屏幕不透光">
+<defs>
+  <linearGradient id="emitter" x2="1" y2="1"><stop stop-color="#fff9d6"/><stop offset="1" stop-color="#e4b750"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#fff6c7" stop-opacity=".95"/><stop offset="1" stop-color="#ffe48b" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path class="gridline" fill="none" d="M32 0H0v32"/></pattern>
+</defs>
+<path fill="url(#grid)" d="M0 0h640v270H0z"/>
+<path d="M66 127h502" stroke="#557083" stroke-width="2" stroke-dasharray="5 9"/>
+<g id="rays"></g><g id="plates"></g>
+<rect x="28" y="107" width="49" height="40" rx="12" fill="url(#emitter)"/>
+<path d="M29 160h47" stroke="#728da6" stroke-width="3"/>
+<text class="legend" x="52" y="209">光源</text>
+<ellipse id="screen-halo" class="screen" cx="563" cy="126" rx="76" ry="95" fill="url(#glow)" opacity="0"/>
+<path d="m527 63 70 17v104l-70-17z" fill="#1b2938" stroke="#7e9eb7" stroke-width="3"/>
+<path id="screen-lamp" class="screen" d="m531 69 62 15v94l-62-15z" fill="#ffe18b" opacity="0"/>
+<text class="legend" x="562" y="209">屏幕</text>
+</svg>
+<figcaption>箭头表示透振方向。光束与屏幕亮度为示意，精确光强见面板上的百分比。</figcaption>
+</figure>
+</section>
+<section class="panel control" aria-label="实验控制">
+<h2 id="position-label">把第三片放在哪里？</h2>
+<div class="positions" role="group" aria-labelledby="position-label">
+<button type="button" data-mode="none" aria-pressed="true">不加</button>
+<button type="button" data-mode="before" aria-pressed="false">放前面</button>
+<button type="button" data-mode="middle" aria-pressed="false">插中间</button>
+<button type="button" data-mode="after" aria-pressed="false">放后面</button>
+</div>
+<label for="theta">第三片角度 θ：<strong id="theta-value">45°</strong></label>
+<div class="angle">
+<button type="button" id="theta-minus" aria-label="角度减一度" disabled>−</button>
+<input id="theta" type="range" min="0" max="90" step="1" value="45" disabled>
+<button type="button" id="theta-plus" aria-label="角度加一度" disabled>+</button>
+</div>
+<div class="presets" aria-label="角度预设"><button type="button" data-angle="0" disabled>0°</button><button type="button" data-angle="30" disabled>30°</button><button type="button" data-angle="45" disabled>45°</button><button type="button" data-angle="90" disabled>90°</button></div>
+<div class="status"><p>屏幕光强（入射光 = 100%）</p><output id="final-intensity" aria-live="polite">0%</output></div>
+<ol id="steps" class="steps" aria-label="依次通过各片后的光强"></ol>
+</section>
+</div>
+<section class="panel lesson">
+<h2>亮起来的是原来被挡住的光吗？</h2>
+<p>不是。透过每片的光会沿该片的透振方向偏振。第一片把非偏振光的光强减到一半；之后，光强按相邻两片夹角 Δ 的 cos²Δ 逐次衰减。</p>
+<p>只有插在中间，原本 90° 的一步才被拆成 θ 与 90°−θ 两步。45° 时逐级为 <strong>100% → 50% → 25% → 12.5%</strong>。放在前面或后面，中间仍有一对连续交叉的偏振片。</p>
+<p class="muted">理想模型：忽略吸收之外的反射与漏光；无偏振入射，除偏振片之外没有其他光学元件。可对照 <a href="https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/84.36.html">加州大学圣巴巴拉分校的实物演示</a>。</p>
+</section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const range = $('theta');
+  let mode = 'none';
+  const fixed0 = { a: 0 }, fixed90 = { a: 90 };
+  const places = [...document.querySelectorAll('[data-mode]')];
+  const presets = [...document.querySelectorAll('[data-angle]')];
+  const percent = n => (+(100*n).toFixed(3)) + '%';
+  const tri = theta => ({ a: theta, third: true });
+  function sequence(theta) {
+    const extra = tri(theta);
+    return ({none:[fixed0,fixed90],before:[extra,fixed0,fixed90],middle:[fixed0,extra,fixed90],after:[fixed0,fixed90,extra]})[mode];
+  }
+  function render() {
+    const theta = +range.value, layers = sequence(theta);
+    $('theta-value').textContent = theta + '°';
+    range.setAttribute('aria-valuetext', theta + ' 度');
+    range.disabled = mode === 'none';
+    $('theta-minus').disabled = range.disabled || theta === 0;
+    $('theta-plus').disabled = range.disabled || theta === 90;
+    presets.forEach(button => {
+      button.disabled = range.disabled;
+      button.setAttribute('aria-pressed', String(!range.disabled && +button.dataset.angle === theta));
+    });
+    places.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    const xpos = layers.length === 2 ? [232,394] : [171,320,469];
+    let intensity = 1, start = 78, prev, rays = '', plates = '', steps = '';
+    layers.forEach(({a,third}, index) => {
+      const x = xpos[index];
+      rays += beam(start, x, intensity);
+      intensity *= index === 0 ? .5 : (Math.abs(a-prev) === 90 ? 0 : Math.cos((a-prev)*Math.PI/180)**2);
+      prev = a; start = x;
+      plates += '<g class="' + (third?'third':'fixed') + '" transform="translate(' + x + ',127)">'
+        + '<path class="plate" d="M-47 -71 38 -53 38 70 -47 52Z"/>'
+        + '<g transform="translate(-4 0) scale(.77 1) rotate(' + (-a) + ')">'
+        + '<path class="axis" d="M-31 0H31 M-31 0l8 -6 m-8 6 8 6 M31 0l-8 -6 m8 6-8 6" fill="none"/></g>'
+        + '<text class="angle-label" y="82">' + (third ? '第三片 ' : '') + a + '°</text></g>';
+      steps += '<li>' + (third?'第三片 ':'固定片 ') + a + '°<b>' + percent(intensity) + '</b></li>';
+    });
+    $('plates').innerHTML = plates;
+    $('rays').innerHTML = rays + beam(start, 525, intensity);
+    $('steps').innerHTML = steps;
+    $('final-intensity').textContent = percent(intensity);
+    $('screen-lamp').setAttribute('opacity', String(Math.sqrt(intensity)*2.45));
+    $('screen-halo').setAttribute('opacity', String(Math.sqrt(intensity)*1.5));
+    $('scene').setAttribute('aria-label', '偏振片依次为 ' + layers.map(x=>x.a+'°').join('、') + '，屏幕光强 ' + percent(intensity));
+  }
+  function beam(x1,x2,i) {
+    return '<path class="segment" d="M' + x1 + ' 127H' + x2 + '" opacity="' + Math.sqrt(i).toFixed(4) + '"/>';
+  }
+  function setAngle(n) { range.value = String(Math.max(0,Math.min(90,n))); render(); }
+  places.forEach(b => b.addEventListener('click',()=>{mode=b.dataset.mode;render();}));
+  presets.forEach(b => b.addEventListener('click',()=>setAngle(+b.dataset.angle)));
+  $('theta-minus').addEventListener('click',()=>setAngle(+range.value-1));
+  $('theta-plus').addEventListener('click',()=>setAngle(+range.value+1));
+  range.addEventListener('input',render);
+  render();
+})();
+</script>
+</body>
+</html>
