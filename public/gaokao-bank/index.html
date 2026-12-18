@@ -47,6 +47,18 @@
         </div>
       </div>
 
+      <section id="paper-exports" class="paper-exports" aria-labelledby="paper-exports-heading" hidden>
+        <div class="paper-exports-header">
+          <div class="paper-exports-title">
+            <h3 id="paper-exports-heading">本年试卷一键导出</h3>
+            <span id="paper-exports-summary" class="muted"></span>
+          </div>
+          <button id="toggle-paper-exports" class="paper-exports-toggle" type="button" aria-expanded="true" aria-controls="paper-export-list">收起</button>
+        </div>
+        <p id="paper-export-status" class="paper-export-status" role="status"></p>
+        <ul id="paper-export-list" class="paper-export-list"></ul>
+      </section>
+
       <div id="question-state" class="question-state" role="status">正在载入题库…</div>
       <div id="question-list" class="question-list"></div>
       <nav id="pagination" class="pagination" aria-label="试题分页" hidden>
@@ -69,6 +81,10 @@
         </div>
         <p id="basket-empty" class="basket-empty muted">从真题列表加入题目，再按选题顺序导出。</p>
         <ol id="basket-list" class="basket-list" hidden></ol>
+        <div class="edition-switch" role="group" aria-label="题目栏导出版本">
+          <button id="basket-mode-student" type="button" data-basket-mode="student" aria-pressed="true">学生版</button>
+          <button id="basket-mode-solution" type="button" data-basket-mode="solution" aria-pressed="false">解析版</button>
+        </div>
         <div class="basket-actions">
           <button id="export-word" class="primary-button" type="button" disabled>导出 Word</button>
           <button id="export-pdf" type="button" disabled>导出 PDF</button>

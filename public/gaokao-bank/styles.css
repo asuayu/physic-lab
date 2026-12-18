@@ -149,6 +149,63 @@ h1, h2, h3, p { margin: 0; }
   color: var(--text);
   background: var(--control) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23acbbcf' stroke-width='1.6' d='m1 1 5 5 5-5'/%3E%3C/svg%3E") right 10px center / 12px 8px no-repeat;
 }
+.paper-exports {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.paper-exports-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.paper-exports-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.paper-exports-title h3 { font-size: .95rem; font-weight: 700; }
+.paper-exports-title span { font-size: .8125rem; }
+.paper-exports-toggle { min-height: 32px; padding: 3px 10px; font-size: .8125rem; flex-shrink: 0; }
+.paper-export-status { margin-top: 8px; color: var(--accent); font-size: .85rem; line-height: 1.5; }
+.paper-export-status:empty { display: none; }
+.paper-export-status[data-error] { color: #fecaca; }
+.paper-export-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 2px 0 0;
+  display: grid;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.paper-export-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 9px 11px;
+  border: 1px solid #2a3b55;
+  border-radius: 9px;
+  background: #132033;
+}
+.paper-export-item.active { border-color: #38bdf8; background: #152b44; }
+.paper-export-name {
+  min-width: 0;
+  padding: 0;
+  min-height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.paper-export-name:not(:disabled):hover { background: transparent; color: var(--accent); }
+.paper-export-count { margin-left: 6px; color: var(--muted); font-size: .8rem; font-weight: 400; }
+.paper-export-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.paper-export-btn { min-height: 34px; padding: 4px 9px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.paper-export-btn[data-export-mode="student"] { border-color: #346180; background: #16334c; color: #bae6fd; }
+.paper-export-btn[data-export-mode="student"]:not(:disabled):hover { background: #1e4668; }
+.paper-export-btn[data-export-mode="solution"] { border-color: #4f5d95; background: #222b4d; color: #ddd6fe; }
+.paper-export-btn[data-export-mode="solution"]:not(:disabled):hover { background: #313d6d; }
 .question-state {
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -263,7 +320,25 @@ h1, h2, h3, p { margin: 0; }
 .basket-item-title { font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .basket-item-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .basket-item-actions button { min-height: 36px; padding: 4px 8px; font-size: .8125rem; }
-.basket-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 16px; }
+.edition-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 14px;
+}
+.edition-switch button {
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.edition-switch button[aria-pressed="true"] {
+  border-color: #38bdf8;
+  background: #153954;
+  color: var(--accent);
+}
+.basket-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
 .basket-actions button { padding-inline: 7px; font-size: .875rem; font-weight: 650; }
 .primary-button { border-color: #7dd3fc; background: #7dd3fc; color: #082f49; font-weight: 700; }
 .primary-button:not(:disabled):hover { border-color: #bae6fd; background: #bae6fd; }
@@ -316,4 +391,6 @@ h1, h2, h3, p { margin: 0; }
   .question-heading { align-items: flex-start; }
   .question-heading h3 { font-size: .9375rem; }
   .add-question { min-height: 42px; padding-inline: 8px; }
+  .paper-export-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .paper-export-btn { min-height: 38px; padding-inline: 6px; }
 }

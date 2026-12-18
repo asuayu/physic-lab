@@ -1,4 +1,4 @@
-import { exportBody, exportHeading } from './export-content.mjs';
+import { exportAnswer, exportBody, exportHeading, exportMemo } from './export-content.mjs';
 import { officeMath, xml } from './export-word-math.mjs';
 import { wordArchive } from './export-word-zip.mjs';
 
@@ -255,6 +255,12 @@ const styles = `${xmlHeader}<w:styles xmlns:w="${wordNamespace}">
     <w:rPr><w:color w:val="454545"/><w:sz w:val="18"/></w:rPr></w:style>
   <w:style w:type="paragraph" w:styleId="TableText"><w:name w:val="Table text"/><w:basedOn w:val="Normal"/>
     <w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr><w:rPr><w:sz w:val="20"/></w:rPr></w:style>
+  <w:style w:type="paragraph" w:styleId="SolutionLabel"><w:name w:val="Solution label"/><w:basedOn w:val="Normal"/>
+    <w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="100" w:after="40"/></w:pPr>
+    <w:rPr><w:b/><w:color w:val="1D4ED8"/></w:rPr></w:style>
+  <w:style w:type="paragraph" w:styleId="SolutionBody"><w:name w:val="Solution body"/><w:basedOn w:val="Normal"/>
+    <w:pPr><w:spacing w:before="40" w:after="80"/></w:pPr>
+    <w:rPr><w:color w:val="1F2937"/></w:rPr></w:style>
 </w:styles>`;
 
 function documentXML(contents) {
@@ -267,14 +273,46 @@ function documentXML(contents) {
     </w:sectPr></w:body></w:document>`;
 }
 
-export async function createWordDocument(questions, { macros, title }) {
+function isInlineFragment(root) {
+  return !root.querySelector('p, div, ol, ul, table, figure, img, br, blockquote, .math-tex[data-display="1"]');
+}
+
+function appendSolutionSection(content, label, fragment, context) {
+  if (!fragment) return;
+  if (isInlineFragment(fragment)) {
+    content.push(blocks(fragment, context, {
+      style: 'SolutionBody',
+      indent: 200,
+      prefix: textRun(`${label} `, { bold: true }),
+    }));
+    return;
+  }
+  content.push(paragraph(textRun(label), { style: 'SolutionLabel', keepNext: true }));
+  content.push(blocks(fragment, context, { style: 'SolutionBody', indent: 200 }));
+}
+
+export async function createWordDocument(questions, { macros, title, mode = 'student', usePaperNumber = false }) {
+  const includeSolution = mode === 'solution';
   const bodies = questions.map(exportBody);
-  const images = await prepareImages(bodies);
+  const answers = includeSolution ? questions.map(exportAnswer) : [];
+  const memos = includeSolution ? questions.map(exportMemo) : [];
+  const allNodes = [...bodies, ...answers.filter(Boolean), ...memos.filter(Boolean)];
+  const images = await prepareImages(allNodes);
   const context = { images, macros, drawingId: 0 };
   const content = [paragraph(textRun(title), { style: 'Title' })];
   questions.forEach((question, index) => {
-    content.push(paragraph(textRun(exportHeading(question, index)), { style: 'Question' }));
+    content.push(paragraph(textRun(exportHeading(question, index, { usePaperNumber })), { style: 'Question' }));
     content.push(blocks(bodies[index], context));
+    if (includeSolution) {
+      const answer = answers[index];
+      const memo = memos[index];
+      if (!answer && !memo) {
+        content.push(paragraph(textRun('【解析】暂无参考答案与解析。', { italic: true }), { style: 'SolutionBody', indent: 200 }));
+      } else {
+        appendSolutionSection(content, '【答案】', answer, context);
+        appendSolutionSection(content, '【解析】', memo, context);
+      }
+    }
   });
   const documentRelationships = relationship('rIdStyles', 'styles', 'styles.xml')
     + [...images.values()].map((image) => relationship(image.relationship, 'image', `media/${image.filename}`)).join('');

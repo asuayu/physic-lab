@@ -1,24 +1,77 @@
-import { exportBody, exportHeading, renderMath } from './export-content.mjs';
+import {
+  editionLabel,
+  exportAnswer,
+  exportBody,
+  exportHeading,
+  exportMemo,
+  renderMath,
+  sanitizeFilename,
+} from './export-content.mjs';
 
-const sheetTitle = '高考物理选题';
+const defaultSheetTitle = '高考物理选题';
 let activePreview;
 
-export async function exportWord(questions, { macros = {} } = {}) {
+function resolveTitle(title, mode) {
+  const base = (title || defaultSheetTitle).trim() || defaultSheetTitle;
+  return `${base}（${editionLabel(mode)}）`;
+}
+
+export async function exportWord(questions, { macros = {}, title = defaultSheetTitle, mode = 'student', usePaperNumber = false } = {}) {
   if (!questions.length) return;
+  const documentTitle = resolveTitle(title, mode);
   const { createWordDocument } = await import('./export-word.mjs');
-  const blob = await createWordDocument(questions, { macros, title: sheetTitle });
+  const blob = await createWordDocument(questions, { macros, title: documentTitle, mode, usePaperNumber });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${sheetTitle}.docx`;
+  link.download = `${sanitizeFilename(documentTitle)}.docx`;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
-export async function exportPdf(questions, { macros = {} } = {}) {
+function appendPrintSolution(section, question, macros) {
+  const box = document.createElement('div');
+  box.className = 'gaokao-print-solution';
+  const answer = exportAnswer(question);
+  const memo = exportMemo(question);
+  if (!answer && !memo) {
+    const empty = document.createElement('p');
+    empty.className = 'gaokao-print-solution-empty';
+    empty.textContent = '【解析】暂无参考答案与解析。';
+    box.append(empty);
+    section.append(box);
+    return;
+  }
+  if (answer) {
+    const block = document.createElement('div');
+    block.className = 'gaokao-print-answer';
+    const label = document.createElement('span');
+    label.className = 'gaokao-print-label';
+    label.textContent = '【答案】';
+    renderMath(answer, macros);
+    answer.className = 'gaokao-print-solution-body';
+    block.append(label, answer);
+    box.append(block);
+  }
+  if (memo) {
+    const block = document.createElement('div');
+    block.className = 'gaokao-print-memo';
+    const label = document.createElement('div');
+    label.className = 'gaokao-print-label';
+    label.textContent = '【解析】';
+    renderMath(memo, macros);
+    memo.className = 'gaokao-print-solution-body';
+    block.append(label, memo);
+    box.append(block);
+  }
+  section.append(box);
+}
+
+export async function exportPdf(questions, { macros = {}, title = defaultSheetTitle, mode = 'student', usePaperNumber = false } = {}) {
   if (!questions.length) return;
+  const documentTitle = resolveTitle(title, mode);
   activePreview?.();
 
   const opener = document.activeElement;
@@ -50,15 +103,16 @@ export async function exportPdf(questions, { macros = {} } = {}) {
     <main class="gaokao-print-sheet">
       <h1 id="gaokao-print-title"></h1>
     </main>`;
-  preview.querySelector('h1').textContent = sheetTitle;
+  preview.querySelector('h1').textContent = documentTitle;
   const sheet = preview.querySelector('main');
   questions.forEach((question, index) => {
     const section = document.createElement('section');
     const heading = document.createElement('h2');
-    heading.textContent = exportHeading(question, index);
+    heading.textContent = exportHeading(question, index, { usePaperNumber });
     const body = renderMath(exportBody(question), macros);
     body.className = 'gaokao-print-question';
     section.append(heading, body);
+    if (mode === 'solution') appendPrintSolution(section, question, macros);
     sheet.append(section);
   });
 
@@ -66,7 +120,7 @@ export async function exportPdf(questions, { macros = {} } = {}) {
   background.forEach((element) => { element.inert = true; });
   document.body.append(preview);
   preview.scrollTop = 0;
-  document.title = sheetTitle;
+  document.title = documentTitle;
   const printButton = preview.querySelector('.gaokao-print-button');
   const closeButton = preview.querySelector('.gaokao-print-close');
   const close = () => {

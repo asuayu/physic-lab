@@ -78,20 +78,20 @@
   margin: 0 0 1em;
 }
 
-.gaokao-print-question :is(p, ol, ul) {
+:is(.gaokao-print-question, .gaokao-print-solution) :is(p, ol, ul) {
   margin: 0.45em 0;
 }
 
-.gaokao-print-question :is(ol, ul) {
+:is(.gaokao-print-question, .gaokao-print-solution) :is(ol, ul) {
   padding-inline-start: 1.7em;
 }
 
-.gaokao-print-question .choices {
+:is(.gaokao-print-question, .gaokao-print-solution) .choices {
   padding-inline-start: 0;
   list-style: none;
 }
 
-.gaokao-print-question .figures {
+:is(.gaokao-print-question, .gaokao-print-solution) .figures {
   display: flex;
   flex-wrap: wrap;
   align-items: start;
@@ -99,13 +99,13 @@
   margin: 0.4em 0;
 }
 
-.gaokao-print-question figure {
+:is(.gaokao-print-question, .gaokao-print-solution) figure {
   margin: 0.2em 0;
   max-width: 100%;
   break-inside: avoid;
 }
 
-.gaokao-print-question img {
+:is(.gaokao-print-question, .gaokao-print-solution) img {
   display: block;
   max-width: 100%;
   max-height: 100mm;
@@ -115,29 +115,60 @@
   break-inside: avoid;
 }
 
-.gaokao-print-question figcaption {
+:is(.gaokao-print-question, .gaokao-print-solution) figcaption {
   text-align: center;
   font-size: 9pt;
 }
 
-.gaokao-print-question table {
+:is(.gaokao-print-question, .gaokao-print-solution) table {
   margin: 0.4em 0;
   border-collapse: collapse;
   font-size: 10pt;
 }
 
-.gaokao-print-question :is(th, td) {
+:is(.gaokao-print-question, .gaokao-print-solution) :is(th, td) {
   padding: 0.18em 0.3em;
   border: 1px solid #666;
   text-align: center;
 }
 
-.gaokao-print-question tr {
+:is(.gaokao-print-question, .gaokao-print-solution) tr {
   break-inside: avoid;
 }
 
-.gaokao-print-question .gaokao-math-source {
+:is(.gaokao-print-question, .gaokao-print-solution) .gaokao-math-source {
   font-family: monospace;
+}
+
+.gaokao-print-solution {
+  margin-top: 0.55em;
+  padding: 0.45em 0.75em;
+  border-left: 2.5pt solid #1d4ed8;
+  background: #f8fafc;
+  font-size: 10.5pt;
+}
+
+.gaokao-print-answer + .gaokao-print-memo {
+  margin-top: 0.4em;
+}
+
+.gaokao-print-label {
+  font-weight: 700;
+  color: #1e3a8a;
+  break-after: avoid;
+}
+
+.gaokao-print-answer > .gaokao-print-solution-body {
+  display: inline;
+}
+
+.gaokao-print-answer > .gaokao-print-solution-body:has(> :is(p, div, ol, ul, table, figure)) {
+  display: block;
+}
+
+.gaokao-print-solution-empty {
+  color: #555;
+  font-style: italic;
 }
 
 @page {

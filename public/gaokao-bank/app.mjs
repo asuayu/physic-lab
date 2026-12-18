@@ -15,6 +15,8 @@ let cards = new Map();
 let page = 1;
 let loadVersion = 0;
 let exporting = false;
+let basketMode = 'student';
+let paperExportsOpen = true;
 let basketItems = readBasket();
 
 function element(tag, className, text) {
@@ -91,6 +93,68 @@ function setBasketStatus(message, error = false) {
   status.toggleAttribute('data-error', error);
 }
 
+function setPaperExportStatus(message, error = false) {
+  const status = get('paper-export-status');
+  status.textContent = message;
+  status.toggleAttribute('data-error', error);
+}
+
+const PAPER_EXPORT_ACTIONS = [
+  ['student', 'word', '学生版 Word'],
+  ['student', 'pdf', '学生版 PDF'],
+  ['solution', 'word', '解析版 Word'],
+  ['solution', 'pdf', '解析版 PDF'],
+];
+
+function renderPaperExports() {
+  const panel = get('paper-exports');
+  const list = get('paper-export-list');
+  if (!yearData?.papers?.length) {
+    panel.hidden = true;
+    list.replaceChildren();
+    return;
+  }
+  const selectedPaper = get('paper-filter').value;
+  const papers = selectedPaper
+    ? yearData.papers.filter((paper) => paper.id === selectedPaper)
+    : yearData.papers;
+  get('paper-exports-summary').textContent = selectedPaper
+    ? `当前试卷 · ${papers[0]?.count ?? 0} 题`
+    : `共 ${yearData.papers.length} 套试卷`;
+  list.replaceChildren(...papers.map((paper) => {
+    const item = element('li', selectedPaper === paper.id ? 'paper-export-item active' : 'paper-export-item');
+    item.dataset.paperId = paper.id;
+    const name = button('', 'paper-export-name');
+    name.append(element('span', '', paper.title), element('span', 'paper-export-count', `${paper.count} 题`));
+    name.title = selectedPaper === paper.id ? '显示本年全部试卷' : `筛选查看 ${paper.title}`;
+    name.addEventListener('click', () => {
+      get('paper-filter').value = selectedPaper === paper.id ? '' : paper.id;
+      page = 1;
+      filterTypes();
+      renderPaperExports();
+      renderQuestions();
+    });
+    const actions = element('div', 'paper-export-actions');
+    for (const [mode, format, label] of PAPER_EXPORT_ACTIONS) {
+      const control = button(label, 'paper-export-btn');
+      control.dataset.paperId = paper.id;
+      control.dataset.exportMode = mode;
+      control.dataset.exportFormat = format;
+      control.setAttribute('aria-label', `导出 ${paper.title} ${label}`);
+      control.disabled = exporting || !paper.count;
+      control.addEventListener('click', () => exportPaper(paper, format, mode));
+      actions.append(control);
+    }
+    item.append(name, actions);
+    return item;
+  }));
+  list.hidden = !paperExportsOpen;
+  const toggle = get('toggle-paper-exports');
+  toggle.textContent = paperExportsOpen ? '收起' : '展开';
+  toggle.setAttribute('aria-expanded', String(paperExportsOpen));
+  panel.hidden = false;
+}
+
 function renderYears() {
   yearButtons.clear();
   for (const entry of index.years) {
@@ -128,6 +192,7 @@ function resetFilters() {
   get('type-filter').value = '';
   filterTypes();
   page = 1;
+  renderPaperExports();
   renderQuestions();
   get('paper-filter').focus();
 }
@@ -211,6 +276,8 @@ async function selectYear(year, updateLocation = false) {
   get('result-count').textContent = '';
   get('results-heading').textContent = `${year} 年真题`;
   get('filters').hidden = true;
+  get('paper-exports').hidden = true;
+  setPaperExportStatus('');
   get('pagination').hidden = true;
   get('question-list').replaceChildren();
   cards = new Map();
@@ -225,6 +292,7 @@ async function selectYear(year, updateLocation = false) {
     get('type-filter').value = '';
     filterTypes();
     get('filters').hidden = false;
+    renderPaperExports();
     renderQuestions();
   } catch (error) {
     if (version !== loadVersion) return;
@@ -307,6 +375,9 @@ function updateExportButtons() {
   const disabled = !basketItems.length || !index || exporting;
   get('export-word').disabled = disabled;
   get('export-pdf').disabled = disabled;
+  for (const control of document.querySelectorAll('.paper-export-btn')) {
+    control.disabled = exporting;
+  }
 }
 
 function openBasket() {
@@ -339,10 +410,11 @@ async function exportBasket(format) {
       setBasketStatus('部分已选题目在题库中找不到。请移除这些题目后重新选择。', true);
       return;
     }
-    const options = { macros: index.macros };
+    const options = { macros: index.macros, mode: basketMode };
+    const modeLabel = basketMode === 'solution' ? '解析版' : '学生版';
     if (format === 'word') {
       await exports.exportWord(ordered, options);
-      setBasketStatus(`已导出 ${ordered.length} 题。`);
+      setBasketStatus(`已导出 ${ordered.length} 题（${modeLabel}）。`);
     } else {
       const dialog = get('basket-dialog');
       if (dialog.open) {
@@ -351,7 +423,7 @@ async function exportBasket(format) {
         restoreBasket();
       }
       await exports.exportPdf(ordered, options);
-      setBasketStatus('已打开打印预览，可在打印设置中选择另存为 PDF。');
+      setBasketStatus(`已打开${modeLabel}打印预览，可在打印设置中选择另存为 PDF。`);
     }
   } catch (error) {
     console.error('Gaokao question export failed', error);
@@ -361,6 +433,43 @@ async function exportBasket(format) {
     exporting = false;
     updateExportButtons();
   }
+}
+
+async function exportPaper(paper, format, mode) {
+  if (!yearData || !index || exporting) return;
+  const paperQuestions = yearData.questions.filter((question) => question.paper === paper.id);
+  if (!paperQuestions.length) {
+    setPaperExportStatus(`${paper.title} 暂无可导出的试题。`, true);
+    return;
+  }
+  const modeLabel = mode === 'solution' ? '解析版' : '学生版';
+  const formatLabel = format === 'word' ? 'Word' : 'PDF';
+  exporting = true;
+  updateExportButtons();
+  setPaperExportStatus(`正在导出 ${paper.title}（${modeLabel} ${formatLabel}）…`);
+  try {
+    const exports = await import('./export.mjs');
+    const options = { macros: index.macros, title: paper.title, mode, usePaperNumber: true };
+    if (format === 'word') {
+      await exports.exportWord(paperQuestions, options);
+      setPaperExportStatus(`已导出 ${paper.title}（${modeLabel}，共 ${paperQuestions.length} 题）。`);
+    } else {
+      await exports.exportPdf(paperQuestions, options);
+      setPaperExportStatus(`已打开 ${paper.title}（${modeLabel}）打印预览，可选择另存为 PDF。`);
+    }
+  } catch (error) {
+    console.error('Gaokao paper export failed', error);
+    setPaperExportStatus(`导出 ${paper.title} 失败，请确认网络连接后重试。`, true);
+  } finally {
+    exporting = false;
+    updateExportButtons();
+  }
+}
+
+function setBasketMode(mode) {
+  basketMode = mode === 'solution' ? 'solution' : 'student';
+  get('basket-mode-student').setAttribute('aria-pressed', String(basketMode === 'student'));
+  get('basket-mode-solution').setAttribute('aria-pressed', String(basketMode === 'solution'));
 }
 
 function changePage(step) {
@@ -395,8 +504,15 @@ async function init() {
 get('paper-filter').addEventListener('change', () => {
   page = 1;
   filterTypes();
+  renderPaperExports();
   renderQuestions();
 });
+get('toggle-paper-exports').addEventListener('click', () => {
+  paperExportsOpen = !paperExportsOpen;
+  renderPaperExports();
+});
+get('basket-mode-student').addEventListener('click', () => setBasketMode('student'));
+get('basket-mode-solution').addEventListener('click', () => setBasketMode('solution'));
 get('type-filter').addEventListener('change', () => {
   page = 1;
   renderQuestions();

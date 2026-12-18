@@ -228,11 +228,35 @@ try {
         assert.deepEqual(await selectedTitles.allTextContents(), savedOrder.toReversed());
         const downloadPromise = page.waitForEvent("download");
         await word.click();
-        assert.match((await downloadPromise).suggestedFilename(), /\.docx$/i);
+        assert.match((await downloadPromise).suggestedFilename(), /（学生版）\.docx$/i);
         await page.evaluate(() => { window.print = () => { window.document.body.dataset.printed = "true"; }; });
         await page.locator("#export-pdf").click();
         await page.waitForFunction(() => document.body.dataset.printed === "true");
         assert.equal(await page.locator(".gaokao-print-question").count(), 2);
+        assert.equal(await page.locator(".gaokao-print-solution").count(), 0);
+        await page.locator(".gaokao-print-close").click();
+
+        if (await mobileBasket.isVisible()) await mobileBasket.click();
+        await page.locator("#basket-mode-solution").click();
+        const solutionWordPromise = page.waitForEvent("download");
+        await word.click();
+        assert.match((await solutionWordPromise).suggestedFilename(), /（解析版）\.docx$/i);
+        await page.evaluate(() => { delete window.document.body.dataset.printed; });
+        await page.locator("#export-pdf").click();
+        await page.waitForFunction(() => document.body.dataset.printed === "true");
+        assert.equal(await page.locator(".gaokao-print-solution").count(), 2);
+        await page.locator(".gaokao-print-close").click();
+
+        const firstPaperItem = page.locator("#paper-export-list .paper-export-item").first();
+        await firstPaperItem.waitFor();
+        const paperWordPromise = page.waitForEvent("download");
+        await firstPaperItem.locator('[data-export-mode="student"][data-export-format="word"]').click();
+        assert.match((await paperWordPromise).suggestedFilename(), /（学生版）\.docx$/i);
+        await page.evaluate(() => { delete window.document.body.dataset.printed; });
+        await firstPaperItem.locator('[data-export-mode="solution"][data-export-format="pdf"]').click();
+        await page.waitForFunction(() => document.body.dataset.printed === "true");
+        assert.match(await page.locator("#gaokao-print-title").innerText(), /解析版/);
+        assert.ok(await page.locator(".gaokao-print-solution").count() > 0);
         await page.locator(".gaokao-print-close").click();
         assert.equal(await page.locator(".question-demo").count(), 0, "Unrelated exam questions must not show a demo");
         await yearButtons.filter({ hasText: "2024 年" }).click();
