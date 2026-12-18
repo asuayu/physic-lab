@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#07111f">
-    <meta name="description" content="用旋转圆、平移圆、放缩圆、磁汇聚和磁发散模型观察有界磁场中带电粒子的轨迹、交点、荷质比与运动周期。">
-    <title>有界磁场中的带电粒子｜旋转圆法</title>
+    <meta name="theme-color" content="#050c18">
+    <meta name="description" content="高中物理单磁场全模型交互演示：涵盖直线边界、条形磁场、圆形/正方形/等边三角形磁场、平移圆、放缩圆、旋转圆、磁汇聚、磁发散、环形磁约束与磁覆盖。">
+    <title>有界单磁场全模型｜边界、动态圆与磁效应</title>
     <link rel="stylesheet" href="/lab-common.css">
     <link rel="stylesheet" href="/magnetic-circle.css">
     <script src="/lab-runtime.js"></script>
@@ -14,17 +14,24 @@
     <main class="demo" aria-labelledby="demoTitle">
         <header class="demo-header">
             <div>
-                <div class="eyebrow">高中物理 · 有界磁场</div>
-                <h1 id="demoTitle">带电粒子 · 典型圆法</h1>
+                <div class="eyebrow">高中物理 · 有界单磁场全专题（12 大核心模型）</div>
+                <h1 id="demoTitle">有界单磁场全模型</h1>
             </div>
             <a href="/" class="btn-home">返回展厅</a>
         </header>
-        <div class="mode-grid" id="modeGroup" role="group" aria-label="典型模型">
-            <button type="button" data-mode="rotate" class="active" aria-pressed="true">旋转圆</button>
-            <button type="button" data-mode="translate" aria-pressed="false">平移圆</button>
-            <button type="button" data-mode="scale" aria-pressed="false">放缩圆</button>
-            <button type="button" data-mode="focus" aria-pressed="false">磁汇聚</button>
-            <button type="button" data-mode="diverge" aria-pressed="false">磁发散</button>
+        <div class="mode-grid" id="modeGroup" role="group" aria-label="单磁场典型模型">
+            <button type="button" data-mode="straight" data-group="boundary" class="active" aria-pressed="true">1 直线边界</button>
+            <button type="button" data-mode="strip" data-group="boundary" aria-pressed="false">2 条形磁场</button>
+            <button type="button" data-mode="circular" data-group="boundary" aria-pressed="false">3 圆形磁场</button>
+            <button type="button" data-mode="square" data-group="boundary" aria-pressed="false">4 正方形磁场</button>
+            <button type="button" data-mode="triangle" data-group="boundary" aria-pressed="false">5 三角形磁场</button>
+            <button type="button" data-mode="translate" data-group="circle" aria-pressed="false">6 平移圆</button>
+            <button type="button" data-mode="scale" data-group="circle" aria-pressed="false">7 放缩圆</button>
+            <button type="button" data-mode="rotate" data-group="circle" aria-pressed="false">8 旋转圆</button>
+            <button type="button" data-mode="focus" data-group="effect" aria-pressed="false">9 磁汇聚</button>
+            <button type="button" data-mode="diverge" data-group="effect" aria-pressed="false">10 磁发散</button>
+            <button type="button" data-mode="confinement" data-group="effect" aria-pressed="false">11 磁约束·环形</button>
+            <button type="button" data-mode="coverage" data-group="effect" aria-pressed="false">12 磁覆盖</button>
         </div>
         <section class="quick-controls" id="parameterControls" data-lab-precision-panel aria-label="实验参数与课堂预设">
             <div class="rotation-inputs" id="rotationControls">
@@ -46,69 +53,8 @@
                 <button type="button" id="unreachable">不相交</button>
             </div>
             </div>
-            <div id="group-translate" class="model-parameters" data-model-parameters="translate" hidden>
-                <div class="parameters">
-                    <div class="parameter">
-                        <label class="value-row" for="translate-entryHeight"><span>入射高度 h/r</span><output id="translate-entryHeight-out" for="translate-entryHeight">1</output></label>
-                        <input id="translate-entryHeight" type="range" min="0" max="1.41" step="0.01" value="1" data-scene-knob="entryHeight" disabled>
-                    </div>
-                    <div class="parameter">
-                        <label class="value-row" for="translate-fieldDirection"><span>磁场方向（−1 向里，+1 向外）</span><output id="translate-fieldDirection-out" for="translate-fieldDirection">1</output></label>
-                        <input id="translate-fieldDirection" type="range" min="-1" max="1" step="2" value="1" data-scene-knob="fieldDirection" disabled>
-                    </div>
-                </div>
-                <div class="presets" role="group" aria-label="快捷情景">
-                    <button type="button" data-scene-preset="0" disabled>较低：穿出 AC</button>
-                    <button type="button" data-scene-preset="1" disabled>临界：相切后仍在场内</button>
-                    <button type="button" data-scene-preset="2" disabled>较高：提前穿出 BC</button>
-                    <button type="button" data-scene-preset="3" disabled>反向：从 A 附近入射</button>
-                </div>
-            </div>
-            <div id="group-scale" class="model-parameters" data-model-parameters="scale" hidden>
-                <div class="parameters">
-                    <div class="parameter">
-                        <label class="value-row" for="scale-r"><span>半径比 r/ab（随速率增大）</span><output id="scale-r-out" for="scale-r">0.7</output></label>
-                        <input id="scale-r" type="range" min="0.18" max="1.35" step="0.01" value="0.7" data-scene-knob="r" disabled>
-                    </div>
-                </div>
-                <div class="presets" role="group" aria-label="快捷情景">
-                    <button type="button" data-scene-preset="0" disabled>从 ab 出射</button>
-                    <button type="button" data-scene-preset="1" disabled>恰好到 b</button>
-                    <button type="button" data-scene-preset="2" disabled>从 bc 出射</button>
-                </div>
-            </div>
-            <div id="group-focus" class="model-parameters" data-model-parameters="focus" hidden>
-                <div class="parameters">
-                    <div class="parameter">
-                        <label class="value-row" for="focus-focusSpread"><span>入射扇形半角</span><output id="focus-focusSpread-out" for="focus-focusSpread">55 °</output></label>
-                        <input id="focus-focusSpread" type="range" min="0" max="75" step="1" value="55" data-scene-knob="focusSpread" data-lab-precision-unit="°" disabled>
-                    </div>
-                    <div class="parameter">
-                        <label class="value-row" for="focus-lensCount"><span>粒子束条数</span><output id="focus-lensCount-out" for="focus-lensCount">5</output></label>
-                        <input id="focus-lensCount" type="range" min="3" max="9" step="2" value="5" data-scene-knob="lensCount" disabled>
-                    </div>
-                </div>
-                <div class="presets" role="group" aria-label="快捷情景">
-                    <button type="button" data-scene-preset="0" disabled>只沿 AO 入射</button>
-                    <button type="button" data-scene-preset="1" disabled>扇形入射</button>
-                </div>
-            </div>
-            <div id="group-diverge" class="model-parameters" data-model-parameters="diverge" hidden>
-                <div class="parameters">
-                    <div class="parameter">
-                        <label class="value-row" for="diverge-chargeSpread"><span>荷质比最大偏差</span><output id="diverge-chargeSpread-out" for="diverge-chargeSpread">35 %</output></label>
-                        <input id="diverge-chargeSpread" type="range" min="0" max="50" step="1" value="35" data-scene-knob="chargeSpread" data-lab-precision-unit="%" disabled>
-                    </div>
-                    <div class="parameter">
-                        <label class="value-row" for="diverge-lensCount"><span>粒子束条数</span><output id="diverge-lensCount-out" for="diverge-lensCount">5</output></label>
-                        <input id="diverge-lensCount" type="range" min="3" max="9" step="2" value="5" data-scene-knob="lensCount" disabled>
-                    </div>
-                </div>
-                <div class="presets" role="group" aria-label="快捷情景">
-                    <button type="button" data-scene-preset="0" disabled>同一荷质比</button>
-                    <button type="button" data-scene-preset="1" disabled>荷质比分散</button>
-                </div>
-            </div>
+            <div id="sceneGroups" style="display:contents"></div>
+
             <div data-lab-precision-anchor></div>
         </section>
         <section class="transport" aria-label="动态演示">
@@ -178,9 +124,12 @@
 
     <script type="module">
         import { magneticOrbit } from "/lab-physics.js";
+        import { straightBoundaryScene, stripFieldScene, circularFieldScene } from "/magnetic-models/boundary-models.mjs";
+        import { squareFieldScene, triangleFieldScene } from "/magnetic-models/polygon-models.mjs";
         import { translateScene } from "/magnetic-models/translate-circle.mjs";
         import { scaleScene } from "/magnetic-models/scale-circle.mjs";
-        import { focusScene, divergeScene } from "/magnetic-models/focus-diverge.mjs";
+        import { singleFocusScene, singleDivergeScene } from "/magnetic-models/single-focus-diverge.mjs";
+        import { ringConfinementScene, magneticCoverageScene } from "/magnetic-models/confinement-coverage.mjs";
         import { paintScene } from "/magnetic-models/render-scenes.mjs";
 
         const canvas = document.getElementById('simCanvas');
@@ -193,7 +142,51 @@
         const launchBtn = document.getElementById('launch');
         const rotateBtn = document.getElementById('rotate');
         const speedInput = document.getElementById('speed');
-        const specialScenes = { translate: translateScene, scale: scaleScene, focus: focusScene, diverge: divergeScene };
+        const specialScenes = {
+            straight: straightBoundaryScene,
+            strip: stripFieldScene,
+            circular: circularFieldScene,
+            square: squareFieldScene,
+            triangle: triangleFieldScene,
+            translate: translateScene,
+            scale: scaleScene,
+            focus: singleFocusScene,
+            diverge: singleDivergeScene,
+            confinement: ringConfinementScene,
+            coverage: magneticCoverageScene,
+        };
+        const sceneGroupsHost = document.getElementById('sceneGroups');
+        for (const [mode, def] of Object.entries(specialScenes)) {
+            const group = document.createElement('div');
+            group.id = 'group-' + mode;
+            group.className = 'model-parameters';
+            group.dataset.modelParameters = mode;
+            group.hidden = true;
+            const paramsBox = document.createElement('div');
+            paramsBox.className = 'parameters';
+            for (const c of def.controls) {
+                const wrap = document.createElement('div');
+                wrap.className = 'parameter';
+                const id = `${mode}-${c.id}`;
+                const unit = c.unit ? ` data-lab-precision-unit="${c.unit}"` : '';
+                wrap.innerHTML = `<label class="value-row" for="${id}"><span>${c.label}</span><output id="${id}-out" for="${id}">${c.value}${c.unit ? ' ' + c.unit : ''}</output></label><input id="${id}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}" data-scene-knob="${c.id}"${unit} disabled>`;
+                paramsBox.append(wrap);
+            }
+            const presetsBox = document.createElement('div');
+            presetsBox.className = 'presets';
+            presetsBox.setAttribute('role', 'group');
+            presetsBox.setAttribute('aria-label', '快捷情景');
+            (def.presets || []).forEach((preset, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.scenePreset = String(idx);
+                btn.disabled = true;
+                btn.textContent = preset.label;
+                presetsBox.append(btn);
+            });
+            group.append(paramsBox, presetsBox);
+            sceneGroupsHost.append(group);
+        }
         let special = null;
         const sceneClock = document.getElementById('sceneClock');
         const sceneTimeline = document.getElementById('sceneTimeline');
@@ -243,7 +236,7 @@
             syncStepControls(input);
         }
         const exactTangentInput = document.getElementById('exactTangent');
-        const presetButtons = [...document.querySelectorAll('.presets button')];
+        const presetButtons = [...document.querySelectorAll('#rotationControls .presets button')];
         const pulse = document.getElementById('pulse');
 
         const state = {
@@ -480,9 +473,14 @@
         // A manually typed slider value stays exact to its step. An explicitly saved
         // tangent remains geometric after share-link restoration, even between steps.
         window.addEventListener('physicslab:state-restored',event=>{
-            if(state.demoMode!=='rotate')return;
             const values=event.detail?.values??{};
             if(typeof values.angle!=='string')return;
+            if(state.demoMode!=='rotate'){
+                setMode('rotate');
+                state.alpha=Number(values.angle)*Math.PI/180;
+                if(typeof values.height==='string')state.height=Number(values.height);
+                syncInputs();
+            }
             const target=nearestTangentAngle();
             if(target===null)return;
             const diff=Math.abs(Math.atan2(Math.sin(target-state.alpha),Math.cos(target-state.alpha)));
@@ -635,7 +633,9 @@
         });
         window.addEventListener('resize',resize);
         new ResizeObserver(resize).observe(stage);
-        resize();syncInputs();setMode('rotate');
+        const searchParams=new URLSearchParams(location.search);
+        const legacyRotate=!searchParams.has('lab-actions')&&/"angle"\s*:/.test(searchParams.get('lab-state')||'');
+        resize();syncInputs();setMode(legacyRotate?'rotate':'straight');
     </script>
 </body>
 </html>

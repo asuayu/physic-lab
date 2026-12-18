@@ -30,21 +30,39 @@ export function paintScene(ctx, width, height, scene, time, guides = true) {
     ctx.clearRect(0, 0, width, height);
     ctx.save();
     for (const field of scene.fields) {
-        if (field.center) {
-            ctx.beginPath();
+        const isAnnulus = field.kind === "annulus";
+        ctx.beginPath();
+        if (isAnnulus) {
+            const cx = sx(field.center[0]), cy = sy(field.center[1]);
+            ctx.arc(cx, cy, field.outerRadius * scale, 0, 2 * Math.PI);
+            ctx.arc(cx, cy, field.innerRadius * scale, 0, 2 * Math.PI, true);
+        } else if (field.center) {
             ctx.arc(sx(field.center[0]), sy(field.center[1]), field.radius * scale, 0, 2 * Math.PI);
         } else path(field.points, true);
-        ctx.fillStyle = field.kind === "electric" ? "#113a3b" : "#221c40";
-        ctx.fill();
-        ctx.strokeStyle = field.kind === "electric" ? "#76c4b7" : "#a697d8";
-        ctx.lineWidth = 1.35;
-        ctx.stroke();
+        ctx.fillStyle = field.kind === "electric" ? "rgba(17, 58, 59, 0.82)" : "rgba(42, 31, 86, 0.56)";
+        ctx.fill(isAnnulus ? "evenodd" : "nonzero");
+        ctx.strokeStyle = field.kind === "electric" ? "#76c4b7" : "#a78bfa";
+        ctx.lineWidth = 1.6;
+        if (isAnnulus) {
+            const cx = sx(field.center[0]), cy = sy(field.center[1]);
+            ctx.beginPath(); ctx.arc(cx, cy, field.outerRadius * scale, 0, 2 * Math.PI); ctx.stroke();
+            ctx.beginPath(); ctx.strokeStyle = "#38bdf8"; ctx.arc(cx, cy, field.innerRadius * scale, 0, 2 * Math.PI); ctx.stroke();
+        } else ctx.stroke();
         ctx.save();
-        ctx.clip();
-        const gap = width < 460 ? 23 : 30;
-        ctx.strokeStyle = field.kind === "electric" ? "#498f89" : "#695b93";
-        ctx.fillStyle = ctx.strokeStyle;
-        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (isAnnulus) {
+            const cx = sx(field.center[0]), cy = sy(field.center[1]);
+            ctx.arc(cx, cy, field.outerRadius * scale, 0, 2 * Math.PI);
+            ctx.arc(cx, cy, field.innerRadius * scale, 0, 2 * Math.PI, true);
+            ctx.clip("evenodd");
+        } else if (field.center) {
+            ctx.arc(sx(field.center[0]), sy(field.center[1]), field.radius * scale, 0, 2 * Math.PI);
+            ctx.clip();
+        } else { path(field.points, true); ctx.clip(); }
+        const gap = width < 460 ? 24 : 30;
+        ctx.strokeStyle = field.kind === "electric" ? "#498f89" : "rgba(167, 139, 250, 0.38)";
+        ctx.fillStyle = "rgba(167, 139, 250, 0.56)";
+        ctx.lineWidth = 1.05;
         for (let x = gap / 2; x < width; x += gap) for (let y = gap / 2; y < height; y += gap) {
             ctx.beginPath();
             if (field.kind === "electric") {
@@ -53,19 +71,38 @@ export function paintScene(ctx, width, height, scene, time, guides = true) {
                 else arrow(x - d * 9, y, x + d * 9, y, 4);
                 ctx.stroke();
             } else if (field.direction === -1) {
-                ctx.moveTo(x - 2, y - 2); ctx.lineTo(x + 2, y + 2);
-                ctx.moveTo(x + 2, y - 2); ctx.lineTo(x - 2, y + 2); ctx.stroke();
+                ctx.moveTo(x - 2.6, y - 2.6); ctx.lineTo(x + 2.6, y + 2.6);
+                ctx.moveTo(x + 2.6, y - 2.6); ctx.lineTo(x - 2.6, y + 2.6); ctx.stroke();
             } else {
-                ctx.arc(x, y, 1.6, 0, 2 * Math.PI); ctx.fill();
+                ctx.arc(x, y, 2.7, 0, 2 * Math.PI); ctx.stroke();
+                ctx.beginPath(); ctx.arc(x, y, 0.9, 0, 2 * Math.PI); ctx.fill();
             }
         }
         ctx.restore();
     }
+    for (const overlay of scene.overlays || []) {
+        path(overlay.points, true);
+        ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(192, 132, 252, 0.82)";
+        ctx.lineWidth = 1.7;
+        ctx.setLineDash([6, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
     for (const line of scene.lines) {
         const points = line.points;
-        ctx.strokeStyle = line.kind === "boundary" ? "#8de3ff" : line.kind === "arrow" ? "#d2f5ef" : "#9ab4cd";
-        ctx.lineWidth = line.kind === "boundary" ? 1.8 : 1.4;
-        ctx.setLineDash(line.kind === "guide" || line.kind === "boundary" ? [5, 4] : []);
+        const styleMap = {
+            boundary: ["#7dd3fc", 2.0, [6, 4]],
+            arrow: ["#6ee7b7", 1.7, []],
+            rhombus: ["#34d399", 1.8, [4, 3]],
+            chord: ["#fb7185", 1.7, [5, 4]],
+            rectOutline: ["#38bdf8", 1.9, []],
+            dim: ["#93c5fd", 1.4, [3, 3]],
+            guide: ["#64748b", 1.25, [5, 4]],
+        };
+        const [col, lw, dash] = styleMap[line.kind] || ["#9ab4cd", 1.35, []];
+        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash);
         if (line.kind === "arrow" && points.length === 2) {
             ctx.beginPath();
             arrow(sx(points[0][0]), sy(points[0][1]), sx(points[1][0]), sy(points[1][1]));
@@ -112,23 +149,36 @@ export function paintScene(ctx, width, height, scene, time, guides = true) {
         const position = b ? { x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) } : a;
         if (time < points[0].t) continue;
         if (i || f) {
+            ctx.save();
             ctx.beginPath();
             ctx.moveTo(sx(points[0].x), sy(points[0].y));
             for (let n = 1; n <= i; n++) ctx.lineTo(sx(points[n].x), sy(points[n].y));
             ctx.lineTo(sx(position.x), sy(position.y));
             ctx.strokeStyle = color;
-            ctx.globalAlpha = particle.main ? .93 : .68;
-            ctx.lineWidth = particle.main ? 2.8 : 1.5;
-            ctx.stroke(); ctx.globalAlpha = 1;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.globalAlpha = particle.main ? .96 : .72;
+            ctx.lineWidth = particle.main ? 3.1 : 1.6;
+            if (particle.main) { ctx.shadowColor = color; ctx.shadowBlur = 10; }
+            ctx.stroke();
+            ctx.restore();
         }
         const end = points[points.length - 1];
         const finished = time + 1e-6 >= end.t;
-        mark(position.x, position.y, particle.main ? 4.8 : 3, finished ? (particle.main ? "#fff5c6" : color) : color, particle.main ? "#28353c" : null);
+        if (particle.main) {
+            ctx.save();
+            ctx.shadowColor = "#fbbf24";
+            ctx.shadowBlur = 14;
+            mark(position.x, position.y, 5.4, finished ? "#fff5c6" : "#fbbf24", "#fef3c7");
+            ctx.restore();
+        } else {
+            mark(position.x, position.y, 3.2, color, null);
+        }
         if (particle.main && b && b.t>a.t && Math.hypot(b.x-a.x,b.y-a.y)/(b.t-a.t)>.05 && time>.02) {
             const dx=sx(b.x)-sx(a.x), dy=sy(b.y)-sy(a.y), m=Math.hypot(dx,dy);
             const x=sx(position.x),y=sy(position.y),ux=dx/m,uy=dy/m;
-            ctx.beginPath(); arrow(x+ux*6,y+uy*6,x+ux*19,y+uy*19,5);
-            ctx.strokeStyle="#fff5c6"; ctx.lineWidth=1.35; ctx.stroke();
+            ctx.beginPath(); arrow(x+ux*7,y+uy*7,x+ux*24,y+uy*24,5.5);
+            ctx.strokeStyle="#4ade80"; ctx.lineWidth=1.8; ctx.stroke();
         }
     }
     const size = width < 480 ? 12 : 14;

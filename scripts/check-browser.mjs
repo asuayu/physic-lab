@@ -354,7 +354,7 @@ try {
         });
         assert.ok(magneticLayout.gap >= 0 && magneticLayout.gap <= 12, "Playback sits directly above magnetic canvas");
         assert.ok(magneticLayout.canvasBottom <= magneticLayout.height + 1, "Playback and full magnetic canvas fit together");
-        for (const mode of ["translate", "scale", "focus", "diverge", "rotate"]) {
+        for (const mode of ["straight", "strip", "circular", "square", "triangle", "translate", "scale", "focus", "diverge", "confinement", "coverage", "rotate"]) {
             await page.locator(`[data-mode="${mode}"]`).click();
             assert.equal(await page.locator(`[data-mode="${mode}"]`).getAttribute("aria-pressed"), "true");
             assert.equal(await page.locator("#angle").isDisabled(), mode !== "rotate");
@@ -405,9 +405,13 @@ try {
         await page.locator('[data-mode="translate"]').click();
         await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("BC 相切"));
         await page.locator('[data-mode="focus"]').click();
-        await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("A′"));
+        await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("会聚"));
         await page.locator('[data-mode="diverge"]').click();
-        assert.equal(await page.locator("#diverge-chargeSpread").inputValue(), "35");
+        assert.equal(await page.locator("#diverge-spreadDeg").inputValue(), "50");
+        await page.locator('[data-mode="confinement"]').click();
+        await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("临界相切"));
+        await page.locator('[data-mode="coverage"]').click();
+        await page.waitForFunction(() => document.querySelector("#stateText").textContent.includes("3πr²/2"));
         await page.locator('[data-mode="rotate"]').click();
         const waitMagneticStatus = (expected) => page.waitForFunction(value => document.querySelector("#stateText").textContent === value, expected);
         await page.locator("#reachable").click();
