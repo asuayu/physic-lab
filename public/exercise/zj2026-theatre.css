@@ -231,9 +231,14 @@ body.theatre-body {
     transition: border-color .2s, background .2s;
 }
 .chalk-step.active { border-color: #a78bfa; background: rgba(124, 58, 237, 0.18); box-shadow: 0 0 16px rgba(139, 92, 246, 0.28); }
-.chalk-step h4 { margin: 0 0 3px; font-size: 13px; color: #c4b5fd; font-family: inherit; }
-.chalk-line.formula { color: #7dd3fc; font-family: Cambria, ui-monospace, serif; font-size: 13.5px; }
+.chalk-step h4 { margin: 0 0 4px; font-size: 13.5px; color: #c4b5fd; font-family: inherit; }
+.chalk-line { opacity: 0; max-height: 0; overflow: hidden; transform: translateY(4px); transition: opacity .45s ease, transform .45s ease, max-height .45s ease; }
+.chalk-line.revealed { opacity: 1; max-height: 80px; transform: translateY(0); margin: 3px 0; }
+.chalk-line.writing::after { content: " ✎"; color: #fde047; font-style: normal; }
+.chalk-line.formula { color: #7dd3fc; font-size: 14px; }
 .chalk-line.accent { color: #fde047; font-weight: 700; }
+.chalkboard .katex, .cc-bar .katex { font-size: 1.02em; }
+.subq-btn .katex, .stem-box .katex { font-size: 0.96em; }
 .comp-foot { display: grid; grid-template-columns: 1.15fr 1fr 1fr 0.9fr; gap: 6px; }
 .comp-foot button {
     border: 1px solid #d8cff5; border-radius: 10px; padding: 8px 6px;

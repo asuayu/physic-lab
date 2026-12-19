@@ -4,12 +4,32 @@ import { createZJ2026Stage } from "/exercise/zj2026-stage3d.mjs";
 
 const $ = (id) => document.getElementById(id);
 const fmt = (v, n = 2) => Number(v).toFixed(n);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+
+function renderLatex(text) {
+    const k = window.katex;
+    if (!k) return esc(text);
+    return text.replace(/\$([^$]+)\$/g, (_, tex) => {
+        try { return k.renderToString(tex, { throwOnError: false, displayMode: false }); }
+        catch { return esc(tex); }
+    });
+}
+
+function hydrateStaticLatex() {
+    document.querySelectorAll("[data-latex]").forEach((el) => {
+        el.innerHTML = renderLatex(el.textContent || "");
+    });
+}
 
 const app = {
     inLab: false,
     chapterIdx: 0,
     playing: true,
     t: 0,
+    chElapsed: 0,
+    pace: 1.0,
+    autoNext: true,
+    manualScrub: false,
     v0: CONST.v0Default,
     vBelt: 0,
     sol: null,
@@ -17,19 +37,19 @@ const app = {
     showGuides: true,
     showClock: true,
     showLabels: true,
-    chalkElapsed: 0,
     lastTs: 0,
     stage: null,
 };
 
 function recompute() {
     app.sol = solveZhejiang2026({ v0: app.v0, vBelt: app.vBelt });
-    $("beltModeBtn").textContent = app.vBelt > 0 ? "传送带 v′ = 3 m/s" : "传送带静止 v′ = 0";
+    $("beltModeBtn").innerHTML = app.vBelt > 0 ? renderLatex("传送带 $v'=3\\,\\text{m/s}$") : renderLatex("传送带静止 $v'=0$");
     $("beltModeBtn").classList.toggle("active", app.vBelt > 0);
     $("v0Out").textContent = `${fmt(app.v0, 2)} m/s`;
 }
 
 function buildUI() {
+    hydrateStaticLatex();
     const chHost = $("chapterBar");
     CHAPTERS.forEach((ch, idx) => {
         const b = document.createElement("button");
@@ -45,7 +65,7 @@ function buildUI() {
         b.type = "button";
         b.className = "subq-btn";
         b.dataset.subq = String(idx);
-        b.innerHTML = `<span>${sq.label}</span><em>${sq.tag}</em>`;
+        b.innerHTML = `<span>${renderLatex(sq.label)}</span><em>${sq.tag}</em>`;
         b.addEventListener("click", () => selectChapter(sq.chapter, true));
         sqHost.append(b);
     });
@@ -54,7 +74,7 @@ function buildUI() {
         const div = document.createElement("div");
         div.className = "chalk-step";
         div.id = `chalk-step-${idx}`;
-        div.innerHTML = `<h4>${ch.title}</h4>${ch.chalk.map((l, li) => `<div class="chalk-line ${l.tone}" data-line="${li}"></div>`).join("")}`;
+        div.innerHTML = `<h4>${renderLatex(ch.title)}</h4>${ch.chalk.map((l, li) => `<div class="chalk-line ${l.tone}" data-line="${li}">${renderLatex(l.text)}</div>`).join("")}`;
         div.addEventListener("click", () => selectChapter(idx, true));
         cbHost.append(div);
     });
@@ -66,8 +86,9 @@ function selectChapter(idx, autoPlay = true) {
     app.vBelt = ch.vBelt;
     recompute();
     app.t = ch.tStart;
+    app.chElapsed = 0;
+    app.manualScrub = false;
     app.playing = autoPlay;
-    app.chalkElapsed = 0;
     app.showForces = ch.showForces;
     app.showGuides = ch.showGuides;
     app.showClock = ch.showClock;
@@ -76,33 +97,32 @@ function selectChapter(idx, autoPlay = true) {
     $("chkClock").checked = app.showClock;
     $("playBtn").textContent = app.playing ? "❚❚ 暂停讲解" : "▶ 继续讲解";
     $("ccBadge").textContent = ch.short;
-    $("ccText").textContent = ch.subtitle;
+    $("ccText").innerHTML = renderLatex(ch.subtitle);
     document.querySelectorAll("[data-chapter]").forEach((b) => b.classList.toggle("active", Number(b.dataset.chapter) === app.chapterIdx));
     document.querySelectorAll("[data-subq]").forEach((b) => b.classList.toggle("active", Number(b.dataset.subq) === ch.qIdx));
     document.querySelectorAll(".chalk-step").forEach((el, i) => {
         el.classList.toggle("active", i === app.chapterIdx);
         el.hidden = i > app.chapterIdx;
-        if (i < app.chapterIdx) {
-            CHAPTERS[i].chalk.forEach((l, li) => { el.querySelector(`[data-line="${li}"]`).textContent = l.text; });
-        }
+        el.querySelectorAll(".chalk-line").forEach((line) => {
+            line.classList.toggle("revealed", i < app.chapterIdx);
+            line.classList.remove("writing");
+        });
     });
-    const activeEl = $(`chalk-step-${app.chapterIdx}`);
-    activeEl?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const board = $("chalkSteps")?.closest(".chalkboard");
+    if (board) board.scrollTop = board.scrollHeight;
 }
 
-function updateChalkTypewriter(dt) {
-    app.chalkElapsed += dt;
+function updateChalkReveal() {
     const ch = CHAPTERS[app.chapterIdx];
     const el = $(`chalk-step-${app.chapterIdx}`);
     if (!el) return;
-    let budget = Math.floor(app.chalkElapsed * 28);
-    ch.chalk.forEach((l, li) => {
-        const node = el.querySelector(`[data-line="${li}"]`);
-        if (budget <= 0) { node.textContent = ""; return; }
-        const shown = l.text.slice(0, budget);
-        const typing = budget < l.text.length;
-        node.textContent = typing ? shown + " ✎" : shown;
-        budget -= l.text.length + 4;
+    const lines = [...el.querySelectorAll(".chalk-line")];
+    const interval = Math.max(1.1, ch.motionSec / Math.max(1, lines.length));
+    lines.forEach((line, i) => {
+        const show = app.chElapsed >= i * interval + 0.15;
+        const active = show && app.chElapsed < (i + 1) * interval + 0.15;
+        line.classList.toggle("revealed", show);
+        line.classList.toggle("writing", active);
     });
     const board = el.closest(".chalkboard");
     if (board) board.scrollTop = board.scrollHeight;
@@ -184,16 +204,23 @@ function tick(ts) {
     if (!app.inLab || !app.stage || document.hidden) { app.lastTs = ts; return; }
     const dt = app.lastTs ? Math.min(0.05, Math.max(0, (ts - app.lastTs) / 1000)) : 1 / 60;
     app.lastTs = ts;
-    updateChalkTypewriter(dt);
     const ch = CHAPTERS[app.chapterIdx];
+    const tEnd = Math.min(ch.tEnd, app.sol.duration);
     if (app.playing) {
-        // Slow-motion factor 0.36x so fast 0.14s belt deceleration & 2.32s collision are crystal clear
-        app.t += dt * 0.36;
-        if (app.t >= Math.min(ch.tEnd, app.sol.duration)) {
-            if (app.chapterIdx < CHAPTERS.length - 1) selectChapter(app.chapterIdx + 1, true);
-            else { app.t = app.sol.duration; app.playing = false; $("playBtn").textContent = "↻ 重播讲解"; }
+        if (app.manualScrub) {
+            app.t = Math.min(app.sol.duration, app.t + dt * 0.25 * app.pace);
+            if (app.t >= app.sol.duration) { app.playing = false; $("playBtn").textContent = "↻ 重播讲解"; }
+        } else {
+            app.chElapsed += dt * app.pace;
+            const frac = Math.min(1, app.chElapsed / Math.max(0.5, ch.motionSec));
+            app.t = ch.tStart + (tEnd - ch.tStart) * frac;
+            if (app.chElapsed >= ch.motionSec + ch.holdSec) {
+                if (app.autoNext && app.chapterIdx < CHAPTERS.length - 1) selectChapter(app.chapterIdx + 1, true);
+                else { app.playing = false; $("playBtn").textContent = app.chapterIdx < CHAPTERS.length - 1 ? "▶ 下一章节" : "↻ 重播讲解"; }
+            }
         }
     }
+    updateChalkReveal();
     const sample = sampleState(app.sol, app.t);
     $("timeSlider").value = String(Math.round((app.t / app.sol.duration) * 1000));
     $("timeOut").textContent = `${fmt(app.t, 2)} / ${fmt(app.sol.duration, 2)} s`;
@@ -205,8 +232,15 @@ function bindEvents() {
     $("q16Portal").addEventListener("click", () => enterLab(0));
     $("backToPaperBtn").addEventListener("click", exitToPaper);
     $("playBtn").addEventListener("click", () => {
-        if (app.t >= app.sol.duration - 1e-3) selectChapter(0, true);
-        else { app.playing = !app.playing; $("playBtn").textContent = app.playing ? "❚❚ 暂停讲解" : "▶ 继续讲解"; }
+        const ch = CHAPTERS[app.chapterIdx];
+        if (!app.manualScrub && app.chElapsed >= ch.motionSec + ch.holdSec) {
+            selectChapter(app.chapterIdx < CHAPTERS.length - 1 ? app.chapterIdx + 1 : 0, true);
+        } else if (app.t >= app.sol.duration - 1e-3) {
+            selectChapter(0, true);
+        } else {
+            app.playing = !app.playing;
+            $("playBtn").textContent = app.playing ? "❚❚ 暂停讲解" : "▶ 继续讲解";
+        }
     });
     $("prevQBtn").addEventListener("click", () => selectChapter(app.chapterIdx - 1, true));
     $("nextQBtn").addEventListener("click", () => selectChapter(app.chapterIdx + 1, true));
@@ -229,19 +263,25 @@ function bindEvents() {
     $("beltModeBtn").addEventListener("click", () => {
         app.vBelt = app.vBelt > 0 ? 0 : 3.0;
         recompute();
+        app.manualScrub = true;
         app.t = 0;
         app.playing = true;
+        $("playBtn").textContent = "❚❚ 暂停讲解";
     });
     $("v0Slider").addEventListener("input", () => {
         app.v0 = Number($("v0Slider").value);
         recompute();
+        app.manualScrub = true;
         app.t = Math.min(app.t, app.sol.duration);
     });
     $("timeSlider").addEventListener("input", () => {
         app.playing = false;
+        app.manualScrub = true;
         $("playBtn").textContent = "▶ 继续讲解";
         app.t = (Number($("timeSlider").value) / 1000) * app.sol.duration;
     });
+    $("paceSelect").addEventListener("change", () => { app.pace = Number($("paceSelect").value) || 1; });
+    $("chkAutoNext").addEventListener("change", () => { app.autoNext = $("chkAutoNext").checked; });
     $("chkForces").addEventListener("change", () => { app.showForces = $("chkForces").checked; });
     $("chkGuides").addEventListener("change", () => { app.showGuides = $("chkGuides").checked; });
     $("chkClock").addEventListener("change", () => { app.showClock = $("chkClock").checked; });

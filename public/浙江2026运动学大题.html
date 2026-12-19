@@ -7,7 +7,9 @@
     <meta name="description" content="2026年6月浙江高考物理第16题交互3D实验剧场：U型轨道、传送带折返、弹性碰撞与弹簧简谐相位分步讲解与黑板板书联动。">
     <title>U型轨道与传送带折返｜2026 浙江高考第16题</title>
     <link rel="stylesheet" href="/lab-common.css">
+    <link rel="stylesheet" href="/gaokao-bank/vendor/katex/katex.min.css">
     <link rel="stylesheet" href="/exercise/zj2026-theatre.css">
+    <script src="/gaokao-bank/vendor/katex/katex.min.js"></script>
     <script src="/lab-runtime.js"></script>
 </head>
 <body class="theatre-body">
@@ -33,22 +35,24 @@
                         1. 传送带滑动摩擦力做功与动能定理；<br>
                         2. 水平半圆弧轨道侧壁弹力提供向心力；<br>
                         3. 质量比 1∶5 的一维弹性正碰与最大弹性势能；<br>
-                        4. 传送带对称折返计时与简谐振动 <code>2.25 T</code> 相位追及！
+                        4. 传送带对称折返计时与简谐振动 <span data-latex>$2.25\,T$</span> 相位追及！
                     </article>
-                    <p class="red-note">✦ 易错点提示：物块 a 经 2.25 s 回到 F 点时，b 恰在最左端压缩极点正要向右回弹，故二次碰撞发生在 FG 段内（压缩状态，b 沿 FE 方向）！</p>
+                    <p class="red-note" data-latex>✦ 易错点提示：物块 $a$ 经 $2.25\,\text{s}$ 回到 $F$ 点时，$b$ 恰在最左端压缩极点正要向右回弹，故二次碰撞发生在 $FG$ 段内（压缩状态，$b$ 沿 $FE$ 方向）！</p>
                 </div>
             </div>
             <div class="exam-page right">
                 <div class="q16-portal" id="q16Portal" role="button" tabindex="0" aria-label="点击进入第16题 3D 实验演示">
-                    <div class="exam-q">
-                        <strong>16.（11 分）</strong>如图所示，由传送带 AB、直轨道 BC、半圆弧轨道 CDE 及直轨道 EF、FG 平滑连接而成的 U 型水平装置，除传送带 AB 外其余均光滑。G 端固定轻弹簧连接质量 5m 的物块 b 静止于 F 点。质量 m 的物块 a 从 A 以 v₀ = √17 m/s 滑上传送带（L_AB = L_FG = 0.5 m，L_BF = 7/4 m，R = 0.3 m，μ = 0.8，T = 1 s，m = 0.1 kg）。
+                    <div class="exam-q" data-latex>
+                        16.（11 分）如图所示，由传送带 $AB$、直轨道 $BC$、半圆弧轨道 $CDE$ 及直轨道 $EF$、$FG$ 平滑连接而成的 U 型水平装置，除传送带 $AB$ 外其余均光滑。$G$ 端固定轻弹簧连接质量 $5m$ 的物块 $b$ 静止于 $F$ 点。质量 $m$ 的物块 $a$ 从 $A$ 以 $v_0 = \sqrt{17}\,\text{m/s}$ 滑上传送带（$L_{AB} = L_{FG} = 0.5\,\text{m}$，$L_{BF} = \dfrac{7}{4}\,\text{m}$，$R = 0.3\,\text{m}$，$\mu = 0.8$，$T = 1\,\text{s}$，$m = 0.1\,\text{kg}$）。
                     </div>
                     <img src="/gaokao-bank/data/images/06d904eecde00a870c2bbfec.png" alt="2026浙江高考第16题 U型水平轨道装置图">
-                    <div class="exam-q">
-                        （1）若传送带静止，求：① 首次过 B 点速度；② 首次过 D 点侧壁弹力；③ 首碰后弹簧最大势能。<br>
-                        （2）若传送带以 v′ = 3 m/s 向右传动，判断二次碰撞时弹簧状态及 b 的运动方向。
+                    <div class="exam-q" data-latex>
+                        （1）若传送带静止，求：① 首次过 $B$ 点速度；② 首次过 $D$ 点侧壁弹力；③ 首碰后弹簧最大势能。
                     </div>
-                    <p class="red-note">解：v_B = 3 m/s，N = 3 N，E_p = 0.25 J；Δt = 2.25 s = 2¼ T</p>
+                    <div class="exam-q" data-latex>
+                        （2）若传送带以 $v' = 3\,\text{m/s}$ 向右传动，判断二次碰撞时弹簧状态及 $b$ 的运动方向。
+                    </div>
+                    <p class="red-note" data-latex>解：$v_B = 3\,\text{m/s},\ N = 3\,\text{N},\ E_p = 0.25\,\text{J};\ \Delta t = 2.25\,\text{s} = 2\dfrac{1}{4}T$</p>
                     <button type="button" class="enter-3d-btn" id="enterLabBtn">🧊 点击进入 3D 实验演示</button>
                 </div>
             </div>
@@ -88,11 +92,17 @@
                 <div class="dock">
                     <div class="dock-row">
                         <button type="button" class="play-btn" id="playBtn">❚❚ 暂停讲解</button>
+                        <select id="paceSelect" class="pill-btn" aria-label="讲解节奏" style="padding:5px 8px;">
+                            <option value="0.6">0.6× 慢讲</option>
+                            <option value="1" selected>1× 适中</option>
+                            <option value="1.5">1.5× 稍快</option>
+                        </select>
                         <div class="chapters" id="chapterBar"></div>
                     </div>
                     <div class="knob-row">
                         <input type="range" id="timeSlider" min="0" max="1000" step="1" value="0" data-lab-step="off" data-lab-precision="off" aria-label="实验时间进度" style="flex:1;min-width:120px;">
                         <span id="timeOut" style="font-variant-numeric:tabular-nums;font-weight:700;color:#4c1d95;">0.00 s</span>
+                        <label><input type="checkbox" id="chkAutoNext" checked>自动连播</label>
                     </div>
                     <div class="knob-row" data-lab-precision-panel>
                         <button type="button" class="pill-btn" id="beltModeBtn">传送带静止 v′ = 0</button>
@@ -115,7 +125,7 @@
                 <button type="button" class="pill-btn" id="topViewBtn">📐 正视</button>
             </div>
             <div class="stem-box">
-                <div>质量 m 的 a 以 v₀=√17 m/s 滑上传送带 AB（L=0.5 m，μ=0.8），经光滑 U 轨 BCDEF（L_BF=7/4 m，R=0.3 m）与弹簧连接的 b（5m，T=1 s）弹性正碰。</div>
+                <div data-latex>质量 $m$ 的 $a$ 以 $v_0=\sqrt{17}\,\text{m/s}$ 滑上传送带 $AB$（$L=0.5\,\text{m},\ \mu=0.8$），经光滑 U 轨 $BCDEF$（$L_{BF}=\dfrac{7}{4}\,\text{m},\ R=0.3\,\text{m}$）与弹簧连接的 $b$（$5m,\ T=1\,\text{s}$）弹性正碰。</div>
                 <img src="/gaokao-bank/data/images/06d904eecde00a870c2bbfec.png" alt="原题装置简图">
             </div>
             <div class="subq-list" id="subqList"></div>
