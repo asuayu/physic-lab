@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101826">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>摆阵：没有连在一起，怎么排成波浪？</title>
+<style>
+:root{color-scheme:dark;background:#101826;color:#f4f5fd;font:16px/1.65 system-ui,sans-serif;--muted:#becce0;--mint:#7cf1d2;--gold:#ffd479}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#21324c 0,transparent 39rem)}main{max-width:1050px;margin:auto;padding:22px clamp(12px,4vw,42px) 42px}
+a{color:var(--mint);text-underline-offset:4px}.eyebrow{letter-spacing:.12em;color:var(--mint);font-size:.79rem;font-weight:750;margin:22px 0 4px}h1{font-size:clamp(1.8rem,5vw,3.1rem);line-height:1.14;margin:0 0 8px}p{margin:0;color:var(--muted)}h2{font-size:1.18rem;margin:0 0 5px}
+.panel{border:1px solid #45617a;border-radius:18px;background:#121f31;overflow:hidden;margin-top:18px}.control{padding:12px clamp(10px,3vw,24px);display:grid;gap:9px}.buttons{display:flex;flex-wrap:wrap;gap:7px}
+button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid #56728c;border-radius:9px;background:#1d3048;color:inherit;min-width:44px;min-height:44px;cursor:pointer}button[aria-pressed=true],#play{background:#9af0d4;color:#102a2b;border-color:#9af0d4;font-weight:750}button:hover{border-color:white}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px}.timeline input{width:100%;min-width:0;min-height:44px;accent-color:var(--mint);margin:0}.read{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;color:var(--muted);font-size:.93rem;font-variant-numeric:tabular-nums}output{color:var(--gold);font-weight:750}
+figure{margin:0;border-block:1px solid #36516b;background:#111e33}.art{display:block;width:100%;height:auto}.caption{padding:0 12px 9px;text-align:center;font-size:.86rem;color:var(--muted)}.note{padding:12px clamp(10px,3vw,24px);min-height:3.6rem}
+.explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}.explain article{border:1px solid #3b546e;border-radius:13px;background:#152238;padding:12px}.formula{display:block;color:var(--mint);margin:4px 0;font-variant-numeric:tabular-nums}.source{font-size:.87rem}
+@media(max-width:570px){.explain{grid-template-columns:1fr}.read{display:grid;gap:2px}}
+</style>
+</head>
+<body><main>
+<nav aria-label="展厅导航"><a href="/?category=community-tools#daily-gallery">← 返回每日互动展</a> <span aria-hidden="true"> · </span> <a href="/">返回展厅</a></nav>
+<p class="eyebrow">每日互动展 · 2026-12-19 · 简谐运动</p>
+<h1>摆阵：没有连在一起，怎么排成波浪？</h1>
+<p>十个小摆同时向同一侧拉开再松手。先猜：到 15 秒，它们会排成什么样？</p>
+<section class="panel" aria-label="互动摆阵">
+ <div class="control">
+  <div class="buttons" role="group" aria-label="摆长模式和播放">
+   <button id="staggered" type="button" aria-pressed="true">摆长依次变短</button>
+   <button id="equal" type="button" aria-pressed="false">等长对照</button>
+   <button id="play" type="button">播放</button>
+  </div>
+  <div class="read"><label for="time">演示时刻：<output id="clock" for="time">0.00 s</output></label><span>相邻相位差：<output id="phase" for="time">0°</output></span></div>
+  <div class="timeline">
+   <button type="button" id="minus" aria-label="后退 0.05 秒">−</button>
+   <input id="time" type="range" min="0" max="30" step=".05" value="0">
+   <button type="button" id="plus" aria-label="前进 0.05 秒">+</button>
+  </div>
+  <div class="buttons" role="group" aria-label="跳转关键时刻">
+   <button type="button" data-time="0">0 s · 同向</button>
+   <button type="button" data-time="7.5">7.5 s</button>
+   <button type="button" data-time="15">15 s</button>
+   <button type="button" data-time="30">30 s</button>
+  </div>
+ </div>
+ <figure>
+ <svg class="art" viewBox="0 0 680 378" role="img" aria-labelledby="art-title art-desc">
+  <title id="art-title">十球摆阵和下方的摆角分布</title>
+  <desc id="art-desc">上图以斜视角表现各摆的摆长和摆动。下图以横轴表示摆编号，纵轴表示瞬时摆角，虚线只连接取样点，并非绳索。</desc>
+  <defs>
+   <radialGradient id="bg"><stop stop-color="#283c56"/><stop offset="1" stop-color="#111e33"/></radialGradient>
+   <radialGradient id="bob" cx=".31" cy=".28" r=".7"><stop stop-color="#eaffec"/><stop offset=".36" stop-color="#7bf0d6"/><stop offset="1" stop-color="#1e7e84"/></radialGradient>
+   <radialGradient id="bob2" cx=".31" cy=".28" r=".7"><stop stop-color="#fffbd8"/><stop offset=".36" stop-color="#ffd479"/><stop offset="1" stop-color="#a95624"/></radialGradient>
+   <linearGradient id="bar"><stop stop-color="#659db3"/><stop offset="1" stop-color="#a7bad4"/></linearGradient>
+  </defs>
+  <rect width="680" height="238" fill="url(#bg)"/>
+  <g fill="none" stroke="#395575" opacity=".8"><path d="M35 214 526 214 657 139M83 197H555M121 179H588M157 161H618M154 214l130-75M274 214l130-75M394 214l130-75M514 214l130-75"/></g>
+  <path d="M44 75 637 29" stroke="#334a69" stroke-width="11" stroke-linecap="round"/>
+  <path d="M44 71 637 25" stroke="url(#bar)" stroke-width="4" stroke-linecap="round"/>
+  <g id="rig"></g>
+  <text x="19" y="29" fill="#c5d8ed" font-size="20">摆阵侧视</text>
+  <path d="M0 237H680" stroke="#36516b"/>
+  <text x="18" y="264" fill="#c5d8ed" font-size="20">摆角分布</text>
+  <path d="M58 276H658M58 331H658" stroke="#354863" stroke-width="1"/>
+  <path d="M58 304H658" stroke="#64839a" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="19" y="283" fill="#b6c9db" font-size="16">+8°</text>
+  <text x="27" y="309" fill="#b6c9db" font-size="16">0°</text>
+  <text x="19" y="337" fill="#b6c9db" font-size="16">−8°</text>
+  <polyline id="trace" fill="none" stroke="#86e8d5" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <g id="plot"></g>
+ </svg>
+ <figcaption class="caption">下图是同一时刻的摆角；虚线只为帮助读图，摆之间没有连接。</figcaption>
+ </figure>
+ <p id="hint" class="note">所有摆从同侧 8° 静止释放。跳到 7.5 s 看相邻摆如何错开。</p>
+</section>
+<section class="explain" aria-label="原理与课堂用法">
+ <article><h2>为什么会排成波？</h2><p>从最长到最短，各摆在 30 s 内分别做 10、11、…、19 次完整振动。每过 7.5 s，短一档的摆就比相邻长摆多振动四分之一个周期。</p>
+ <span class="formula">T = 2π√(L/g)；θ(t) = 8° cos(2πt/T)</span>
+ <p>小角度、无阻尼、无耦合，g = 9.81 m/s²。图下读的是摆角，而不是横向位移，摆阵侧视为示意投影。</p></article>
+ <article><h2>课堂上，先猜再验证</h2><p>求出 15 s 时第 1、2 摆各经历了几个周期，再点「15 s」看它们是不是一左一右。停在同一时刻换成「等长对照」：波形消失，不需要假设有振动从一个摆传到下一个摆。</p>
+ <span class="formula">30 s 时，每个摆都完成整数次全振动，再次同时回到起点。</span></article>
+</section>
+<p class="source">实物参照：<a href="https://sciencedemonstrations.fas.harvard.edu/presentations/pendulum-waves">哈佛大学 Pendulum Waves 演示</a>（本站是独立制作的十摆模型）。</p>
+</main>
+<script>
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const total = 30, tick = 0.05, amplitude = 8;
+ const time = $('time'), play = $('play'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const svg = (parent, tag, attrs) => {
+   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+   for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+   parent.append(node);
+   return node;
+ };
+ const parts = Array.from({length:10}, (_, i) => {
+   const x = 80 + 56 * i, y = 68.2 - i * 4.34, px = 71 + i * 63;
+   const string = svg($('rig'), 'line', {x1:x,y1:y,stroke:'#c2d4ec','stroke-width':2});
+   svg($('rig'), 'circle', {cx:x,cy:y,r:4,fill:'#e4edf6'});
+   const color = i % 2 ? 'bob2' : 'bob';
+   const bob = svg($('rig'), 'circle', {r:10,fill:'url(#'+color+')',stroke:'#d7f5f1','stroke-width':.8});
+   const dot = svg($('plot'), 'circle', {cx:px,r:5.5,fill:i % 2 ? '#ffd479':'#7cf1d2'});
+   svg($('plot'),'text',{x:px,y:360,fill:'#c5d8ed','text-anchor':'middle','font-size':19}).textContent = i+1;
+   return {x,y,px,string,bob,dot};
+ });
+ let equal = false, t = 0, anim = 0, previous = null;
+ function render(updateSlider = true) {
+   const points = [];
+   for (const [i, part] of parts.entries()) {
+     const f = (10 + (equal ? 0 : i)) / total;
+     const length = 9.81 / (2 * Math.PI * f)**2;
+     const angle = amplitude * Math.cos(2 * Math.PI * f * t);
+     const radians = angle * Math.PI / 180;
+     const swing = 51 * length * Math.sin(radians);
+     const bx = part.x + 2.02 * swing, by = part.y + 63 * length * Math.cos(radians) - 0.7 * swing;
+     const py = 304 - 27.5 * angle / amplitude;
+     part.string.setAttribute('x2', bx); part.string.setAttribute('y2', by);
+     part.bob.setAttribute('cx', bx); part.bob.setAttribute('cy', by);
+     part.dot.setAttribute('cy', py);
+     points.push(part.px+','+py);
+   }
+   $('trace').setAttribute('points', points.join(' '));
+   if (updateSlider) time.value = String(Math.round(t/tick)*tick);
+   $('clock').textContent = t.toFixed(2)+' s';
+   $('phase').textContent = (equal || t === total ? 0 : Math.floor(3600 * t / total + 1e-9) / 10)+'°';
+ }
+ function explain() {
+   $('hint').textContent = equal ? '等长对照：十个摆的周期相同，始终同相；切换模式不会改变当前时刻。'
+    : t===0 ? '所有摆从同侧 8° 静止释放。跳到 7.5 s 看相邻摆如何错开。'
+    : t===7.5 ? '相邻摆差 90°。第 1 摆在 −8°，第 2 摆经过平衡位置。'
+    : t===15 ? '相邻摆反相。第 1 摆经历 5 个周期在 +8°，第 2 摆经历 5.5 个周期在 −8°。'
+    : t===30 ? '相位差一整圈等效于 0°，十个摆同时回到起始位置。'
+    : '观察下方摆角分布：虚线连接的是同一时刻不同摆的角度。';
+ }
+ function pause() { cancelAnimationFrame(anim); anim=0; previous=null; play.textContent='播放'; }
+ function jump(value) { pause(); t = Math.round(Math.min(total, Math.max(0,value)) / tick) / (1 / tick); render(); explain(); }
+ function frame(stamp) {
+   if (previous !== null) t = Math.min(total,t+Math.min(60,stamp-previous)/1000*(reduced.matches ? 0.5 : 1));
+   previous=stamp; render();
+   if (t >= total) { pause(); explain(); } else anim=requestAnimationFrame(frame);
+ }
+ play.addEventListener('click',() => {
+   if (anim) { jump(t); return; }
+   if (t>=total) jump(0);
+   play.textContent='暂停'; previous=null;
+   $('hint').textContent = '观察下方摆角分布，也可随时暂停或跳转到关键时刻。';
+   anim=requestAnimationFrame(frame);
+ });
+ time.addEventListener('input',() => jump(Number(time.value)));
+ $('minus').onclick = () => jump(t-tick);
+ $('plus').onclick = () => jump(t+tick);
+ document.querySelectorAll('[data-time]').forEach(button => button.onclick = () => jump(Number(button.dataset.time)));
+ function setEqual(value) {
+   equal=value; $('equal').setAttribute('aria-pressed',value); $('staggered').setAttribute('aria-pressed',!value);
+   render(); explain();
+ }
+ $('equal').onclick = () => setEqual(true);
+ $('staggered').onclick = () => setEqual(false);
+ reduced.addEventListener('change',() => { if(anim) jump(t); });
+ render();
+})();
+</script>
+</body></html>
