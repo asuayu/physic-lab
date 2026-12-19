@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16142a">
+    <meta name="description" content="2026年6月浙江高考物理第16题交互3D实验剧场：U型轨道、传送带折返、弹性碰撞与弹簧简谐相位分步讲解与黑板板书联动。">
+    <title>U型轨道与传送带折返｜2026 浙江高考第16题</title>
+    <link rel="stylesheet" href="/lab-common.css">
+    <link rel="stylesheet" href="/exercise/zj2026-theatre.css">
+    <script src="/lab-runtime.js"></script>
+</head>
+<body class="theatre-body">
+    <section class="paper-view" id="paperView" aria-label="2026年6月浙江高考物理试卷">
+        <div class="top-pill">
+            <strong>轻页物理</strong>
+            <span>2026 年 6 月浙江物理选考 · 力学运动学大题</span>
+            <span>点击右页第 16 题进入 3D 实验台</span>
+            <a href="/">← 返回展厅</a>
+        </div>
+        <div class="exam-spread">
+            <div class="exam-page left">
+                <div class="seal-col">密 封 线 内 不 要 答 题</div>
+                <div>
+                    <header class="exam-head">
+                        <small>2026 年 6 月浙江省普通高校招生选考科目考试</small>
+                        <h1>物　理</h1>
+                        <small>力学与运动学压轴计算题精讲 · 交互立体实验版</small>
+                    </header>
+                    <article class="exam-q">
+                        <strong>考情与解题核心</strong><br>
+                        本题（第 16 题，11 分）以「传送带 + U 型水平光滑轨道 + 轻弹簧振子」为载体，连续串联四大高频模型：<br>
+                        1. 传送带滑动摩擦力做功与动能定理；<br>
+                        2. 水平半圆弧轨道侧壁弹力提供向心力；<br>
+                        3. 质量比 1∶5 的一维弹性正碰与最大弹性势能；<br>
+                        4. 传送带对称折返计时与简谐振动 <code>2.25 T</code> 相位追及！
+                    </article>
+                    <p class="red-note">✦ 易错点提示：物块 a 经 2.25 s 回到 F 点时，b 恰在最左端压缩极点正要向右回弹，故二次碰撞发生在 FG 段内（压缩状态，b 沿 FE 方向）！</p>
+                </div>
+            </div>
+            <div class="exam-page right">
+                <div class="q16-portal" id="q16Portal" role="button" tabindex="0" aria-label="点击进入第16题 3D 实验演示">
+                    <div class="exam-q">
+                        <strong>16.（11 分）</strong>如图所示，由传送带 AB、直轨道 BC、半圆弧轨道 CDE 及直轨道 EF、FG 平滑连接而成的 U 型水平装置，除传送带 AB 外其余均光滑。G 端固定轻弹簧连接质量 5m 的物块 b 静止于 F 点。质量 m 的物块 a 从 A 以 v₀ = √17 m/s 滑上传送带（L_AB = L_FG = 0.5 m，L_BF = 7/4 m，R = 0.3 m，μ = 0.8，T = 1 s，m = 0.1 kg）。
+                    </div>
+                    <img src="/gaokao-bank/data/images/06d904eecde00a870c2bbfec.png" alt="2026浙江高考第16题 U型水平轨道装置图">
+                    <div class="exam-q">
+                        （1）若传送带静止，求：① 首次过 B 点速度；② 首次过 D 点侧壁弹力；③ 首碰后弹簧最大势能。<br>
+                        （2）若传送带以 v′ = 3 m/s 向右传动，判断二次碰撞时弹簧状态及 b 的运动方向。
+                    </div>
+                    <p class="red-note">解：v_B = 3 m/s，N = 3 N，E_p = 0.25 J；Δt = 2.25 s = 2¼ T</p>
+                    <button type="button" class="enter-3d-btn" id="enterLabBtn">🧊 点击进入 3D 实验演示</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="lab-view" id="labView" hidden aria-label="2026浙江高考第16题 3D实验台">
+        <section class="stage-col">
+            <div id="stage3d">
+                <canvas id="simCanvas" role="img" tabindex="0" aria-label="2026浙江高考第16题 U型水平轨道、传送带与弹簧振子3D演示"></canvas>
+            </div>
+            <div class="callout-layer" id="calloutLayer"></div>
+            <div class="stage-top">
+                <div class="telemetry-pill" id="telemetry">准备就绪</div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                    <button type="button" class="pill-btn active" id="labelBtn">🏷 标注</button>
+                    <a class="pill-btn" href="/">🏠 展厅</a>
+                </div>
+            </div>
+            <div class="phase-clock" id="phaseClock" hidden>
+                <svg viewBox="0 0 80 80" aria-hidden="true">
+                    <circle cx="40" cy="40" r="34" fill="rgba(124,58,237,0.12)" stroke="#a78bfa" stroke-width="2"/>
+                    <path d="M40 6V12M74 40H68M40 74V68M6 40H12" stroke="#94a3b8" stroke-width="1.5"/>
+                    <path d="M40 40 L40 6 A34 34 0 0 1 74 40 Z" fill="rgba(251,191,36,0.16)"/>
+                    <path d="M40 40 L74 40 A34 34 0 0 1 40 74 Z" fill="rgba(251,113,133,0.18)"/>
+                    <line id="phaseHand" x1="40" y1="40" x2="40" y2="10" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="40" cy="40" r="3.5" fill="#fde047"/>
+                </svg>
+                <small id="phaseLabel">0.00 T</small>
+                <small id="phaseSub" style="color:#c4b5fd;">弹簧振子相位</small>
+            </div>
+            <div class="stage-bottom">
+                <div class="cc-bar">
+                    <span class="cc-badge" id="ccBadge">01过B点</span>
+                    <span class="cc-text" id="ccText">正在载入分步讲解…</span>
+                </div>
+                <div class="dock">
+                    <div class="dock-row">
+                        <button type="button" class="play-btn" id="playBtn">❚❚ 暂停讲解</button>
+                        <div class="chapters" id="chapterBar"></div>
+                    </div>
+                    <div class="knob-row">
+                        <input type="range" id="timeSlider" min="0" max="1000" step="1" value="0" data-lab-step="off" data-lab-precision="off" aria-label="实验时间进度" style="flex:1;min-width:120px;">
+                        <span id="timeOut" style="font-variant-numeric:tabular-nums;font-weight:700;color:#4c1d95;">0.00 s</span>
+                    </div>
+                    <div class="knob-row" data-lab-precision-panel>
+                        <button type="button" class="pill-btn" id="beltModeBtn">传送带静止 v′ = 0</button>
+                        <label for="v0Slider"><span>v₀</span><input type="range" id="v0Slider" min="3.2" max="5.2" step="0.01" value="4.12" data-lab-step="off" data-lab-precision-unit="m/s"><strong id="v0Out">4.12 m/s</strong></label>
+                        <label><input type="checkbox" id="chkForces" checked>受力</label>
+                        <label><input type="checkbox" id="chkGuides" checked>圆心</label>
+                        <label><input type="checkbox" id="chkClock">相位钟</label>
+                        <span data-lab-precision-anchor></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="companion" aria-label="原题与黑板板书">
+            <div class="comp-head">
+                <div>
+                    <span class="tag-chip">2026 浙江高考 · 6 月第 16 题 · 11 分</span>
+                    <h2>U 型轨道与传送带折返</h2>
+                </div>
+                <button type="button" class="pill-btn" id="topViewBtn">📐 正视</button>
+            </div>
+            <div class="stem-box">
+                <div>质量 m 的 a 以 v₀=√17 m/s 滑上传送带 AB（L=0.5 m，μ=0.8），经光滑 U 轨 BCDEF（L_BF=7/4 m，R=0.3 m）与弹簧连接的 b（5m，T=1 s）弹性正碰。</div>
+                <img src="/gaokao-bank/data/images/06d904eecde00a870c2bbfec.png" alt="原题装置简图">
+            </div>
+            <div class="subq-list" id="subqList"></div>
+            <div class="chalkboard" aria-label="黑板分步推导">
+                <div class="chalk-title">黑板解题 · 点击任意步骤联动演示</div>
+                <div id="chalkSteps"></div>
+            </div>
+            <div class="comp-foot">
+                <button type="button" id="backToPaperBtn">放回试卷 ↩</button>
+                <button type="button" id="prevQBtn">‹ 上一步</button>
+                <button type="button" id="nextQBtn">下一步 ›</button>
+                <button type="button" class="primary" id="resetBtn">↺ 重置</button>
+            </div>
+        </aside>
+    </main>
+
+    <svg id="connectorSvg" aria-hidden="true">
+        <defs>
+            <filter id="cGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path id="connectorPath" fill="none" stroke="#a855f7" stroke-width="2.4" stroke-dasharray="6 5" filter="url(#cGlow)"/>
+        <circle id="connectorDot" r="5" fill="#fde047" stroke="#a855f7" stroke-width="2" filter="url(#cGlow)"/>
+    </svg>
+    <script type="module" src="/exercise/zj2026-controller.mjs"></script>
+</body>
+</html>
