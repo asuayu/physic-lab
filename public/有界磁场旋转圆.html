@@ -196,42 +196,56 @@
         const sceneInputs = [...document.querySelectorAll('[data-scene-knob]')];
         const stepControls = new Map();
         function syncStepControls(input){
-            const pair=stepControls.get(input);
-            if(!pair)return;
-            const value=input.valueAsNumber;
-            pair.forEach((button,i)=>{
-                const bound=i===0?Number(input.min):Number(input.max);
-                button.setAttribute('aria-disabled',String(input.disabled||(i===0?value<=bound:value>=bound)));
+            const buttons=stepControls.get(input);
+            if(!buttons)return;
+            const value=input.valueAsNumber,min=Number(input.min),max=Number(input.max);
+            buttons.forEach(({button,dir})=>{
+                button.setAttribute('aria-disabled',String(input.disabled||(dir<0?value<=min:value>=max)));
             });
+        }
+        function makeStepBtn(input,name,dir,mult,text,desc){
+            const button=document.createElement('button');
+            button.type='button';
+            button.className=mult>1?'range-step range-step-coarse':'range-step';
+            if(mult===1)button.dataset.stepDirection=dir<0?'down':'up';
+            else button.dataset.coarseDirection=dir<0?'down':'up';
+            button.textContent=text;
+            button.setAttribute('aria-label',name+(dir<0?'减少':'增加')+desc);
+            button.title=name+(dir<0?'减少':'增加')+desc;
+            button.addEventListener('click',()=>{
+                if(input.disabled||button.getAttribute('aria-disabled')==='true')return;
+                const before=input.value;
+                if(dir<0)input.stepDown(mult);else input.stepUp(mult);
+                if(input.value===before)return;
+                input.dispatchEvent(new Event('input',{bubbles:true}));
+                input.dispatchEvent(new Event('change',{bubbles:true}));
+            });
+            return {button,dir};
         }
         for(const input of [angleInput,heightInput,...sceneInputs,sceneTimeline]){
             const label=input.labels?.[0];
             const name=(label?.querySelector('span')||label)?.textContent.trim()||'数值';
+            const step=Number(input.step)||1, unit=input.dataset.labPrecisionUnit||(input===angleInput?'°':'');
+            const coarseMult=input===sceneTimeline?0:input===angleInput?10:step<=0.01?10:(unit==='°'&&step===1)?5:(unit==='°'&&step===5)?3:0;
             const row=document.createElement('div');
             row.className='range-steps';
-            input.before(row);
-            const pair=[-1,1].map(direction=>{
-                const button=document.createElement('button');
-                button.type='button';
-                button.className='range-step';
-                button.dataset.stepDirection=direction<0?'down':'up';
-                const oper=direction<0?'减少':'增加';
-                const amount=input===sceneTimeline?'0.1 个百分点':'一个步长';
-                button.textContent=direction<0?'−':'+';
-                button.setAttribute('aria-label',name+oper+amount);
-                button.title=name+oper+amount;
-                button.addEventListener('click',()=>{
-                    if(input.disabled||button.getAttribute('aria-disabled')==='true')return;
-                    const before=input.value;
-                    if(direction<0)input.stepDown();else input.stepUp();
-                    if(input.value===before)return;
-                    input.dispatchEvent(new Event('input',{bubbles:true}));
-                    input.dispatchEvent(new Event('change',{bubbles:true}));
-                });
-                return button;
-            });
-            row.append(pair[0],input,pair[1]);
-            stepControls.set(input,pair);
+            const fineDesc=input===sceneTimeline?'0.1 个百分点':(step+unit);
+            const fine=[makeStepBtn(input,name,-1,1,'−',fineDesc),makeStepBtn(input,name,1,1,'+',fineDesc)];
+            const all=[...fine];
+            if(coarseMult>0){
+                const outer=document.createElement('div');
+                outer.className='range-steps-outer';
+                const coarseDesc=Number((step*coarseMult).toFixed(4))+unit;
+                const coarse=[makeStepBtn(input,name,-1,coarseMult,'−−',coarseDesc),makeStepBtn(input,name,1,coarseMult,'++',coarseDesc)];
+                input.before(outer);
+                row.append(fine[0].button,input,fine[1].button);
+                outer.append(coarse[0].button,row,coarse[1].button);
+                all.push(...coarse);
+            }else{
+                input.before(row);
+                row.append(fine[0].button,input,fine[1].button);
+            }
+            stepControls.set(input,all);
             input.addEventListener('input',()=>syncStepControls(input));
             syncStepControls(input);
         }

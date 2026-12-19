@@ -57,3 +57,16 @@ test("renderer contract: finite ordered synchronized samples, exact highlighted 
         if(!Object.keys(params).length) assert.ok(main.path.some(p=>p.t === Math.PI / 4));
     }
 });
+
+test("translating entry height keeps the triangular magnetic field scale strictly constant", () => {
+    const base = translateScene.create({ entryHeight: 0.2, fieldDirection: 1 }).view;
+    const baseW = base[2] - base[0], baseH = base[3] - base[1];
+    for (const fieldDirection of [1, -1]) {
+        const ref = translateScene.create({ entryHeight: 0, fieldDirection }).view;
+        close(ref[2] - ref[0], baseW);
+        close(ref[3] - ref[1], baseH);
+        for (const entryHeight of [0, 0.35, 0.7, 1.0, 1.41]) {
+            assert.deepEqual(translateScene.create({ entryHeight, fieldDirection }).view, ref);
+        }
+    }
+});

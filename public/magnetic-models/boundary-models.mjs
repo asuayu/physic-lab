@@ -177,8 +177,8 @@ export const stripFieldScene = {
             .filter((v) => v >= 0.3 && v <= 2.3 && Math.abs(v - r) > 0.04);
         const colors = ["#67e8f9", "#c084fc", "#4ade80"];
         const particles = [...refs.map((rv, i) => stripParticle(rv, th, -1, colors[i], false)), mainP];
-        const ymax = Math.max(2.35, sol.cy + sol.r + 0.35, sol.yExit + 0.55);
-        const ymin = Math.min(-0.85, sol.yExit - 0.55);
+        const ymax = 2.65;
+        const ymin = -0.85;
         const lines = [
             { kind: "boundary", points: [[0, ymin], [0, ymax]] },
             { kind: "boundary", points: [[1, ymin], [1, ymax]] },

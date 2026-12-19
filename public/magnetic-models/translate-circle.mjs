@@ -95,9 +95,11 @@ const translateModel = (() => {
             const reverseMax = translateExit(0, -1);
             const midpoint = translateExit(LEG / 2, 1);
             const maximum = direction > 0 ? Math.PI / 2 : reverseMax.t;
-            const center = h - direction;
+            // Fixed viewport dimensions across all entry heights and both field directions
+            // so the triangular magnetic field never rescales while translating the circle.
+            const view = direction > 0 ? [-1.14, -2.08, 1.65, 1.68] : [-1.14, -0.32, 1.65, 3.44];
             return {
-                view: [-1.14, Math.min(-0.29, center - 1.12), 1.65, Math.max(LEG + 0.22, center + 1.11)],
+                view,
                 fields: [{ kind: "magnetic", points: [[0, 0], [0, LEG], [LEG, 0]], direction }],
                 lines,
                 labels,
