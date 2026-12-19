@@ -1,0 +1,88 @@
+.lab3d-switch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(7, 17, 31, 0.86);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42), 0 0 18px rgba(56, 189, 248, 0.16);
+    backdrop-filter: blur(10px);
+}
+.lab3d-switch button {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 14px;
+    background: transparent;
+    color: #9eb7d1;
+    font: 650 13px/1.2 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.lab3d-switch button:hover { color: #eef7ff; }
+.lab3d-switch button.active {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #ffffff;
+    box-shadow: 0 2px 12px rgba(56, 189, 248, 0.4);
+}
+.lab3d-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 18;
+    background: radial-gradient(circle at 52% 40%, #102441 0%, #06101f 68%, #040a14 100%);
+    overflow: hidden;
+    touch-action: none;
+}
+.lab3d-layer[hidden] { display: none !important; }
+.lab3d-layer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+}
+.lab3d-layer canvas:active { cursor: grabbing; }
+.lab3d-hud {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 22;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(7, 17, 31, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    backdrop-filter: blur(8px);
+    color: #b7cde2;
+    font: 12px/1.2 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    max-width: calc(100% - 24px);
+}
+.lab3d-hud button {
+    appearance: none;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+    padding: 4px 10px;
+    background: rgba(30, 41, 59, 0.82);
+    color: #e2f1ff;
+    font: 600 12px/1.2 inherit;
+    cursor: pointer;
+}
+.lab3d-hud button:hover { border-color: #38bdf8; color: #fff; }
+.lab3d-hint { opacity: .82; padding: 0 4px; white-space: nowrap; }
+@media (max-width: 720px) {
+    .lab3d-switch { top: 8px; padding: 3px; }
+    .lab3d-switch button { padding: 6px 11px; font-size: 12px; }
+    .lab3d-hint { display: none; }
+}

@@ -11,6 +11,7 @@ const experimentSchema = z.object({
     link: localPath.regex(/\.html$/, "实验链接必须指向 HTML"),
     publishedAt: z.iso.datetime({ offset: true }),
     hidden: z.boolean().default(false),
+    has3d: z.boolean().default(false),
 }).strict().refine((item) => item.image || item.icon, "实验需要封面或图标");
 
 export const catalogSchema = z.array(z.object({

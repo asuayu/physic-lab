@@ -7,6 +7,7 @@
     <meta name="description" content="动态演示运动声源形成马赫锥的条件、波前包络与马赫角。">
     <title>马赫锥 · 动态演示</title>
     <link rel="stylesheet" href="/lab-common.css">
+    <link rel="stylesheet" href="/lab-3d/overlay.css">
     <style>
         :root { color-scheme: dark; --bg:#08101b; --panel:#0d1a29; --line:rgba(145,174,198,.16); --text:#edf7ff; --muted:#8fa5b8; --cyan:#5ce7ff; --orange:#ffb35c; --red:#ff6078; --green:#75ffc7; }
         * { box-sizing: border-box; }
@@ -129,5 +130,6 @@
     ui.mach.addEventListener('input',e=>{state.mach=+e.target.value;reset();updateReadout();});ui.sound.addEventListener('input',e=>{state.c=+e.target.value;reset();updateReadout();});ui.time.addEventListener('input',e=>{state.timeScale=+e.target.value;ui.timeValue.textContent=state.timeScale.toFixed(2)+'×';});ui.play.addEventListener('click',()=>setPlaying(!state.playing));document.getElementById('resetBtn').addEventListener('click',reset);[ui.construction,ui.path].forEach(el=>el.addEventListener('change',draw));canvas.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();setPlaying(!state.playing)}});window.addEventListener('resize',resize);new ResizeObserver(resize).observe(stage);animation=PhysicsLab.createAnimation({update:advance,render:draw,isActive:()=>state.playing});resize();setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 })();
 </script>
+<script type="module" src="/lab-3d/mach-3d.mjs"></script>
 </body>
 </html>

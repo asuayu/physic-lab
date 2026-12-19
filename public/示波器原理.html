@@ -7,6 +7,7 @@
   <meta name="description" content="交互演示示波器的垂直偏转、水平扫描、触发同步，以及扫描周期改变时屏幕波形的变化。">
   <title>示波器原理：扫描、偏转与同步</title>
   <link rel="stylesheet" href="/lab-common.css">
+  <link rel="stylesheet" href="/lab-3d/overlay.css">
   <script src="/lab-runtime.js"></script>
   <style>
     :root{color-scheme:dark;--ink:#e7fdf3;--muted:#8eab9e;--panel:#0d2019;--line:#214235;--green:#68f6a2;--mint:#b6ffd0;--amber:#ffbd59;--blue:#68b7ff;--red:#ff7a75}
@@ -101,5 +102,6 @@
       ratio.addEventListener('input',()=>{progress=0;updateText();draw()});speed.addEventListener('input',()=>{updateText()});trigger.addEventListener('change',()=>{progress=0;freePhase=0;updateText();draw()});document.querySelectorAll('[data-ratio]').forEach(b=>b.addEventListener('click',()=>{ratio.value=b.dataset.ratio;progress=0;updateText();draw()}));playBtn.addEventListener('click',()=>setPlaying(!playing));$('reset').addEventListener('click',()=>{ratio.value=1;speed.value=.65;trigger.checked=true;progress=0;freePhase=0;updateText();setPlaying(true);draw()});scope.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();setPlaying(!playing)}});if('ResizeObserver'in window)new ResizeObserver(draw).observe(scope.parentElement);else addEventListener('resize',draw);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else{last=performance.now();schedule();draw()}});updateText();setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);draw();
     })();
   </script>
+  <script type="module" src="/lab-3d/oscilloscope-3d.mjs"></script>
 </body>
 </html>

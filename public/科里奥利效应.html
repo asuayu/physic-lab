@@ -7,6 +7,7 @@
   <meta name="description" content="交互演示地球南北半球的科里奥利偏转，以及小球在旋转圆盘上的双参考系轨迹。">
   <title>科里奥利效应：地球与旋转圆盘</title>
   <link rel="stylesheet" href="/lab-common.css">
+  <link rel="stylesheet" href="/lab-3d/overlay.css">
   <script src="/lab-runtime.js"></script>
   <style>
     :root{--bg:#061522;--panel:#0d2032;--line:#26435a;--text:#effaff;--muted:#91adbd;--north:#ff657a;--south:#41a7ff;--cyan:#53e0df;--gold:#ffd166;--purple:#b58cff}
@@ -87,5 +88,6 @@ function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(devicePixel
 animation=PhysicsLab.createAnimation({update:dt=>{if(running)(mode==='earth'?stepEarth(dt):stepDisk(dt))},render:()=>{updateUI();draw()},isActive:()=>running});
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));[ui.lat,ui.speed,ui.angle,ui.scale].forEach(el=>el.addEventListener('input',()=>{resetEarth();running=true;updateButtons()}));[ui.rpm,ui.ballSpeed].forEach(el=>el.addEventListener('input',()=>{resetDisk();running=true;updateButtons()}));document.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>{ui.angle.value=b.dataset.angle;resetCurrent()});document.querySelectorAll('[data-lat]').forEach(b=>b.onclick=()=>{ui.lat.value=b.dataset.lat;resetCurrent()});document.querySelectorAll('[data-spin]').forEach(b=>b.onclick=()=>{spinDirection=+b.dataset.spin;resetCurrent()});ui.play.onclick=()=>{if(mode==='disk'&&disk.exited){resetDisk();running=true}else running=!running;updateButtons()};ui.reset.onclick=resetCurrent;window.addEventListener('resize',resize);resetEarth();resetDisk();setMode(new URLSearchParams(location.search).get('mode')==='disk'?'disk':'earth');resize();animation.start();
 </script>
+<script type="module" src="/lab-3d/coriolis-3d.mjs"></script>
 </body>
 </html>
