@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+<defs>
+ <radialGradient id="bg" cx=".45" cy=".35" r=".75"><stop stop-color="#293f62"/><stop offset="1" stop-color="#111c31"/></radialGradient>
+ <linearGradient id="e" x2="0" y2="1"><stop stop-color="#413955"/><stop offset="1" stop-color="#1c5370"/></linearGradient>
+ <pattern id="b" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M9 9l6 6m0-6-6 6" stroke="#7e9ab9" opacity=".55"/></pattern>
+</defs>
+<rect width="640" height="400" fill="url(#bg)"/>
+<path d="M320 59v282" stroke="#55718b" stroke-dasharray="4 8"/>
+<rect x="32" y="87" width="262" height="202" rx="12" fill="url(#b)" stroke="#547599"/>
+<path d="M42 266H277" stroke="#bbd6ec" stroke-width="3"/>
+<path d="M59 266a87 87 0 0 1 174 0" fill="none" stroke="#77e7d7" stroke-width="4"/>
+<path d="M59 266a104 104 0 0 1 208 0" fill="none" stroke="#ffb6d9" stroke-width="4"/>
+<g fill="#b6cce3" font-family="system-ui,sans-serif" font-weight="700" font-size="30"><text x="45" y="129">B</text><text x="357" y="129">E</text></g>
+<rect x="351" y="148" width="153" height="132" fill="url(#e)" opacity=".75"/>
+<path d="M351 148h153m-153 132h153" stroke="#adc9e0" stroke-width="4" stroke-linecap="round"/>
+<path d="M340 195h265" stroke="#9eb7cd" stroke-dasharray="4 6"/>
+<path d="M594 156v163" stroke="#ffd985" stroke-width="4" stroke-linecap="round"/>
+<path d="M351 195Q427 195 504 226L594 262" fill="none" stroke="#77e7d7" stroke-width="4"/>
+<path d="M351 195Q427 195 504 217L594 243" fill="none" stroke="#ffb6d9" stroke-width="4"/>
+<g fill="#77e7d7" stroke="#12243b" stroke-width="2"><circle cx="233" cy="266" r="8"/><circle cx="594" cy="262" r="8"/></g>
+<g fill="#ffb6d9" stroke="#12243b" stroke-width="2"><circle cx="267" cy="266" r="8"/><circle cx="594" cy="243" r="8"/></g>
+</svg>

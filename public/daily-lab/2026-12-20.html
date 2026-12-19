@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10192a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>俄歇电子：换一种测法，谁偏得更远？</title>
+<style>
+:root{color-scheme:dark;background:#10192a;color:#f5f7ff;font:16px/1.62 system-ui,sans-serif;--muted:#c5d3e7;--cyan:#77e7d7;--pink:#ffb6d9;--gold:#ffdb87}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#253452 0,transparent 42rem)}main{margin:auto;max-width:1060px;padding:20px clamp(12px,4vw,40px) 42px}a{color:var(--cyan);text-underline-offset:4px}p{margin:0;color:var(--muted)}.eyebrow{font-size:.79rem;font-weight:750;letter-spacing:.1em;color:var(--cyan);margin:21px 0 5px}
+h1{font-size:clamp(1.8rem,5vw,3.15rem);line-height:1.15;margin:0 0 9px}h2{font-size:1.13rem;margin:0 0 5px}button{font:inherit;font-size:.91rem;cursor:pointer;color:inherit;background:#233652;border:1px solid #587595;border-radius:9px;padding:5px 12px;min-width:44px;min-height:44px}button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#102a36;font-weight:750}button:hover{border-color:white}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{margin-top:17px;overflow:hidden;background:#172338;border:1px solid #496887;border-radius:18px}.toolbar,.electric,.results{padding:10px clamp(10px,3vw,23px)}.toolbar,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{justify-content:space-between}.electric{border-top:1px solid #36506b}.electric label{font-size:.93rem;color:var(--muted)}.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:4px 0 6px}.slider input{width:100%;min-width:0;margin:0;min-height:44px;accent-color:var(--cyan)}output{font-weight:750;color:var(--gold);font-variant-numeric:tabular-nums}
+figure{margin:0;border-block:1px solid #3a5674;background:#101c30}svg{display:block;width:100%;height:auto}figcaption{color:var(--muted);padding:0 10px 9px;text-align:center;font-size:.85rem}svg text{font-family:system-ui,sans-serif;paint-order:stroke;stroke:#101c30;stroke-width:3px;stroke-linejoin:round}svg .track{fill:none;stroke-width:3}svg .hit{stroke:#101c30;stroke-width:2}
+.results{display:grid;gap:7px}table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:5px 2px;border-bottom:1px solid #3b5674}thead th:first-child{width:40%}thead th:nth-child(2){color:var(--cyan)}thead th:nth-child(3){color:var(--pink)}tbody th{text-align:left;font-weight:550;color:var(--muted)}#distance-unit{font-size:.85em}#takeaway{color:var(--gold);font-weight:720}#breakdown{font-size:.9rem}
+.explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.explain article{border:1px solid #415b78;border-radius:14px;background:#172538;padding:11px 13px}.formula{display:block;color:var(--cyan);margin:4px 0}.foot{font-size:.88rem}noscript{display:block;padding:1rem}[hidden]{display:none!important}
+@media(max-width:600px){.explain{grid-template-columns:1fr}.results{font-size:.91rem}.toolbar button{padding-inline:9px}}
+</style>
+</head>
+<body><main>
+<nav aria-label="展厅导航"><a href="/?category=community-tools#daily-gallery">← 返回每日互动展</a> <span aria-hidden="true">·</span> <a href="/">返回展厅</a></nav>
+<p class="eyebrow">每日互动展 · 2026-12-20 · 电磁学</p>
+<h1>俄歇电子：换一种测法，谁偏得更远？</h1>
+<p>同一对电子，动能分别为 8.00 和 8.82 keV。先猜高能电子是不是总会落得更远，再切换两套测量装置。</p>
+<section class="panel" aria-label="俄歇电子偏转对照">
+ <div class="toolbar">
+  <div class="buttons" role="group" aria-label="探测方式">
+   <button type="button" id="mag" aria-pressed="true">磁场 · 半圆</button><button type="button" id="elec" aria-pressed="false">电场 · 平行板</button>
+  </div>
+  <button type="button" id="play">播放轨迹</button>
+ </div>
+ <div class="electric" id="electric-controls" hidden>
+  <label for="gap">屏到板末端的距离：<output id="screen-value" for="gap">0.0 cm</output></label>
+  <div class="slider">
+   <button type="button" id="minus" aria-label="屏幕靠近 0.1 厘米">−</button>
+   <input type="range" id="gap" min="0" max="6" step="0.1" value="0">
+   <button type="button" id="plus" aria-label="屏幕远离 0.1 厘米">+</button>
+  </div>
+  <div class="buttons" role="group" aria-label="探测屏预设"><button type="button" data-gap="0">贴在板边</button><button type="button" data-gap="6">离板一段板长</button></div>
+ </div>
+ <figure>
+ <svg viewBox="0 0 680 322" role="img" aria-labelledby="scene-title scene-desc">
+  <title id="scene-title">磁场与电场中的电子轨迹</title>
+  <desc id="scene-desc">绿色是 8.00 keV，粉色是 8.82 keV。读数在图下表格中。</desc>
+  <defs>
+   <pattern id="flux" width="26" height="26" patternUnits="userSpaceOnUse"><path d="m10 10 6 6m0-6-6 6" stroke="#6382af" stroke-opacity=".4"/></pattern>
+   <linearGradient id="mag-bg" x2="1" y2="1"><stop stop-color="#23375c"/><stop offset="1" stop-color="#17243e"/></linearGradient>
+   <linearGradient id="plate-bg" x2="0" y2="1"><stop stop-color="#353d65"/><stop offset="1" stop-color="#15384d"/></linearGradient>
+   <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b5cde7"/></marker>
+  </defs>
+  <g id="mag-scene">
+   <rect x="42" y="33" width="595" height="207" rx="12" fill="url(#mag-bg)" stroke="#405b7c"/>
+   <rect x="42" y="33" width="595" height="207" rx="12" fill="url(#flux)"/>
+   <path d="M45 240H635" stroke="#a6bfdf" stroke-width="2"/>
+   <path d="M67 228v-31" stroke="#b5cde7" stroke-width="2" marker-end="url(#arrow)"/>
+   <text x="510" y="68" fill="#dbe8f9" font-size="19">B 垂直向里</text>
+   <text x="83" y="265" fill="#f3f7fd" font-size="19">O</text>
+   <text x="514" y="264" fill="#c5d3e7" font-size="19">探测线</text>
+   <path d="M90 281H426" stroke="#84adc9" stroke-width="2" marker-end="url(#arrow)"/>
+   <text x="152" y="308" fill="#d6e4f5" font-size="20">量 O 到落点的距离 2r</text>
+  </g>
+  <g id="elec-scene" style="display:none">
+   <rect x="63" y="52" width="284" height="220" fill="url(#plate-bg)" opacity=".72"/>
+   <path d="M63 52H347M63 272H347" stroke="#adc3e1" stroke-width="5" stroke-linecap="round"/>
+   <path d="M43 162H640" fill="none" stroke="#9eb7cd" stroke-width="1.5" stroke-dasharray="5 5"/>
+   <path d="M346 42V281" stroke="#849ebb" stroke-dasharray="4 5"/>
+   <text x="78" y="41" fill="#dbe8f9" font-size="18">− 极板</text>
+   <text x="78" y="299" fill="#dbe8f9" font-size="18">＋ 极板</text>
+   <text x="366" y="42" fill="#c5d3e7" font-size="18">无场漂移区</text>
+   <text x="50" y="150" fill="#c5d3e7" font-size="18">O</text>
+   <text x="538" y="151" fill="#c5d3e7" font-size="18">入射轴</text>
+   <path id="screen" d="" stroke="#ffd985" stroke-width="2.5"/>
+   <text id="screen-label" x="346" y="305" fill="#ffd985" font-size="19" text-anchor="middle">探测屏</text>
+  </g>
+  <g id="paths"></g>
+ </svg>
+ <figcaption id="caption">图把题中的探测线画成横线；相同磁场下，半径越大，落点离 O 越远。</figcaption>
+ </figure>
+ <div class="results">
+  <p id="takeaway" aria-live="polite">磁场中：高能电子落得更远。</p>
+  <table aria-label="两种俄歇电子的测量与反算">
+   <thead><tr><th scope="col">电子种类</th><th scope="col">KLL · 绿</th><th scope="col">KLM · 粉</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">已知动能</th><td>8.00 keV</td><td>8.82 keV</td></tr>
+    <tr><th scope="row"><span id="distance-label">O 到落点</span> <span id="distance-unit">(cm)</span></th><td id="d1">10.0</td><td id="d2">10.5</td></tr>
+    <tr><th scope="row">按位置反算</th><td id="e1">8.00 keV</td><td id="e2">8.82 keV</td></tr>
+   </tbody>
+  </table>
+  <p id="breakdown">磁场只改变速度方向，不改变速率。</p>
+ </div>
+ <noscript>请启用 JavaScript 使用两种测量装置和探测屏位置控制。</noscript>
+</section>
+<section class="explain" aria-label="课堂推导">
+ <article><h2>磁场：看回转半径</h2><p>磁场力提供向心力。入射垂直于磁场，电子转半圈后落在探测线上。设探测距离为 D：</p><span class="formula">r = mv/(eB)，D = 2r，Eₖ = e²B²D²/(8m)</span><p>固定 B 时，动能越大，D 越大。演示 B≈6.03 mT，由 8.00 keV 对应 10.0 cm 标定，并非原题给定。</p></article>
+ <article><h2>电场：看板内偏转和板外漂移</h2><p>电子在板内做类平抛运动，出场后沿切线走直线。设板长 L、板间距 d、电压大小 U、屏到板末端距离 s：</p><span class="formula">|y| = UL(L + 2s)/(4dE)，E 以 eV 代入</span><p>把屏从板边后移一段板长，L + 2s 变成 3L，两束的读数都变成 3 倍，反算动能不变。</p></article>
+</section>
+<p class="foot">教学模型采用非相对论近似，忽略边缘场；电场演示取 U = 400 V、L = 6.00 cm、d = 2.00 cm，不是原题给定。题源：<a href="/gaokao-bank/?year=2026">高考题库</a> → 1月浙江 → 第18题。这是针对第（3）问自制的对照图。</p>
+</main>
+<script>
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const ns='http://www.w3.org/2000/svg', colors=['#77e7d7','#ffb6d9'], energies=[8000,8820];
+ const m=9.1093837139e-31, e=1.602176634e-19, L=.06, d=.02, U=400;
+ const B=Math.sqrt(2*m*energies[0]*e)/(e*.05);
+ const speed=energy=>Math.sqrt(2*energy*e/m);
+ const radius=energy=>m*speed(energy)/(e*B);
+ const offset=(x,energy)=>U*(x<=L?x*x:L*(2*x-L))/(4*d*energy);
+ const make=(tag,attrs={})=>{
+   const el=document.createElementNS(ns,tag);
+   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+   $('paths').append(el);
+   return el;
+ };
+ const beam=colors.map(color=>make('path',{class:'track',stroke:color}));
+ const hit=colors.map(color=>make('circle',{class:'hit',r:4.6,fill:color}));
+ const moving=colors.map(color=>make('circle',{class:'hit',r:5.8,fill:color,visibility:'hidden'}));
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let electrical=false, gap=0, animation=0, started=null;
+ const locate=(node,[x,y])=>{node.setAttribute('cx',x);node.setAttribute('cy',y);};
+ const electricPoint=(x,i)=>[63+284*x/L,162+110*2*offset(x,energies[i])/d];
+ const magneticPoint=(p,i)=>{
+   const r=3000*radius(energies[i]), a=Math.PI*p;
+   return [90+r*(1-Math.cos(a)),240-r*Math.sin(a)];
+ };
+ function render(){
+   const edge=L+gap*.01;
+   $('mag-scene').style.display=electrical?'none':'';
+   $('elec-scene').style.display=electrical?'':'none';
+   $('electric-controls').hidden=!electrical;
+   $('mag').setAttribute('aria-pressed',!electrical);
+   $('elec').setAttribute('aria-pressed',electrical);
+   const xScreen=electricPoint(edge,0)[0];
+   $('screen').setAttribute('d','M'+xScreen+' 53V275');
+   $('screen-label').setAttribute('x',Math.min(xScreen,612));
+   $('screen-value').textContent=gap.toFixed(1)+' cm';
+   energies.forEach((energy,i)=>{
+     if(electrical){
+       const [x,y]=electricPoint(edge,i), [end,exitY]=electricPoint(L,i), [zero,axis]=electricPoint(0,i);
+       beam[i].setAttribute('d','M'+zero+' '+axis+' Q'+((end+zero)/2)+' '+axis+' '+end+' '+exitY+' L'+x+' '+y);
+       locate(hit[i],[x,y]);
+       const yM=offset(edge,energy);
+       $('d'+(i+1)).textContent=(yM*1000).toFixed(3);
+       $('e'+(i+1)).textContent=(U*L*(L+2*gap*.01)/(4*d*yM)/1000).toFixed(2)+' keV';
+     }else{
+       const r=3000*radius(energy), [x,y]=magneticPoint(1,i);
+       beam[i].setAttribute('d','M90 240 A'+r+' '+r+' 0 0 1 '+x+' '+y);
+       locate(hit[i],[x,y]);
+       const D=2*radius(energy);
+       $('d'+(i+1)).textContent=(100*D).toFixed(1);
+       $('e'+(i+1)).textContent=(e*B*B*D*D/(8*m)/1000).toFixed(2)+' keV';
+     }
+   });
+   $('distance-label').textContent=electrical?'偏离入射轴':'O 到落点';
+   $('distance-unit').textContent=electrical?'(mm)':'(cm)';
+   $('takeaway').textContent=electrical?'电场中：高能电子反而偏得更少。':'磁场中：高能电子落得更远。';
+   $('caption').textContent=electrical?'纵向放大以便读图；离开极板后，轨迹是直线，不再弯曲。':'图把题中的探测线画成横线；相同磁场下，半径越大，落点离 O 越远。';
+   $('breakdown').textContent=electrical?'当前偏移是板边读数的 '+(1+2*gap/6).toFixed(2)+' 倍，反算动能不变。':'磁场只改变速度方向，不改变速率。';
+ }
+ function stop(){
+   cancelAnimationFrame(animation); animation=0; started=null;
+   moving.forEach(node=>node.setAttribute('visibility','hidden'));
+   $('play').textContent=motion.matches?'查看落点':'播放轨迹';
+ }
+ function frame(now){
+   if(started===null)started=now;
+   const progress=Math.min((now-started)/1800,1), edge=L+gap*.01;
+   moving.forEach((node,i)=>{
+     const x=Math.min(edge,edge*progress*speed(energies[i])/speed(energies[0]));
+     locate(node,electrical?electricPoint(x,i):magneticPoint(progress,i));
+     node.setAttribute('visibility','visible');
+   });
+   if(progress===1)stop();else animation=requestAnimationFrame(frame);
+ }
+ function mode(value){stop();electrical=value;render();}
+ function setGap(value){
+   stop();gap=Math.max(0,Math.min(60,Math.round(value*10)))/10;
+   $('gap').value=String(gap);render();
+ }
+ $('mag').onclick=()=>mode(false);$('elec').onclick=()=>mode(true);
+ $('gap').addEventListener('input',()=>setGap(Number($('gap').value)));
+ $('minus').onclick=()=>setGap(gap-.1);$('plus').onclick=()=>setGap(gap+.1);
+ document.querySelectorAll('[data-gap]').forEach(button=>button.onclick=()=>setGap(Number(button.dataset.gap)));
+ $('play').onclick=()=>{
+   if(animation){stop();return;}
+   if(motion.matches){$('takeaway').focus();return;}
+   $('play').textContent='停止播放';animation=requestAnimationFrame(frame);
+ };
+ $('takeaway').tabIndex=-1;
+ motion.addEventListener('change',stop);
+ stop();render();
+})();
+</script>
+</body></html>
