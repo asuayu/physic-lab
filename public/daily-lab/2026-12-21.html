@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101b30">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>电桥有电流，电压表为什么读零？</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#101b30;color:#f5f8ff;--muted:#c6d3e9;--f:#8fdbff;--e:#ffd088;--mint:#88efd4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 0,#263e5d,transparent 38rem)}main{max-width:1050px;margin:auto;padding:21px clamp(12px,4vw,42px) 42px}a{color:var(--mint);text-underline-offset:4px}.eyebrow{margin:20px 0 5px;letter-spacing:.1em;font-size:.8rem;color:var(--mint);font-weight:700}h1{font-size:clamp(1.85rem,5vw,3.15rem);line-height:1.14;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 5px}p{margin:0;color:var(--muted)}
+.panel{margin-top:17px;border:1px solid #486682;border-radius:18px;background:#17263e;overflow:hidden}.controls,.readings{padding:11px clamp(10px,3vw,22px)}.buttons{display:flex;flex-wrap:wrap;gap:7px}button{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid #64829e;border-radius:9px;background:#253c58;color:inherit;min-width:44px;min-height:44px;padding:5px 11px}button[aria-pressed=true]{color:#0d2c30;background:var(--mint);border-color:var(--mint);font-weight:720}button:hover{border-color:white}:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+.controls label{display:block;margin:9px 0 2px;color:var(--muted)}output{color:var(--e);font-weight:750;font-variant-numeric:tabular-nums}.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;margin-bottom:7px}.slider input{width:100%;min-width:0;min-height:44px;margin:0;accent-color:var(--mint)}
+.display{display:grid;grid-template-columns:1.5fr 1fr;border-block:1px solid #3d5574;background:#101f36}figure{margin:0;min-width:0}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,sans-serif}.side{padding:13px 15px;align-self:center;min-width:0}.side p{font-size:.87rem}.barrow{display:grid;grid-template-columns:1em minmax(0,1fr) auto;gap:7px;align-items:center;margin-top:10px;font-size:.95rem;font-variant-numeric:tabular-nums}.bar{height:9px;border-radius:6px;background:#2d435d;overflow:hidden}.bar i{display:block;width:50%;height:100%;background:currentColor}.f{color:var(--f)}.e{color:var(--e)}.scale{margin-top:8px}
+.readings{display:grid;gap:7px}.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{border:1px solid #405e7e;border-radius:10px;background:#102138;padding:6px 9px}.stat span{color:var(--muted);display:block;font-size:.82rem}.stat output{font-size:clamp(1.1rem,4vw,1.7rem);line-height:1.2}.note{font-weight:630;color:var(--mint)}.fine{font-size:.9rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}.cards article{background:#17273f;border:1px solid #405d7b;border-radius:13px;padding:11px 13px}.formula{color:var(--mint);display:block;margin:5px 0}.source{font-size:.87rem}
+@media(max-width:670px){.display,.cards{grid-template-columns:1fr}.side{padding-top:0}.barrow{margin-top:5px}.scale{margin-top:4px}}
+</style>
+</head>
+<body><main>
+<nav aria-label="展厅导航"><a href="/?category=community-tools#daily-gallery">← 返回每日互动展</a> <span aria-hidden="true">·</span> <a href="/">返回展厅</a></nav>
+<p class="eyebrow">每日互动展 · 2026-12-21 · 传感器电路</p>
+<h1>电桥有电流，电压表为什么读零？</h1>
+<p>先猜：电压表读零时，电源还在供电吗？再让电桥失衡，试试换表会不会改变读数。</p>
+<section class="panel" aria-label="电桥互动仿真">
+ <div class="controls">
+  <div class="buttons" role="group" aria-label="选择电压表">
+   <button type="button" id="ideal" aria-pressed="true">理想表 · 内阻无穷大</button>
+   <button type="button" id="loaded" aria-pressed="false">对照表 · 内阻 1 kΩ</button>
+  </div>
+  <label for="delta">对角电阻变动 ΔR：<output id="delta-value" for="delta">0 Ω</output></label>
+  <div class="slider"><button type="button" id="minus" aria-label="减小 1 欧姆">−</button><input type="range" id="delta" min="-50" max="50" step="1" value="0"><button type="button" id="plus" aria-label="增大 1 欧姆">+</button></div>
+  <div class="buttons" role="group" aria-label="电阻预设">
+   <button type="button" data-delta="0">平衡</button><button type="button" data-delta="20">正偏 +20 Ω</button><button type="button" data-delta="-20">反偏 −20 Ω</button>
+  </div>
+ </div>
+ <div class="display">
+  <figure>
+   <svg viewBox="0 0 600 310" role="img" aria-labelledby="svg-title svg-desc">
+    <title id="svg-title">惠斯通电桥的两条供电支路与中间的电压表</title>
+    <desc id="svg-desc">左端五伏，右端零伏。上支路节点 f 接电压表负端，下支路节点 e 接正端。箭头表示约定电流方向。</desc>
+    <defs>
+     <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#4b688a" opacity=".42"/></pattern>
+     <marker id="a1" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7z" fill="#82daca"/></marker>
+     <marker id="a2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7z" fill="#ffd088"/></marker>
+    </defs>
+    <rect width="600" height="310" fill="url(#grid)"/>
+    <path d="M48 156H75 M525 156H552 M75 80H525V230H75Z M300 80V230" fill="none" stroke="#82a6c4" stroke-width="3"/>
+    <path d="M86 80H107 M476 80h21 M86 230h21 M476 230h21" fill="none" stroke="#82daca" stroke-width="2" marker-end="url(#a1)"/>
+    <g fill="#213a55" stroke="#749abe" stroke-width="2.5">
+     <rect x="128" y="69" width="101" height="22" rx="4"/><rect x="371" y="69" width="101" height="22" rx="4"/>
+     <rect x="128" y="219" width="101" height="22" rx="4"/><rect x="371" y="219" width="101" height="22" rx="4"/>
+    </g>
+    <g fill="#d5e3f4" text-anchor="middle" font-size="21">
+     <text id="r1" x="178" y="56">R₁ 1000 Ω</text><text id="r2" x="422" y="56">R₂ 1000 Ω</text>
+     <text id="r3" x="178" y="270">R₃ 1000 Ω</text><text id="r4" x="422" y="270">R₄ 1000 Ω</text>
+    </g>
+    <circle cx="75" cy="156" r="5" fill="#82daca"/><circle cx="525" cy="156" r="5" fill="#82daca"/>
+    <circle cx="300" cy="80" r="6" fill="#8fdbff"/><circle cx="300" cy="230" r="6" fill="#ffd088"/>
+    <circle cx="300" cy="155" r="30" fill="#172b43" stroke="#a7c1db" stroke-width="2.5"/>
+    <g font-size="23" font-weight="700">
+     <text x="18" y="138" fill="#82daca">+5 V</text><text x="518" y="138" fill="#82daca">0 V</text>
+     <text x="312" y="106" fill="#8fdbff">f</text><text x="312" y="225" fill="#ffd088">e</text>
+     <text x="291" y="163" fill="#eff7ff">V</text>
+     <text x="258" y="119" fill="#8fdbff">−</text><text x="258" y="204" fill="#ffd088">+</text>
+    </g>
+    <path id="flow" d="M349 194V119" fill="none" stroke="#ffd088" stroke-width="2.5" marker-end="url(#a2)" visibility="hidden"/>
+   </svg>
+  </figure>
+  <div class="side" aria-label="两节点电势，统一零到五伏">
+   <h2>节点电势</h2>
+   <div class="barrow f"><b>f</b><span class="bar" aria-hidden="true"><i id="f-bar"></i></span><strong id="vf">2.5000 V</strong></div>
+   <div class="barrow e"><b>e</b><span class="bar" aria-hidden="true"><i id="e-bar"></i></span><strong id="ve">2.5000 V</strong></div>
+   <p class="scale">两条刻度相同：0–5 V；不放大差异。</p>
+  </div>
+ </div>
+ <div class="readings">
+  <div class="meters">
+   <div class="stat"><span>电压表 U<sub>ef</sub> = V<sub>e</sub> − V<sub>f</sub></span><output id="reading">0.00 mV</output></div>
+   <div class="stat"><span>表内电流（e → f 为正）</span><output id="meter-current">0.00 µA</output></div>
+  </div>
+  <p class="fine" id="feed">电源供电：上支路入口 2.500 mA，下支路入口 2.500 mA。</p>
+  <p class="note" id="meaning">电桥平衡：e、f 等势，表读零，但上下支路都有电流。</p>
+ </div>
+</section>
+<div class="cards">
+ <article><h2>零的是电势差，不是电势</h2><p>理想表不分流。先用两个独立分压器求开路电势，再用 e 减 f。四电阻相等时，两节点都是 2.50 V，表读零；每条供电支路仍有 2.50 mA。</p>
+  <span class="formula">V<sub>f</sub><sup>0</sup> = 5R₂/(R₁+R₂)，V<sub>e</sub><sup>0</sup> = 5R₄/(R₃+R₄)</span></article>
+ <article><h2>换表为什么会改读数？</h2><p>把电桥从 e、f 看成一个等效电源：开路电压 U₀、内阻 R<sub>th</sub>。有限内阻的表会分流；1 kΩ 是为了突出对照，实际电压表应远大于 R<sub>th</sub>。</p>
+  <span class="formula">R<sub>th</sub> = (R₁∥R₂)+(R₃∥R₄)，U<sub>ef</sub> = U₀R<sub>V</sub>/(R<sub>V</sub>+R<sub>th</sub>)</span></article>
+</div>
+<p class="source">演示采用理想 5 V 电源及四个纯电阻，R₁、R₄ 各加 ΔR，R₂、R₃ 各减 ΔR。原理参考：<a href="https://www.analog.com/en/resources/technical-articles/resistive-bridge-basics-part-one--maxim-integrated.html">Analog Devices：电阻桥基础</a>。课堂延伸：<a href="/gaokao-bank/?year=2022">高考题库</a> → 2022 重庆卷第 11 题第（1）问。</p>
+</main>
+<script>
+(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const supply=5, nominal=1000, load=1000;
+ const parallel=(a,b)=>a*b/(a+b);
+ const signed=(x,digits)=>Math.abs(x)<0.5*10**(-digits)?(0).toFixed(digits):(x<0?'−':'+')+Math.abs(x).toFixed(digits);
+ let delta=0, finite=false;
+ function render(){
+   const hi=nominal+delta, lo=nominal-delta;
+   const f0=supply*lo/(hi+lo), e0=supply*hi/(lo+hi);
+   const rf=parallel(hi,lo), re=parallel(lo,hi);
+   const i=finite?(e0-f0)/(load+rf+re):0;
+   const vf=f0+i*rf, ve=e0-i*re;
+   const uv=finite?i*load:e0-f0;
+   [['r1','R₁',hi],['r2','R₂',lo],['r3','R₃',lo],['r4','R₄',hi]].forEach(([id,k,v])=>{$(id).textContent=k+' '+v+' Ω';});
+   $('delta-value').textContent=signed(delta,0)+' Ω';
+   $('ideal').setAttribute('aria-pressed',!finite);
+   $('loaded').setAttribute('aria-pressed',finite);
+   $('vf').textContent=vf.toFixed(4)+' V';
+   $('ve').textContent=ve.toFixed(4)+' V';
+   $('f-bar').style.width=(100*vf/supply)+'%';
+   $('e-bar').style.width=(100*ve/supply)+'%';
+   $('reading').textContent=signed(uv*1000,2)+' mV';
+   $('meter-current').textContent=signed(i*1e6,2)+' µA';
+   $('feed').textContent='电源供电：上支路入口 '+((supply-vf)*1000/hi).toFixed(3)+' mA，下支路入口 '+((supply-ve)*1000/lo).toFixed(3)+' mA。';
+   $('flow').setAttribute('visibility',i===0?'hidden':'visible');
+   $('flow').setAttribute('d',i<0?'M349 119V194':'M349 194V119');
+   $('meaning').textContent=delta===0?'电桥平衡：e、f 等势，表读零，但上下支路都有电流。'
+      :finite?'对照表分走了电流：它把两个节点的电势拉近，读数绝对值变小。'
+      :'理想表只读 e、f 的电势差，不改变两条支路的电流。';
+ }
+ function set(value){delta=Math.round(Math.max(-50,Math.min(50,value)));$('delta').value=String(delta);render();}
+ $('delta').addEventListener('input',()=>set(Number($('delta').value)));
+ $('plus').onclick=()=>set(delta+1);
+ $('minus').onclick=()=>set(delta-1);
+ $('ideal').onclick=()=>{finite=false;render();};
+ $('loaded').onclick=()=>{finite=true;render();};
+ document.querySelectorAll('[data-delta]').forEach(button=>button.onclick=()=>set(Number(button.dataset.delta)));
+ render();
+})();
+</script>
+</body></html>
