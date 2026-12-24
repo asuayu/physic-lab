@@ -156,90 +156,78 @@ button svg,.ic{width:19px;height:19px;flex:none;vertical-align:middle;display:in
 }
 .heading p{color:var(--ink-muted);font-size:.9em;letter-spacing:.09em}
 
-.overview-editorial{display:flex;flex-direction:column;gap:1.45em}
-.explain{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:.9em;
-  align-items:stretch;
-}
+.overview{display:grid;grid-template-columns:1.55fr 1fr;gap:2.1em;align-items:start}
+.explain{display:flex;flex-direction:column;gap:0}
 .note{
   border:1px solid var(--border);
   background:#f8f6f1;
   border-radius:8px;
-  padding:1em 1.15em;
-  font-size:.895em;
-  margin:0;
+  padding:1.15em 1.25em;
+  margin-bottom:1.15em;
+  font-size:.94em;
 }
 .note h2{
-  font-size:.98em;
+  font-size:1.1em;
   font-weight:700;
-  letter-spacing:.05em;
+  letter-spacing:.06em;
   color:var(--brand);
-  margin:0 0 .58em;
+  margin:0 0 .7em;
   padding-bottom:.38em;
   border-bottom:1px solid var(--border);
 }
-.note p{margin:.42em 0;line-height:1.68;color:#33414e}
+.note p{margin:.56em 0;line-height:1.72;color:#33414e}
 .note p:last-child{margin-bottom:0}
 .note b{color:#9a2f3e}
-.labels{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:.6em;row-gap:.44em;font-size:.94em}
-.labels .tag{margin:.12em 0 0;width:max-content}
+.labels{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:.78em;row-gap:.62em;font-size:.94em}
+.labels .tag{margin:.14em 0 0;width:max-content}
 .star{font-family:"Segoe UI Symbol","Arial",sans-serif;letter-spacing:.05em;white-space:nowrap;color:var(--amber)}
 .hint{
-  grid-column:1 / -1;
   display:flex;
   align-items:center;
-  justify-content:center;
   gap:8px;
   color:var(--ink-muted);
-  font-size:.84em;
-  padding:.35em 0 0;
+  font-size:.86em;
+  padding:.2em 0 0;
 }
-.hint .ic{color:var(--brand-accent);width:16px;height:16px}
+.hint .ic{color:var(--brand-accent);width:17px;height:17px}
 
-/* 2-Column 14-Chapter Grid Index */
-.toc{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:.68em .9em;
-}
+/* Original 14-Row Left TOC List */
+.toc{display:grid;gap:.86em}
 .entry{
   display:flex;
   align-items:center;
-  gap:.78em;
-  padding:.68em .95em;
-  background:#fff;
+  gap:.85em;
+  padding:0 1em 0 .88em;
+  height:3.5em;
+  background:linear-gradient(100deg,var(--mist),color-mix(in srgb,var(--tone) 4%,#fff));
   border:1px solid var(--border);
-  border-top:3px solid var(--tone);
-  border-radius:7px;
+  border-left:.34em solid var(--tone);
+  border-radius:.55em;
   transition:transform .16s,border-color .16s,box-shadow .16s;
 }
 .entry:hover{
-  transform:translateY(-2px);
+  transform:translateX(4px);
   border-color:var(--tone);
-  box-shadow:0 6px 16px color-mix(in srgb,var(--tone) 12%,transparent);
+  box-shadow:0 4px 12px color-mix(in srgb,var(--tone) 12%,transparent);
 }
 .entry strong{
-  font:700 1.25em/1 Georgia,"Times New Roman",serif;
+  font:700 1.45em/1 Georgia,"Times New Roman",serif;
   color:var(--tone);
-  min-width:1.6em;
-  letter-spacing:.01em;
+  letter-spacing:.02em;
 }
-.entry .subject{color:var(--ink-main);font-weight:650;line-height:1.35;font-size:.93em}
+.entry .subject{color:var(--ink-main);font-weight:650;line-height:1.32;font-size:.98em}
 .entry small{
   margin-left:auto;
   white-space:nowrap;
-  background:var(--mist);
-  color:var(--ink);
-  border:1px solid var(--line);
-  font-size:.72em;
-  font-weight:600;
-  line-height:1.6;
-  padding:.05em .7em;
+  background:var(--tone);
+  color:#fff;
+  font-size:.73em;
+  font-weight:650;
+  line-height:1.7;
+  padding:0 .88em;
   border-radius:999px;
 }
-.entry .pg{color:var(--ink-soft);font:600 .8em Georgia,serif;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}
+.entry .pg{color:var(--ink-soft);font:600 .86em Georgia,serif;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}
 
 /* Chapter Header: Editorial Masthead (no bubble gradients) */
 .ribbon{
@@ -451,8 +439,9 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
 @media screen and (max-width:930px){
   .searchBtn{min-width:0}.searchBtn kbd{display:none}
   .bar{gap:6px}.bar .ctrl{padding:0 9px}
-  .explain{grid-template-columns:1fr 1fr}
-  .explain .note:last-of-type{grid-column:span 2}
+  .overview{grid-template-columns:1.5fr 1fr;gap:1.3em}
+  .toc{gap:.78em}
+  .entry{height:3.7em;font-size:.95em}
   .sheet{width:calc(100% - 68px);margin-left:54px;padding:1.45em 1.25em .95em}
   .rail{left:7px;padding:4px 3px}
   .rail a{width:26px;font-size:10.5px}
@@ -468,9 +457,13 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
   .searchBtn{border:none;background:none}
   .printBtn{background:transparent;color:var(--brand)}
   .sheet{width:calc(100% - 24px);margin:14px auto 0;font-size:15.5px;padding:1.3em}
-  .toc{grid-template-columns:1fr}
-  .explain{grid-template-columns:1fr}
-  .explain .note:last-of-type{grid-column:auto}
+  .overview{display:flex;flex-direction:column;gap:1.3em}
+  .toc,.explain{width:100%}
+  .entry{font-size:1em;height:3.3em}
+  .toc{gap:.62em}
+  .explain{display:grid;grid-template-columns:1fr 1fr;gap:.9em}
+  .explain .note{margin-bottom:0}
+  .explain .note:last-of-type{grid-column:span 2}
   .columns{display:flex;flex-direction:column}
   .ribbon h2{font-size:1.22em}
   .footer b,.hint{display:none}
@@ -525,13 +518,14 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
   .palette i{flex:1;background:var(--tone);border-radius:2px}
   .cover svg{width:100%;height:auto}
   .cover .signature{color:#172533;font-size:11.5pt;display:flex;justify-content:space-between;border-top:1px solid #d5cfc3;padding-top:.8em}
-  .intro{font-size:12.6px}
-  .intro .heading{margin-bottom:1.1em}
-  .overview-editorial{flex:1;gap:1em}
-  .explain{gap:.65em}
-  .note{padding:.75em .9em}
-  .toc{flex:1;grid-template-rows:repeat(7,1fr);gap:.65em .8em}
-  .entry{padding:.55em .85em}
+  .intro{font-size:13.1px}
+  .intro .heading{margin-bottom:1.8em}
+  .overview{flex:1;gap:1.8em}
+  .toc{height:100%;grid-template-rows:repeat(14,1fr);gap:0}
+  .entry{align-self:center;height:3.65em;padding-right:.73em;gap:.61em}
+  .entry .subject{font-size:.96em}
+  .note{font-size:1em;padding:1.05em 1.15em}
+  .explain{padding-top:.4em}
   .flag{display:grid;width:6.8mm;border-radius:1.4mm 0 0 1.4mm;height:13.5mm;position:absolute;right:0;top:calc(15mm + var(--offset) * 18.7mm);box-shadow:none;background:var(--tone);color:#fff;font:700 9.5pt Georgia,serif}
   .intro .flag{height:16mm}
   .columns{flex:1 1 auto;gap:.88em;min-height:0;margin-top:.7em}
@@ -585,18 +579,7 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
 <section class="sheet cover" aria-label="打印封面"><div class="cap">物理互动演示实验室　 /　 高中物理</div><div><h1>高中物理<br>二级结论速查卡</h1><p class="sub">原始规律　·　适用条件　·　易错辨析</p></div><svg viewBox="0 0 660 335" aria-hidden="true"><path d="M10 305H650M44 25V325" stroke="#a6bcd6" stroke-width="1.4"/><path d="M44 305 Q303 158 562 305" stroke="#1e4d6b" stroke-width="2.5" fill="none"/><circle cx="303" cy="231.5" r="5" fill="#1e4d6b"/><path d="M44 305 Q288 97 532 305" stroke="#1b6b63" stroke-width="2.5" fill="none"/><circle cx="288" cy="201" r="5" fill="#1b6b63"/><path d="M44 305 Q273 36 502 305" stroke="#a84a28" stroke-width="2.5" fill="none"/><circle cx="273" cy="170.5" r="5" fill="#a84a28"/><path d="M44 305 Q258 -25 472 305" stroke="#963242" stroke-width="2.5" fill="none"/><circle cx="258" cy="140" r="5" fill="#963242"/><path d="M44 305 Q243 -86 442 305" stroke="#4c4685" stroke-width="2.5" fill="none"/><circle cx="243" cy="109.5" r="5" fill="#4c4685"/><path d="M44 305 Q228 -147 412 305" stroke="#78426f" stroke-width="2.5" fill="none"/><circle cx="228" cy="79" r="5" fill="#78426f"/><path d="M44 305 Q213 -208 382 305" stroke="#2f4878" stroke-width="2.5" fill="none"/><circle cx="213" cy="48.5" r="5" fill="#2f4878"/></svg><div class="signature"><span>必修 第一至三册　 /　 选择性必修 第一至三册</span><b>14 个专题　154 张卡片</b></div><div class="palette"><i style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0"></i><i style="--tone:#1b6b63;--end:#3a998e;--offset:1"></i><i style="--tone:#a84a28;--end:#d47850;--offset:2"></i><i style="--tone:#963242;--end:#c45c6c;--offset:3"></i><i style="--tone:#4c4685;--end:#766fb0;--offset:4"></i><i style="--tone:#78426f;--end:#a66c9c;--offset:5"></i><i style="--tone:#2f4878;--end:#5572ab;--offset:6"></i><i style="--tone:#2d6a4f;--end:#529475;--offset:7"></i><i style="--tone:#a86420;--end:#d49048;--offset:8"></i><i style="--tone:#1e6478;--end:#4591a6;--offset:9"></i><i style="--tone:#59417d;--end:#8469ab;--offset:10"></i><i style="--tone:#9c3850;--end:#c9627a;--offset:11"></i><i style="--tone:#3d6b47;--end:#64966e;--offset:12"></i><i style="--tone:#2c4154;--end:#516d85;--offset:13"></i></div></section>
 <section class="sheet intro" id="toc">
 <header class="heading"><h1>目录与使用说明</h1><p>高中物理二级结论速查卡　·　每章一页　·　共 14 章</p></header>
-<div class="overview overview-editorial">
-<aside class="explain">
-<div class="note"><h2>怎么用</h2>
-<p>① 按目录或彩色页签查找章节。<span class="onscreen">点击卡片标题可放大阅读。</span>按页码选择，每章可单独打印在一张 A4 纸上。</p>
-<p>② 选择题、填空题可用推论速算。<b>计算题先写出原始规律</b>，再用二级结论检验结果。</p>
-<p>③ 先核对“适用”条件。条件改变时，回到受力图、运动图像或守恒关系重新判断。</p></div>
-<div class="note"><h2>标记说明</h2><div class="labels">
-<span class="star">★★★</span><span>重点掌握，能独立推导</span><span class="star">★★</span><span>熟练运用，提高解题速度</span><span class="star">★</span><span>理解概念，辨清差异</span>
-<span class="tag ">原始规律</span><span>本章的基本关系式</span><span class="tag ok">适用</span><span>结论成立的条件</span><span class="tag risk">易错</span><span>容易遗漏的限制与例外</span><span class="tag tip">妙用</span><span>快速判断和计算的方法</span></div></div>
-<div class="note"><h2>考前三遍法</h2><p><strong>第一遍</strong>　逐卡过一遍，圈出不能复述的结论。</p><p><strong>第二遍</strong>　遮住公式，根据图示与条件重新推导。</p><p><strong>第三遍</strong>　回看第 14 章和红色“易错”提示，逐项排除混淆。</p></div>
-<p class="hint"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg> 按 / 搜索结论，按 ← 或 → 切换章节</p>
-</aside>
+<div class="overview">
 <nav class="toc" aria-label="目录"><a class="entry" style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0" href="#c01"><strong>01</strong><span class="subject">直线运动 · 相互作用 · 牛顿运动定律</span><small>必修一</small><span class="pg">03</span></a>
 <a class="entry" style="--tone:#1b6b63;--end:#3a998e;--offset:1" href="#c02"><strong>02</strong><span class="subject">曲线运动 · 万有引力 · 机械能</span><small>必修二</small><span class="pg">04</span></a>
 <a class="entry" style="--tone:#a84a28;--end:#d47850;--offset:2" href="#c03"><strong>03</strong><span class="subject">静电场 · 恒定电流</span><small>必修三</small><span class="pg">05</span></a>
@@ -611,6 +594,17 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
 <a class="entry" style="--tone:#9c3850;--end:#c9627a;--offset:11" href="#c12"><strong>12</strong><span class="subject">原子结构 · 玻尔模型</span><small>选必三</small><span class="pg">14</span></a>
 <a class="entry" style="--tone:#3d6b47;--end:#64966e;--offset:12" href="#c13"><strong>13</strong><span class="subject">原子核</span><small>选必三</small><span class="pg">15</span></a>
 <a class="entry" style="--tone:#2c4154;--end:#516d85;--offset:13" href="#c14"><strong>14</strong><span class="subject">易混概念辨析</span><small>考前必看</small><span class="pg">16</span></a></nav>
+<aside class="explain">
+<div class="note"><h2>怎么用</h2>
+<p>① 按目录或彩色页签查找章节。<span class="onscreen">点击卡片标题可放大阅读。</span>按页码选择，每章可单独打印在一张 A4 纸上。</p>
+<p>② 选择题、填空题可用推论速算。<b>计算题先写出原始规律</b>，再用二级结论检验结果。</p>
+<p>③ 先核对“适用”条件。条件改变时，回到受力图、运动图像或守恒关系重新判断。</p></div>
+<div class="note"><h2>标记说明</h2><div class="labels">
+<span class="star">★★★</span><span>重点掌握，能独立推导</span><span class="star">★★</span><span>熟练运用，提高解题速度</span><span class="star">★</span><span>理解概念，辨清差异</span>
+<span class="tag ">原始规律</span><span>本章的基本关系式</span><span class="tag ok">适用</span><span>结论成立的条件</span><span class="tag risk">易错</span><span>容易遗漏的限制与例外</span><span class="tag tip">妙用</span><span>快速判断和计算的方法</span></div></div>
+<div class="note"><h2>考前三遍法</h2><p><strong>第一遍</strong>　逐卡过一遍，圈出不能复述的结论。</p><p><strong>第二遍</strong>　遮住公式，根据图示与条件重新推导。</p><p><strong>第三遍</strong>　回看第 14 章和红色“易错”提示，逐项排除混淆。</p></div>
+<p class="hint"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg> 按 / 搜索结论，按 ← 或 → 切换章节</p>
+</aside>
 </div><a class="flag" style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0" href="#c01">01</a><a class="flag" style="--tone:#1b6b63;--end:#3a998e;--offset:1" href="#c02">02</a><a class="flag" style="--tone:#a84a28;--end:#d47850;--offset:2" href="#c03">03</a><a class="flag" style="--tone:#963242;--end:#c45c6c;--offset:3" href="#c04">04</a><a class="flag" style="--tone:#4c4685;--end:#766fb0;--offset:4" href="#c05">05</a><a class="flag" style="--tone:#78426f;--end:#a66c9c;--offset:5" href="#c06">06</a><a class="flag" style="--tone:#2f4878;--end:#5572ab;--offset:6" href="#c07">07</a><a class="flag" style="--tone:#2d6a4f;--end:#529475;--offset:7" href="#c08">08</a><a class="flag" style="--tone:#a86420;--end:#d49048;--offset:8" href="#c09">09</a><a class="flag" style="--tone:#1e6478;--end:#4591a6;--offset:9" href="#c10">10</a><a class="flag" style="--tone:#59417d;--end:#8469ab;--offset:10" href="#c11">11</a><a class="flag" style="--tone:#9c3850;--end:#c9627a;--offset:11" href="#c12">12</a><a class="flag" style="--tone:#3d6b47;--end:#64966e;--offset:12" href="#c13">13</a><a class="flag" style="--tone:#2c4154;--end:#516d85;--offset:13" href="#c14">14</a>
 <footer class="footer"><span>高中物理二级结论速查卡</span><b>物理互动演示实验室</b><span>02</span></footer>
 </section>
