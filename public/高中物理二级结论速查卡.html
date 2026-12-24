@@ -3,71 +3,589 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2448af">
+<meta name="theme-color" content="#132a3e">
 <meta name="description" content="高中物理二级结论速查卡。14 个专题，含公式、图示、适用条件与易混概念辨析，支持离线检索和 A4 打印。">
 <title>高中物理二级结论速查卡 · 物理互动演示实验室</title>
 <style>
-*{box-sizing:border-box}html{scroll-padding-top:80px;color:#1c2e43;background:#e9edf3;font:16px/1.58 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-text-size-adjust:100%;--blue:#214b99;--paper:1000px;--tone:#2448af;--end:#5176cd}
-body,h1,h2,h3,p,figure{margin:0}html,body{min-width:0}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}button:disabled{opacity:.35;cursor:default}button,a,input{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #699aff;outline-offset:3px}button:hover:not(:disabled){color:#174dab}button svg,.ic{width:20px;height:20px;flex:none;vertical-align:middle;display:inline-block}::selection{background:#bed7f7}
-@media screen and (max-height:540px){.rail{max-height:calc(100dvh - 82px);overflow:auto;scrollbar-width:none}}.top{border-bottom:1px solid #d3dce6;background:#fffffffa;position:sticky;top:0;z-index:20;box-shadow:0 3px 16px #263b5910}.bar{display:flex;align-items:center;gap:12px;height:62px;max-width:1220px;padding:0 24px;margin:auto}.brand{display:flex;align-items:center;font-size:17px;font-weight:720;letter-spacing:.03em;white-space:nowrap;gap:10px}.brand svg{width:34px;height:34px}.spacer{flex:1}.ctrl,.pages{display:flex;align-items:center;gap:.42em;font-size:14px;font-weight:600;height:36px;border-radius:7px}.ctrl{padding:0 11px;white-space:nowrap}.ctrl:hover,.pages button:hover:not(:disabled){background:#edf3fd;color:var(--blue)}.pages{border:1px solid #dbe2ed;color:#495d75;font-variant-numeric:tabular-nums;gap:1px}.pages button{height:100%;width:31px;display:grid;place-items:center;border-radius:6px}.pages span{min-width:64px;text-align:center;font-size:13px}.searchBtn{min-width:178px;justify-content:flex-start;background:#f3f6fa;color:#536782;border:1px solid #e0e6ee;font-weight:400}.searchBtn kbd{margin-left:auto;border:1px solid #d2dce8;border-radius:4px;font:12px/18px inherit;padding:0 5px;background:white}.printBtn{background:#204b97;color:white}.printBtn:hover:not(:disabled){background:#133d86;color:white}
-.sheet{width:min(var(--paper),calc(100% - 120px));margin:24px auto 0;background:#fffefa;position:relative;box-shadow:0 4px 21px #1f375018,0 0 0 1px #233d5e10;padding:2.2em 2.45em 1.2em;border-radius:4px;scroll-margin-top:2px}.sheet:last-child{margin-bottom:50px}.tone,.sheet,.entry,.focusCard{--ink:color-mix(in srgb,var(--tone) 72%,#112337);--mist:color-mix(in srgb,var(--tone) 8%,#fff);--line:color-mix(in srgb,var(--tone) 19%,#e0e4ea)}.cover{display:none}
-.rail{position:fixed;z-index:9;left:calc(50% + min(var(--paper)/2,50% - 60px));top:calc(50% + 30px);transform:translateY(-50%);display:grid;gap:3px}.rail a,.flag{display:grid;place-items:center;border-radius:0 7px 7px 0;color:white;background:var(--tone);width:35px;height:clamp(24px,5.1vh,46px);font:700 14px/1.2 Georgia,serif;box-shadow:0 2px 3px #17315410;transition:width .15s}.rail a:hover,.rail a[aria-current]{width:46px;box-shadow:inset 0 0 0 2px #fff,0 2px 7px #0c182b30}.flag{display:none}.intro{padding-bottom:1.25em}.heading{display:flex;flex-direction:column;gap:.36em;margin-bottom:1.25em}.heading h1{font:bold 2.45em/1.2 "STSong","SimSun","Songti SC",serif;letter-spacing:.085em;color:#1b3046}.heading p{color:#536178;font-size:.94em;letter-spacing:.14em}.overview{display:grid;grid-template-columns:1.55fr 1fr;gap:2.1em;align-items:start}
-.toc{display:grid;gap:.93em}.entry{display:flex;align-items:center;gap:.85em;padding:0 1em 0 .88em;background:linear-gradient(100deg,var(--mist),color-mix(in srgb,var(--tone) 5%,white));border-left:.35em solid var(--tone);height:3.55em;border-radius:.58em;transition:transform .18s,box-shadow .18s}.entry:hover{transform:translateX(4px);box-shadow:0 3px 10px var(--line)}.entry strong{font:700 1.5em Georgia,serif;color:var(--tone);letter-spacing:.025em}.entry .subject{color:#1e2e43;font-weight:650;line-height:1.32;font-size:1em}.entry small{margin-left:auto;white-space:nowrap;background:var(--tone);color:white;font-size:.74em;font-weight:650;line-height:1.7;padding:0 .9em;border-radius:2em}.entry .pg{color:#506076;font:500 .88em Georgia,serif;font-variant-numeric:tabular-nums}.note{border:1px solid #cdd5dc;background:#fdfcf8;border-radius:.8em;padding:1.2em 1.28em;margin-bottom:1.25em;font-size:.97em}.note h2{font-size:1.18em;font-weight:720;letter-spacing:.075em;margin:0 0 .78em;line-height:1.25}.note p{margin:.61em 0;line-height:1.75}.note p:last-child{margin-bottom:0}.note b{color:#a3313b}.labels{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:.83em;row-gap:.7em}.labels .tag{margin:.16em 0 0;width:max-content}.star{font-family:"Segoe UI Symbol","Arial",sans-serif;letter-spacing:.06em;white-space:nowrap;color:#b66219}.hint{display:flex;align-items:center;gap:8px;color:#53677b;font-size:.87em}.hint .ic{color:var(--blue)}
-.ribbon{display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:.86em 1.24em;gap:1.1em;border-radius:.75em;color:white;background:linear-gradient(108deg,var(--ink),var(--tone) 55%,var(--end))}.ribbon:after,.ribbon:before{content:'';position:absolute;border-radius:50%;background:#ffffff0d;width:13em;height:13em;right:4%;top:19%;z-index:-1}.ribbon:before{right:-1%;top:-6em}.chNo{font:600 2.85em/1 Georgia,serif;letter-spacing:.015em;color:#fffcf3}.ribbon h2{font-size:1.53em;letter-spacing:.045em;line-height:1.38}.ribbon p{font-size:.81em;letter-spacing:.065em;color:#ffffffed;margin-top:.14em}.vol{background:#fffef5eb;color:var(--ink);font-size:.84em;font-weight:700;border-radius:3em;padding:.32em .94em;margin-left:auto;white-space:nowrap}
-.laws{display:flex;align-items:center;flex-wrap:wrap;gap:.45em 1.4em;border:1px solid #edd5aa;background:#fff8e5;padding:.44em .75em;font-size:.92em;border-radius:.48em;margin-top:.69em;color:#3e3128}.laws .tag{margin:0}.tag{font:700 .8em/1.52 "Microsoft YaHei",sans-serif;letter-spacing:.035em;color:white;display:inline-block;white-space:nowrap;background:#aa571f;border-radius:.34em;padding:.03em .57em;vertical-align:.07em;margin-right:.55em}.ok{background:#147357}.risk{background:#b92f46}.tip{background:#2a57ad}
-.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.94em;margin-top:.8em}.col{display:flex;flex-direction:column;gap:.82em;min-width:0}.card{border:1px solid var(--line);border-radius:.67em;background:#fff;flex:1 0 auto;display:flex;flex-direction:column;min-width:0;scroll-margin-top:1em;transition:box-shadow .2s}.card.selected{box-shadow:0 0 0 3px var(--tone),0 4px 18px var(--line)}.card h3{font:inherit;margin:0;display:flex;gap:.5em;align-items:center;font-weight:700;line-height:1.45;color:var(--ink);background:linear-gradient(100deg,color-mix(in srgb,var(--tone) 13%,#fff),var(--mist));padding:.34em .62em;border-radius:.6em .6em 0 0}.card h3 .no{display:inline-grid;place-items:center;flex-shrink:0;color:white;background:var(--tone);font:700 .77em/1 Arial,sans-serif;width:1.48em;height:1.48em;border-radius:50%}.card h3 .star{font-size:.82em;margin-left:auto}.card h3 button{text-align:left;line-height:1.35;font-weight:700;cursor:zoom-in;flex:auto}.card h3 button:hover{color:var(--tone);text-decoration:underline;text-underline-offset:3px}.inside{padding:.48em .7em .59em;min-width:0;line-height:1.58;display:flow-root;margin:auto 0;font-size:.952em}.inside>*+*{margin-top:.35em}.inside p{overflow-wrap:anywhere}.inside .warn{color:#943045}.eq{border-left:.22em solid var(--tone);padding:.23em .57em;border-radius:0 .25em .25em 0;background:color-mix(in srgb,var(--tone) 3.6%,white);line-height:1.52;font-size:1.06em;width:auto;display:flow-root;color:#1a2d44}.eq+.eq{margin-top:0}.eq math{margin-block:.1em;math-style:normal}math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.075em;max-width:100%}mtext{font-family:"Microsoft YaHei",sans-serif;font-size:.86em}
-table{border-collapse:collapse;border:1px solid #dce3e9;width:100%;font-size:.952em;color:#21354e;line-height:1.48}td,th{border:1px solid #dbe1e8;padding:.23em .42em;text-align:left}td:first-child{background:color-mix(in srgb,var(--tone) 4%,white);white-space:nowrap;font-weight:600;color:var(--ink)}th{background:var(--mist);color:var(--ink);font-weight:700}td math,th math{margin-block:.08em}td math{font-size:1.08em;font-weight:400}.pairtable td:first-child{font-size:.96em}.pic{display:block;max-width:100%;height:auto;overflow:visible;margin:.31em auto;text-anchor:middle;font-family:"Cambria Math","Microsoft YaHei",sans-serif;font-weight:400;stroke-linejoin:round;stroke-linecap:round}.side{float:right;width:35%;margin:.4em 0 .23em .5em}.side+.eq,.side+p,.side+table{margin-top:0}.side~table{width:auto;min-width:59%;max-width:100%}.wide{width:85%}.wide[data-art=levels]{width:90%}.wide[data-art=ratio]{width:93%}.side~.eq{padding-right:.18em}.card:has(.side) table{font-size:.925em}.footer{font-size:.79em;color:#5f6d80;display:flex;align-items:center;justify-content:space-between;gap:.6em;padding-top:.6em;border-top:1px solid #dce3e9;margin-top:1.35em}.footer b{color:var(--ink);font-weight:600}.footer a{padding:.2em .25em;color:var(--tone)}.footer a:hover{text-decoration:underline}.footer span:last-child{font:700 1.14em Georgia,serif}.compare .inside{padding:.48em .62em}.compare .col{gap:.62em}.compare .card h3{padding-block:.27em}.compare .card h3 .no{font-size:.76em}.compare .inside td:first-child{white-space:normal;width:21%}.compare .side~table{min-width:0;width:61%}
-dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0 18px 90px #1223384a;border-radius:16px;background:white;color:#203453}dialog::backdrop{background:#152b4957;backdrop-filter:blur(3px)}dialog .row{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #e2e8f2}.close{margin-left:auto;padding:6px;display:grid;place-items:center}.row input{flex:1;min-width:0;border:none;font-size:17px;outline:none}.row input:focus-visible{outline:0}.matches h2{font-size:14px;font-weight:600;color:#617895;padding:12px 20px 6px}.results{max-height:55dvh;overflow:auto;padding:5px 12px 14px}.results a{display:flex;align-items:center;gap:13px;padding:11px 10px;border-radius:8px}.results a:hover,.results a:focus-visible{background:#f0f4fa;outline:none}.results small{display:block;color:#64738a;font-size:12px}.results em{background:var(--tone);color:white;border-radius:6px;font:700 16px/35px Georgia;width:35px;text-align:center;flex:none}.focusCard{width:min(780px,95vw);padding:1em;font-size:clamp(17px,2vw,24px)}.focusCard .row{font-size:15px;color:#516783;border:none;padding:0 0 10px}.focusCard .inside{padding:1em;line-height:1.8}.focusCard .nextrow{display:flex;justify-content:space-between;margin-top:15px;font-size:15px}.focusCard .ctrl{background:#edf3fd}.focusCard .card h3{font-size:1.04em}
-@media screen and (max-width:1100px){.sheet{padding:2em 1.7em 1.1em;width:calc(100% - 96px);font-size:clamp(14px,1.47vw,16px)}.rail{left:calc(100% - 48px)}.overview{gap:1.3em}.entry{gap:.62em}.searchBtn{min-width:140px}.bar{padding:0 15px;gap:9px}.ribbon h2{font-size:1.42em}.bar .pages span{min-width:50px}.side{width:32%}}
-@media screen and (max-width:930px){.searchBtn{min-width:0}.searchBtn kbd{display:none}.bar{gap:6px}.bar .ctrl{padding:0 8px}.brand{font-size:16px}.top .brand svg{width:28px}.sheet{width:calc(100% - 66px);margin-left:17px}.toc{gap:.8em}.entry{height:3.8em;font-size:.95em}.rail{left:calc(100% - 49px)}.intro .note{padding:1em}.ribbon{padding:.84em 1em}.ribbon p{font-size:.78em}.vol{font-size:.78em}.columns{gap:.7em}.sheet{padding:1.47em 1.25em .97em}.col{gap:.7em}.inside{padding:.52em .6em}.side{width:33%}.heading h1{font-size:2.1em}.overview{grid-template-columns:1.5fr 1fr}}
-@media screen and (max-width:780px){html{scroll-padding-top:65px}.bar{height:54px;padding:0 12px;gap:5px}.brand{font-size:15px;gap:7px}.searchBtn span,.printBtn span,.bar .pages,.rail,.pg{display:none}.bar .ctrl{height:34px;padding:0 7px}.bar .ctrl svg{width:18px}.searchBtn{border:none;background:none}.printBtn{background:transparent;color:#25446a}.sheet{width:calc(100% - 24px);margin:14px auto 0;font-size:16px;padding:1.35em}.overview{display:flex;flex-direction:column;gap:1.4em}.toc,.explain{width:100%}.entry{font-size:1em;height:3.3em}.toc{gap:.62em}.columns{display:flex;flex-direction:column}.ribbon h2{font-size:1.25em}.ribbon p{font-size:.8em}.footer b{display:none}.hint{display:none}.laws{gap:.5em 1em}.wide{max-width:420px}.side{max-width:190px}.intro .note{margin-bottom:.8em}.explain{display:grid;grid-template-columns:1fr 1fr;gap:1em}.explain .note:last-of-type{grid-column:span 2}.footer{font-size:.77em}}
-@media screen and (max-width:560px){.sheet{width:100%;padding:1em .8em;border-radius:0;font-size:15px}.intro{margin-top:0;padding-top:1.6em}.brand svg{display:none}.brand{font-size:14px}.bar{gap:2px;padding:0 8px}.bar .ctrl{padding:0 6px}.bar .ctrl svg{width:18px}.bar .ctrl:first-of-type{font-size:13px}.entry{min-height:3.6em;height:auto;gap:.65em;padding:.65em .7em}.entry .subject{font-size:.96em}.entry strong{font-size:1.27em}.entry small{font-size:.695em;padding:0 .6em}.heading p{letter-spacing:.04em;font-size:.83em}.heading h1{font-size:1.86em}.ribbon{display:grid;grid-template-columns:auto 1fr;gap:.28em .7em;padding:.88em .8em}.chNo{font-size:2em;grid-row:1/3}.ribbon p{display:none}.vol{margin-left:0;background:none;color:white;opacity:.9;padding:0;font-size:.79em;font-weight:500}.ribbon h2{font-size:1.13em}.explain{display:block}.laws{font-size:.88em}.wide{width:95%}.side{width:35%}.card h3{font-size:1em}.inside,.focusCard .inside{padding:.56em .62em}.focusCard{padding:.62em;font-size:16px}.focusCard .row{font-size:13px}.printBtn{display:none}.compare .inside td:first-child{width:auto;min-width:4.6em}.compare .side~table{width:100%}.compare .side{float:none;width:47%;margin:.18em auto}.footer{font-size:12px}.inside td,.inside th{white-space:normal;overflow-wrap:anywhere}.bar .ctrl span{white-space:nowrap}.results a b{font-size:15px}}
-@media screen and (max-width:380px){.sheet{font-size:14px}.bar .brand{font-size:13px}.entry small{font-size:10px}.card .eq{font-size:1em}.card:has(.side) .side~table{width:100%}.side{width:32%}.bar .ctrl svg{width:17px}.card h3 .star{font-size:.7em}.focusCard{font-size:14px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@page{size:A4 portrait;margin:0}
-@media print{
- *{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none!important;transition:none!important}
- html,body{background:white!important;margin:0!important;padding:0!important;font-size:12px}
- .top,.rail,dialog,.footer a,.hint,.onscreen{display:none!important}
- .sheet{background:white;display:flex;flex-direction:column;width:210mm;height:296.5mm;break-after:page;break-inside:avoid;margin:0;padding:8.5mm 10mm 6.6mm 9.5mm;border-radius:0;font-size:12.5px}
- .sheet:last-child{margin:0;break-after:auto}
- .cover{padding:19mm 16mm 11mm;background:#f7faff;justify-content:space-between;position:relative;overflow:hidden}
- .cover h1{font:700 44pt/1.34 "STSong","SimSun",serif;color:#15346a;letter-spacing:.08em}.cover .cap{letter-spacing:.23em;color:#2b5283;font-weight:600;font-size:13pt;padding-block:.9em;border-top:1mm solid #214b99}
- .cover .sub{margin-top:2em;font-size:15pt;letter-spacing:.14em;color:#42618e}.cover .palette{display:flex;height:9mm;gap:3px}.palette i{flex:1;background:var(--tone);border-radius:3px}
- .cover svg{width:100%;height:auto}.cover .signature{color:#254373;font-size:12pt;display:flex;justify-content:space-between}
- .intro{font-size:13.25px}.intro .heading{margin-bottom:2.1em}.overview{flex:1}.toc{height:100%;grid-template-rows:repeat(14,1fr);gap:0}.entry{align-self:center;height:3.68em;padding-right:.73em;gap:.61em}.entry .subject{font-size:.96em}.note{font-size:1em}.explain{padding-top:.56em}.flag{display:grid;width:7mm;border-radius:1.6mm 0 0 1.6mm;height:14mm;position:absolute;right:0;top:calc(15mm + var(--offset) * 18.7mm);box-shadow:none;font:700 10pt Georgia,serif}.intro .flag{height:16.5mm}
- .columns{flex:1 1 auto;gap:.93em;min-height:0}.col{gap:.74em}.card{flex:1 0 auto;break-inside:avoid}.inside{line-height:1.5;font-size:1em;padding:.44em .67em}.inside>*+*{margin-top:.34em}.inside table{font-size:.96em;line-height:1.42}.inside td,.inside th{padding:.2em .4em}.inside .eq{padding:.16em .51em}.ribbon{padding:.74em 1em}.ribbon h2{font-size:1.48em}.ribbon p{font-size:.82em}.laws{font-size:.92em;gap:.35em 1em}.footer{font-size:9px;margin-top:1.2em;flex:none}.card h3{font-size:1.04em;padding:.29em .55em}.card h3 button{color:inherit!important;text-decoration:none!important}.compare{font-size:11.6px}.compare .inside{padding:.36em .51em}.compare .col{gap:.5em}.compare .card h3{padding-block:.22em}.compare .inside td{padding:.16em .3em}.chapter:not(.compare){font-size:12px}#c01,#c02{font-size:11px}#c03{font-size:11.4px}#c05,#c07,#c08,#c09,#c10{font-size:11.75px}.chapter .inside{line-height:1.41}.chapter .col{gap:.61em}.chapter .eq math{margin-block:0}.chapter .inside>*+*{margin-top:.25em}.chapter .inside .eq+.eq{margin-top:0}#c01 .inside,#c02 .inside{padding-block:.33em}#c02 .eq{padding-block:.1em}#c02 .inside td,#c02 .inside th{padding-block:.14em}#c02 .inside{line-height:1.38}#c01 .col,#c02 .col{gap:.5em}.card .pic{max-height:11em}.side{width:34%}
+/* Editorial Lab Handbook Theme · 物理互动演示实验室原创视觉系统 */
+*{box-sizing:border-box}
+:root{
+  --bg:#f2f0eb;
+  --paper-bg:#fdfcf9;
+  --card-bg:#ffffff;
+  --ink-main:#172533;
+  --ink-muted:#546270;
+  --ink-soft:#73808c;
+  --border:#e2ddd3;
+  --border-strong:#cdc6b8;
+  --brand:#132a3e;
+  --brand-accent:#1e4d6b;
+  --amber:#b86e1f;
+  --amber-bg:#faf2e6;
+  --paper:1040px;
+  --tone:#1e4d6b;
+  --end:#3b7ea1;
+  --radius-sheet:10px;
+  --radius-card:8px;
+}
+html{
+  scroll-padding-top:82px;
+  color:var(--ink-main);
+  background:var(--bg);
+  background-image:radial-gradient(#d8d2c7 0.7px,transparent 0.7px);
+  background-size:20px 20px;
+  font:16px/1.6 "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+body,h1,h2,h3,p,figure{margin:0}
+html,body{min-width:0}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+button:disabled{opacity:.35;cursor:default}
+button,a,input{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2.5px solid #3b7ea1;outline-offset:2px}
+button:hover:not(:disabled){color:var(--brand-accent)}
+button svg,.ic{width:19px;height:19px;flex:none;vertical-align:middle;display:inline-block}
+::selection{background:#cfe0ea;color:#0f2030}
+
+@media screen and (max-height:540px){.rail{max-height:calc(100dvh - 82px);overflow:auto;scrollbar-width:none}}
+
+/* Top Bar: Frosted Paper Header */
+.top{
+  border-bottom:1px solid var(--border);
+  background:rgba(253,252,249,.88);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.bar{display:flex;align-items:center;gap:12px;height:60px;max-width:1280px;padding:0 24px;margin:auto}
+.brand{display:flex;align-items:center;font-size:16px;font-weight:700;letter-spacing:.03em;white-space:nowrap;gap:10px;color:var(--brand)}
+.brand svg{width:32px;height:32px}
+.spacer{flex:1}
+.ctrl,.pages{display:flex;align-items:center;gap:.42em;font-size:13.5px;font-weight:600;height:35px;border-radius:999px}
+.ctrl{padding:0 13px;white-space:nowrap;color:var(--ink-main);transition:background .15s,color .15s}
+.ctrl:hover,.pages button:hover:not(:disabled){background:#ebe7de;color:var(--brand)}
+.pages{border:1px solid var(--border-strong);background:#fff;color:var(--ink-muted);font-variant-numeric:tabular-nums;gap:1px;padding:0 2px}
+.pages button{height:100%;width:29px;display:grid;place-items:center;border-radius:999px}
+.pages span{min-width:66px;text-align:center;font-size:12.5px}
+.searchBtn{min-width:186px;justify-content:flex-start;background:#fff;color:var(--ink-muted);border:1px solid var(--border-strong);font-weight:400}
+.searchBtn:hover{background:#f7f5f0;border-color:#b8b0a0}
+.searchBtn kbd{margin-left:auto;border:1px solid var(--border);border-radius:4px;font:11.5px/17px inherit;padding:0 5px;background:#f4f1ea;color:var(--ink-soft)}
+.printBtn{background:var(--brand);color:#fdfcf9;padding:0 16px}
+.printBtn:hover:not(:disabled){background:#1f4360;color:#fff}
+
+/* Sheet Paper */
+.sheet{
+  width:min(var(--paper),calc(100% - 136px));
+  margin:26px auto 0;
+  background:var(--paper-bg);
+  position:relative;
+  box-shadow:0 1px 2px rgba(20,35,50,.05),0 10px 30px rgba(20,35,50,.06);
+  border:1px solid var(--border);
+  padding:2.1em 2.35em 1.25em;
+  border-radius:var(--radius-sheet);
+  scroll-margin-top:8px;
+}
+.sheet:last-child{margin-bottom:56px}
+.tone,.sheet,.entry,.focusCard{
+  --ink:color-mix(in srgb,var(--tone) 78%,#0e1e2d);
+  --mist:color-mix(in srgb,var(--tone) 7%,#fdfcf9);
+  --line:color-mix(in srgb,var(--tone) 22%,#e2ddd3);
+}
+.cover{display:none}
+
+/* Left Floating Index Rail (Distinct from original right protruding tabs) */
+.rail{
+  position:fixed;
+  z-index:9;
+  left:max(10px,calc(50% - var(--paper)/2 - 54px));
+  top:calc(50% + 28px);
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:6px 5px;
+  background:rgba(253,252,249,.86);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--border);
+  border-radius:999px;
+  box-shadow:0 6px 20px rgba(20,35,50,.06);
+}
+.rail a,.flag{
+  display:grid;
+  place-items:center;
+  border-radius:999px;
+  color:var(--ink-muted);
+  background:transparent;
+  width:30px;
+  height:clamp(22px,3.6vh,30px);
+  font:700 11.5px/1 Georgia,"Times New Roman",serif;
+  transition:background .15s,color .15s,transform .15s;
+}
+.rail a:hover{
+  background:color-mix(in srgb,var(--tone) 14%,transparent);
+  color:var(--tone);
+  transform:scale(1.06);
+}
+.rail a[aria-current]{
+  background:var(--tone);
+  color:#fff;
+  box-shadow:0 2px 6px color-mix(in srgb,var(--tone) 35%,transparent);
+}
+.flag{display:none}
+
+/* Intro / Editorial TOC */
+.intro{padding-bottom:1.4em}
+.heading{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.4em 1.2em;
+  padding-bottom:.95em;
+  margin-bottom:1.3em;
+  border-bottom:2px solid var(--brand);
+}
+.heading h1{
+  font:700 2.15em/1.2 "Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  letter-spacing:.06em;
+  color:var(--brand);
+}
+.heading p{color:var(--ink-muted);font-size:.9em;letter-spacing:.09em}
+
+.overview-editorial{display:flex;flex-direction:column;gap:1.45em}
+.explain{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.9em;
+  align-items:stretch;
+}
+.note{
+  border:1px solid var(--border);
+  background:#f8f6f1;
+  border-radius:8px;
+  padding:1em 1.15em;
+  font-size:.895em;
+  margin:0;
+}
+.note h2{
+  font-size:.98em;
+  font-weight:700;
+  letter-spacing:.05em;
+  color:var(--brand);
+  margin:0 0 .58em;
+  padding-bottom:.38em;
+  border-bottom:1px solid var(--border);
+}
+.note p{margin:.42em 0;line-height:1.68;color:#33414e}
+.note p:last-child{margin-bottom:0}
+.note b{color:#9a2f3e}
+.labels{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:.6em;row-gap:.44em;font-size:.94em}
+.labels .tag{margin:.12em 0 0;width:max-content}
+.star{font-family:"Segoe UI Symbol","Arial",sans-serif;letter-spacing:.05em;white-space:nowrap;color:var(--amber)}
+.hint{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:var(--ink-muted);
+  font-size:.84em;
+  padding:.35em 0 0;
+}
+.hint .ic{color:var(--brand-accent);width:16px;height:16px}
+
+/* 2-Column 14-Chapter Grid Index */
+.toc{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.68em .9em;
+}
+.entry{
+  display:flex;
+  align-items:center;
+  gap:.78em;
+  padding:.68em .95em;
+  background:#fff;
+  border:1px solid var(--border);
+  border-top:3px solid var(--tone);
+  border-radius:7px;
+  transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+.entry:hover{
+  transform:translateY(-2px);
+  border-color:var(--tone);
+  box-shadow:0 6px 16px color-mix(in srgb,var(--tone) 12%,transparent);
+}
+.entry strong{
+  font:700 1.25em/1 Georgia,"Times New Roman",serif;
+  color:var(--tone);
+  min-width:1.6em;
+  letter-spacing:.01em;
+}
+.entry .subject{color:var(--ink-main);font-weight:650;line-height:1.35;font-size:.93em}
+.entry small{
+  margin-left:auto;
+  white-space:nowrap;
+  background:var(--mist);
+  color:var(--ink);
+  border:1px solid var(--line);
+  font-size:.72em;
+  font-weight:600;
+  line-height:1.6;
+  padding:.05em .7em;
+  border-radius:999px;
+}
+.entry .pg{color:var(--ink-soft);font:600 .8em Georgia,serif;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}
+
+/* Chapter Header: Editorial Masthead (no bubble gradients) */
+.ribbon{
+  display:flex;
+  align-items:center;
+  gap:1.05em;
+  padding:.35em 0 .85em;
+  border-top:4px solid var(--tone);
+  border-bottom:1px solid var(--border-strong);
+  padding-top:.85em;
+  color:var(--ink-main);
+  background:transparent;
+  border-radius:0;
+}
+.chNo{
+  font:700 2.65em/.95 Georgia,"Times New Roman",serif;
+  color:var(--tone);
+  letter-spacing:-.02em;
+  padding-right:.42em;
+  border-right:1.5px solid var(--border-strong);
+}
+.ribbon h2{
+  font:700 1.48em/1.28 "Noto Serif SC","Songti SC","STSong","Microsoft YaHei",serif;
+  letter-spacing:.03em;
+  color:var(--ink);
+}
+.ribbon p{font-size:.82em;letter-spacing:.04em;color:var(--ink-muted);margin-top:.2em}
+.vol{
+  background:var(--mist);
+  color:var(--ink);
+  border:1px solid var(--line);
+  font-size:.78em;
+  font-weight:650;
+  border-radius:999px;
+  padding:.26em .88em;
+  margin-left:auto;
+  white-space:nowrap;
 }
 
+/* Fundamental Laws Bar */
+.laws{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.45em 1.35em;
+  border:1px solid var(--border);
+  border-left:3.5px solid var(--tone);
+  background:#f7f5f0;
+  padding:.48em .88em;
+  font-size:.91em;
+  border-radius:0 6px 6px 0;
+  margin-top:.78em;
+  color:var(--ink-main);
+}
+.laws .tag{margin:0;background:var(--brand);color:#fff}
+
+/* Soft Editorial Tags */
+.tag{
+  font:650 .76em/1.5 "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:.03em;
+  color:#7c4711;
+  background:#f7ead6;
+  display:inline-block;
+  white-space:nowrap;
+  border-radius:4px;
+  padding:.05em .52em;
+  vertical-align:.06em;
+  margin-right:.48em;
+}
+.ok{background:#e3f1ec;color:#145a46}
+.risk{background:#fae5e8;color:#9b2638}
+.tip{background:#e5eef6;color:#1c4d73}
+
+/* Two-Column Knowledge Cards */
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95em;margin-top:.85em}
+.col{display:flex;flex-direction:column;gap:.82em;min-width:0}
+.card{
+  border:1px solid var(--border);
+  border-radius:var(--radius-card);
+  background:var(--card-bg);
+  flex:1 0 auto;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  scroll-margin-top:1em;
+  transition:border-color .18s,box-shadow .18s;
+}
+.card:hover{border-color:color-mix(in srgb,var(--tone) 38%,#e2ddd3)}
+.card.selected{box-shadow:0 0 0 2.5px var(--tone),0 6px 20px color-mix(in srgb,var(--tone) 15%,transparent)}
+.card h3{
+  font:inherit;
+  margin:0;
+  display:flex;
+  gap:.52em;
+  align-items:center;
+  font-weight:700;
+  line-height:1.4;
+  color:var(--ink);
+  background:transparent;
+  border-bottom:1px solid var(--border);
+  padding:.42em .72em .38em;
+  border-radius:var(--radius-card) var(--radius-card) 0 0;
+}
+.card h3 .no{
+  display:inline-grid;
+  place-items:center;
+  flex-shrink:0;
+  color:#fff;
+  background:var(--tone);
+  font:700 .73em/1 Georgia,serif;
+  width:1.68em;
+  height:1.58em;
+  border-radius:4px;
+}
+.card h3 .star{font-size:.78em;margin-left:auto}
+.card h3 button{text-align:left;line-height:1.35;font-weight:700;cursor:zoom-in;flex:auto}
+.card h3 button:hover{color:var(--tone);text-decoration:underline;text-underline-offset:3px}
+.inside{padding:.52em .74em .62em;min-width:0;line-height:1.6;display:flow-root;margin:auto 0;font-size:.945em}
+.inside>*+*{margin-top:.38em}
+.inside p{overflow-wrap:anywhere}
+.inside .warn{color:#8c2a3a}
+.eq{
+  border-left:2.5px solid color-mix(in srgb,var(--tone) 65%,#fff);
+  padding:.26em .62em;
+  border-radius:0 5px 5px 0;
+  background:var(--mist);
+  line-height:1.54;
+  font-size:1.05em;
+  width:auto;
+  display:flow-root;
+  color:#142535;
+}
+.eq+.eq{margin-top:.12em}
+.eq math{margin-block:.08em;math-style:normal}
+math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.06em;max-width:100%}
+mtext{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:.86em}
+
+table{border-collapse:collapse;border:1px solid var(--border);width:100%;font-size:.94em;color:#223344;line-height:1.48;border-radius:4px;overflow:hidden}
+td,th{border:1px solid var(--border);padding:.26em .46em;text-align:left}
+td:first-child{background:#f8f6f2;white-space:nowrap;font-weight:600;color:var(--ink)}
+th{background:var(--mist);color:var(--ink);font-weight:700}
+td math,th math{margin-block:.08em}
+td math{font-size:1.06em;font-weight:400}
+.pairtable td:first-child{font-size:.95em}
+
+.pic{display:block;max-width:100%;height:auto;overflow:visible;margin:.32em auto;text-anchor:middle;font-family:"Cambria Math","Microsoft YaHei",sans-serif;font-weight:400;stroke-linejoin:round;stroke-linecap:round}
+.side{float:right;width:35%;margin:.38em 0 .25em .55em}
+.side+.eq,.side+p,.side+table{margin-top:0}
+.side~table{width:auto;min-width:59%;max-width:100%}
+.wide{width:85%}
+.wide[data-art=levels]{width:90%}
+.wide[data-art=ratio]{width:93%}
+.side~.eq{padding-right:.2em}
+.card:has(.side) table{font-size:.92em}
+
+.footer{
+  font-size:.78em;
+  color:var(--ink-soft);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6em;
+  padding-top:.65em;
+  border-top:1px solid var(--border);
+  margin-top:1.35em;
+}
+.footer b{color:var(--ink);font-weight:600}
+.footer a{padding:.2em .25em;color:var(--tone)}
+.footer a:hover{text-decoration:underline}
+.footer span:last-child{font:700 1.1em Georgia,serif;color:var(--brand)}
+
+.compare .inside{padding:.48em .64em}
+.compare .col{gap:.64em}
+.compare .card h3{padding-block:.3em}
+.compare .card h3 .no{font-size:.73em}
+.compare .inside td:first-child{white-space:normal;width:21%}
+.compare .side~table{min-width:0;width:61%}
+
+/* Modals */
+dialog{width:min(660px,94vw);padding:0;max-height:85dvh;border:1px solid var(--border);box-shadow:0 24px 80px rgba(15,30,45,.22);border-radius:14px;background:var(--paper-bg);color:var(--ink-main)}
+dialog::backdrop{background:rgba(19,42,62,.42);backdrop-filter:blur(4px)}
+dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--border)}
+.close{margin-left:auto;padding:6px;display:grid;place-items:center;border-radius:6px}
+.close:hover{background:#ebe7de}
+.row input{flex:1;min-width:0;border:none;background:transparent;font-size:16.5px;outline:none}
+.row input:focus-visible{outline:0}
+.matches h2{font-size:13.5px;font-weight:600;color:var(--ink-muted);padding:12px 20px 6px}
+.results{max-height:55dvh;overflow:auto;padding:5px 12px 14px}
+.results a{display:flex;align-items:center;gap:13px;padding:10px 10px;border-radius:8px}
+.results a:hover,.results a:focus-visible{background:#efece4;outline:none}
+.results small{display:block;color:var(--ink-muted);font-size:12px}
+.results em{background:var(--tone);color:#fff;border-radius:6px;font:700 15px/34px Georgia;width:34px;text-align:center;flex:none}
+.focusCard{width:min(800px,95vw);padding:1.1em;font-size:clamp(16.5px,1.9vw,23px)}
+.focusCard .row{font-size:14.5px;color:var(--ink-muted);border:none;padding:0 0 10px}
+.focusCard .inside{padding:.95em;line-height:1.78}
+.focusCard .nextrow{display:flex;justify-content:space-between;margin-top:14px;font-size:14.5px}
+.focusCard .ctrl{background:#efece4}
+.focusCard .card h3{font-size:1.02em}
+
+/* Responsive */
+@media screen and (max-width:1180px){
+  .sheet{padding:1.9em 1.7em 1.1em;width:calc(100% - 96px);margin-left:66px;font-size:clamp(14px,1.4vw,16px)}
+  .rail{left:10px}
+  .searchBtn{min-width:140px}
+  .bar{padding:0 16px;gap:8px}
+  .ribbon h2{font-size:1.38em}
+  .side{width:32%}
+}
+@media screen and (max-width:930px){
+  .searchBtn{min-width:0}.searchBtn kbd{display:none}
+  .bar{gap:6px}.bar .ctrl{padding:0 9px}
+  .explain{grid-template-columns:1fr 1fr}
+  .explain .note:last-of-type{grid-column:span 2}
+  .sheet{width:calc(100% - 68px);margin-left:54px;padding:1.45em 1.25em .95em}
+  .rail{left:7px;padding:4px 3px}
+  .rail a{width:26px;font-size:10.5px}
+  .columns{gap:.72em}.col{gap:.72em}
+  .heading h1{font-size:1.85em}
+}
+@media screen and (max-width:780px){
+  html{scroll-padding-top:65px}
+  .bar{height:54px;padding:0 12px;gap:5px}
+  .brand{font-size:14.5px;gap:7px}
+  .searchBtn span,.printBtn span,.bar .pages,.rail,.pg{display:none}
+  .bar .ctrl{height:34px;padding:0 8px}
+  .searchBtn{border:none;background:none}
+  .printBtn{background:transparent;color:var(--brand)}
+  .sheet{width:calc(100% - 24px);margin:14px auto 0;font-size:15.5px;padding:1.3em}
+  .toc{grid-template-columns:1fr}
+  .explain{grid-template-columns:1fr}
+  .explain .note:last-of-type{grid-column:auto}
+  .columns{display:flex;flex-direction:column}
+  .ribbon h2{font-size:1.22em}
+  .footer b,.hint{display:none}
+  .laws{gap:.45em .9em}
+  .wide{max-width:420px}
+  .side{max-width:190px}
+}
+@media screen and (max-width:560px){
+  .sheet{width:100%;padding:1em .82em;border-radius:0;border-left:none;border-right:none;font-size:15px}
+  .intro{margin-top:0;padding-top:1.3em}
+  .brand svg{display:none}
+  .brand{font-size:13.5px}
+  .bar{gap:2px;padding:0 8px}
+  .entry{padding:.6em .72em;gap:.6em}
+  .heading h1{font-size:1.58em}
+  .ribbon{display:grid;grid-template-columns:auto 1fr;gap:.24em .68em}
+  .chNo{font-size:2em;grid-row:1/3;padding-right:.38em}
+  .ribbon p{display:none}
+  .vol{margin-left:0;justify-self:start;font-size:.73em;padding:.12em .62em}
+  .ribbon h2{font-size:1.12em}
+  .wide{width:95%}
+  .side{width:35%}
+  .focusCard{padding:.65em;font-size:15.5px}
+  .printBtn{display:none}
+  .compare .inside td:first-child{width:auto;min-width:4.6em}
+  .compare .side~table{width:100%}
+  .compare .side{float:none;width:47%;margin:.18em auto}
+  .footer{font-size:12px}
+  .inside td,.inside th{white-space:normal;overflow-wrap:anywhere}
+}
+@media screen and (max-width:380px){
+  .sheet{font-size:14px}
+  .card:has(.side) .side~table{width:100%}
+  .side{width:32%}
+  .card h3 .star{font-size:.7em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* A4 Print Layout · 一章一页 */
+@page{size:A4 portrait;margin:0}
+@media print{
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none!important;transition:none!important}
+  html,body{background:#fff!important;background-image:none!important;margin:0!important;padding:0!important;font-size:12px}
+  .top,.rail,dialog,.footer a,.hint,.onscreen{display:none!important}
+  .sheet{background:#fff;display:flex;flex-direction:column;width:210mm;height:296.5mm;break-after:page;break-inside:avoid;margin:0;padding:8mm 10mm 6.2mm 9.5mm;border:none;border-radius:0;font-size:12.2px}
+  .sheet:last-child{margin:0;break-after:auto}
+  .cover{padding:20mm 16mm 12mm 20mm;background:#fdfcf9;justify-content:space-between;position:relative;overflow:hidden;border-left:6mm solid #132a3e}
+  .cover h1{font:700 42pt/1.32 "Noto Serif SC","STSong","SimSun",serif;color:#132a3e;letter-spacing:.07em}
+  .cover .cap{letter-spacing:.22em;color:#1e4d6b;font-weight:700;font-size:12pt;padding-block:.8em;border-top:1mm solid #132a3e}
+  .cover .sub{margin-top:1.8em;font-size:14pt;letter-spacing:.16em;color:#546270}
+  .cover .palette{display:flex;height:7mm;gap:3px}
+  .palette i{flex:1;background:var(--tone);border-radius:2px}
+  .cover svg{width:100%;height:auto}
+  .cover .signature{color:#172533;font-size:11.5pt;display:flex;justify-content:space-between;border-top:1px solid #d5cfc3;padding-top:.8em}
+  .intro{font-size:12.6px}
+  .intro .heading{margin-bottom:1.1em}
+  .overview-editorial{flex:1;gap:1em}
+  .explain{gap:.65em}
+  .note{padding:.75em .9em}
+  .toc{flex:1;grid-template-rows:repeat(7,1fr);gap:.65em .8em}
+  .entry{padding:.55em .85em}
+  .flag{display:grid;width:6.8mm;border-radius:1.4mm 0 0 1.4mm;height:13.5mm;position:absolute;right:0;top:calc(15mm + var(--offset) * 18.7mm);box-shadow:none;background:var(--tone);color:#fff;font:700 9.5pt Georgia,serif}
+  .intro .flag{height:16mm}
+  .columns{flex:1 1 auto;gap:.88em;min-height:0;margin-top:.7em}
+  .col{gap:.68em}
+  .card{flex:1 0 auto;break-inside:avoid}
+  .inside{line-height:1.46;font-size:1em;padding:.4em .62em}
+  .inside>*+*{margin-top:.3em}
+  .inside table{font-size:.95em;line-height:1.4}
+  .inside td,.inside th{padding:.18em .38em}
+  .inside .eq{padding:.15em .5em}
+  .ribbon{padding:.55em 0 .6em;border-top-width:3px}
+  .ribbon h2{font-size:1.4em}
+  .ribbon p{font-size:.8em}
+  .laws{font-size:.9em;gap:.3em .95em;margin-top:.55em;padding:.35em .7em}
+  .footer{font-size:9px;margin-top:1em;flex:none}
+  .card h3{font-size:1.02em;padding:.28em .54em}
+  .card h3 button{color:inherit!important;text-decoration:none!important}
+  .compare{font-size:11.5px}
+  .compare .inside{padding:.34em .48em}
+  .compare .col{gap:.48em}
+  .compare .card h3{padding-block:.22em}
+  .compare .inside td{padding:.16em .3em}
+  .chapter:not(.compare){font-size:11.8px}
+  #c01,#c02{font-size:10.9px}
+  #c03{font-size:11.2px}
+  #c05,#c07,#c08,#c09,#c10{font-size:11.6px}
+  .chapter .inside{line-height:1.39}
+  .chapter .col{gap:.58em}
+  .chapter .eq math{margin-block:0}
+  .chapter .inside>*+*{margin-top:.24em}
+  .chapter .inside .eq+.eq{margin-top:.06em}
+  #c01 .inside,#c02 .inside{padding-block:.31em}
+  #c02 .eq{padding-block:.1em}
+  #c02 .inside td,#c02 .inside th{padding-block:.14em}
+  #c02 .inside{line-height:1.36}
+  #c01 .col,#c02 .col{gap:.48em}
+  .card .pic{max-height:10.8em}
+  .side{width:34%}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="bar">
-<a href="/" class="brand" id="home" title="返回物理互动演示实验室"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#234c9d"/><path d="M6 26H30M8 29V7" stroke="#b1cdfb" fill="none" stroke-width="1.4"/><path d="M8 26Q17 -4 29 26" stroke="white" fill="none" stroke-width="2"/><circle cx="19" cy="11" r="3" fill="#ffca6d"/></svg>高中物理二级结论速查卡</a><div class="spacer"></div>
+<a href="/" class="brand" id="home" title="返回物理互动演示实验室"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#132a3e"/><path d="M7 25.5H29M9 28V8" stroke="#7fb0cc" fill="none" stroke-width="1.3"/><path d="M9 25.5Q18 -1 28.5 25.5" stroke="#fdfcf9" fill="none" stroke-width="2"/><circle cx="19" cy="12" r="2.8" fill="#d99b43"/></svg>高中物理二级结论速查卡</a><div class="spacer"></div>
 <a class="ctrl" href="#toc"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6h1M3 12h1M3 18h1"/></svg>目录</a>
 <div class="pages"><button id="back" title="上一章" aria-label="上一章"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span id="pos">目录 / 14</span><button id="next" title="下一章" aria-label="下一章"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
 <button id="openSearch" class="ctrl searchBtn" aria-label="搜索结论"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg><span>搜索结论</span><kbd>/</kbd></button>
 <button id="print" class="ctrl printBtn" aria-label="打印全部或另存为 PDF"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6ZM17 11h1"/></svg><span>打印</span></button></div></header>
-<nav class="rail" aria-label="专题页签"><a href="#c01" title="直线运动 · 相互作用 · 牛顿运动定律" aria-label="01 直线运动 · 相互作用 · 牛顿运动定律" style="--tone:#2448af;--end:#507ad1;--offset:0">01</a><a href="#c02" title="曲线运动 · 万有引力 · 机械能" aria-label="02 曲线运动 · 万有引力 · 机械能" style="--tone:#116d68;--end:#37a798;--offset:1">02</a><a href="#c03" title="静电场 · 恒定电流" aria-label="03 静电场 · 恒定电流" style="--tone:#b83a24;--end:#e2743a;--offset:2">03</a><a href="#c04" title="动量守恒定律" aria-label="04 动量守恒定律" style="--tone:#a72134;--end:#db4548;--offset:3">04</a><a href="#c05" title="机械振动 · 机械波" aria-label="05 机械振动 · 机械波" style="--tone:#4a2eb0;--end:#7853dd;--offset:4">05</a><a href="#c06" title="光" aria-label="06 光" style="--tone:#842198;--end:#bd50c8;--offset:5">06</a><a href="#c07" title="安培力与洛伦兹力" aria-label="07 安培力与洛伦兹力" style="--tone:#3336ac;--end:#626cd8;--offset:6">07</a><a href="#c08" title="电磁感应" aria-label="08 电磁感应" style="--tone:#14684b;--end:#42a37a;--offset:7">08</a><a href="#c09" title="交变电流 · 电磁振荡与电磁波" aria-label="09 交变电流 · 电磁振荡与电磁波" style="--tone:#ad511b;--end:#dc8742;--offset:8">09</a><a href="#c10" title="热学" aria-label="10 热学" style="--tone:#14627e;--end:#259ab2;--offset:9">10</a><a href="#c11" title="光电效应 · 波粒二象性" aria-label="11 光电效应 · 波粒二象性" style="--tone:#5d2aab;--end:#9460dc;--offset:10">11</a><a href="#c12" title="原子结构 · 玻尔模型" aria-label="12 原子结构 · 玻尔模型" style="--tone:#af203e;--end:#e8536f;--offset:11">12</a><a href="#c13" title="原子核" aria-label="13 原子核" style="--tone:#247045;--end:#48a165;--offset:12">13</a><a href="#c14" title="易混概念辨析" aria-label="14 易混概念辨析" style="--tone:#164b79;--end:#397fa8;--offset:13">14</a></nav>
+<nav class="rail" aria-label="专题页签"><a href="#c01" title="直线运动 · 相互作用 · 牛顿运动定律" aria-label="01 直线运动 · 相互作用 · 牛顿运动定律" style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0">01</a><a href="#c02" title="曲线运动 · 万有引力 · 机械能" aria-label="02 曲线运动 · 万有引力 · 机械能" style="--tone:#1b6b63;--end:#3a998e;--offset:1">02</a><a href="#c03" title="静电场 · 恒定电流" aria-label="03 静电场 · 恒定电流" style="--tone:#a84a28;--end:#d47850;--offset:2">03</a><a href="#c04" title="动量守恒定律" aria-label="04 动量守恒定律" style="--tone:#963242;--end:#c45c6c;--offset:3">04</a><a href="#c05" title="机械振动 · 机械波" aria-label="05 机械振动 · 机械波" style="--tone:#4c4685;--end:#766fb0;--offset:4">05</a><a href="#c06" title="光" aria-label="06 光" style="--tone:#78426f;--end:#a66c9c;--offset:5">06</a><a href="#c07" title="安培力与洛伦兹力" aria-label="07 安培力与洛伦兹力" style="--tone:#2f4878;--end:#5572ab;--offset:6">07</a><a href="#c08" title="电磁感应" aria-label="08 电磁感应" style="--tone:#2d6a4f;--end:#529475;--offset:7">08</a><a href="#c09" title="交变电流 · 电磁振荡与电磁波" aria-label="09 交变电流 · 电磁振荡与电磁波" style="--tone:#a86420;--end:#d49048;--offset:8">09</a><a href="#c10" title="热学" aria-label="10 热学" style="--tone:#1e6478;--end:#4591a6;--offset:9">10</a><a href="#c11" title="光电效应 · 波粒二象性" aria-label="11 光电效应 · 波粒二象性" style="--tone:#59417d;--end:#8469ab;--offset:10">11</a><a href="#c12" title="原子结构 · 玻尔模型" aria-label="12 原子结构 · 玻尔模型" style="--tone:#9c3850;--end:#c9627a;--offset:11">12</a><a href="#c13" title="原子核" aria-label="13 原子核" style="--tone:#3d6b47;--end:#64966e;--offset:12">13</a><a href="#c14" title="易混概念辨析" aria-label="14 易混概念辨析" style="--tone:#2c4154;--end:#516d85;--offset:13">14</a></nav>
 <main>
-<section class="sheet cover" aria-label="打印封面"><div class="cap">物理互动演示实验室　 /　 高中物理</div><div><h1>高中物理<br>二级结论速查卡</h1><p class="sub">原始规律　·　适用条件　·　易错辨析</p></div><svg viewBox="0 0 660 335" aria-hidden="true"><path d="M10 305H650M44 25V325" stroke="#a6bcd6" stroke-width="1.4"/><path d="M44 305 Q303 158 562 305" stroke="#2448af" stroke-width="2.5" fill="none"/><circle cx="303" cy="231.5" r="5" fill="#2448af"/><path d="M44 305 Q288 97 532 305" stroke="#116d68" stroke-width="2.5" fill="none"/><circle cx="288" cy="201" r="5" fill="#116d68"/><path d="M44 305 Q273 36 502 305" stroke="#b83a24" stroke-width="2.5" fill="none"/><circle cx="273" cy="170.5" r="5" fill="#b83a24"/><path d="M44 305 Q258 -25 472 305" stroke="#a72134" stroke-width="2.5" fill="none"/><circle cx="258" cy="140" r="5" fill="#a72134"/><path d="M44 305 Q243 -86 442 305" stroke="#4a2eb0" stroke-width="2.5" fill="none"/><circle cx="243" cy="109.5" r="5" fill="#4a2eb0"/><path d="M44 305 Q228 -147 412 305" stroke="#842198" stroke-width="2.5" fill="none"/><circle cx="228" cy="79" r="5" fill="#842198"/><path d="M44 305 Q213 -208 382 305" stroke="#3336ac" stroke-width="2.5" fill="none"/><circle cx="213" cy="48.5" r="5" fill="#3336ac"/></svg><div class="signature"><span>必修 第一至三册　 /　 选择性必修 第一至三册</span><b>14 个专题　154 张卡片</b></div><div class="palette"><i style="--tone:#2448af;--end:#507ad1;--offset:0"></i><i style="--tone:#116d68;--end:#37a798;--offset:1"></i><i style="--tone:#b83a24;--end:#e2743a;--offset:2"></i><i style="--tone:#a72134;--end:#db4548;--offset:3"></i><i style="--tone:#4a2eb0;--end:#7853dd;--offset:4"></i><i style="--tone:#842198;--end:#bd50c8;--offset:5"></i><i style="--tone:#3336ac;--end:#626cd8;--offset:6"></i><i style="--tone:#14684b;--end:#42a37a;--offset:7"></i><i style="--tone:#ad511b;--end:#dc8742;--offset:8"></i><i style="--tone:#14627e;--end:#259ab2;--offset:9"></i><i style="--tone:#5d2aab;--end:#9460dc;--offset:10"></i><i style="--tone:#af203e;--end:#e8536f;--offset:11"></i><i style="--tone:#247045;--end:#48a165;--offset:12"></i><i style="--tone:#164b79;--end:#397fa8;--offset:13"></i></div></section>
+<section class="sheet cover" aria-label="打印封面"><div class="cap">物理互动演示实验室　 /　 高中物理</div><div><h1>高中物理<br>二级结论速查卡</h1><p class="sub">原始规律　·　适用条件　·　易错辨析</p></div><svg viewBox="0 0 660 335" aria-hidden="true"><path d="M10 305H650M44 25V325" stroke="#a6bcd6" stroke-width="1.4"/><path d="M44 305 Q303 158 562 305" stroke="#1e4d6b" stroke-width="2.5" fill="none"/><circle cx="303" cy="231.5" r="5" fill="#1e4d6b"/><path d="M44 305 Q288 97 532 305" stroke="#1b6b63" stroke-width="2.5" fill="none"/><circle cx="288" cy="201" r="5" fill="#1b6b63"/><path d="M44 305 Q273 36 502 305" stroke="#a84a28" stroke-width="2.5" fill="none"/><circle cx="273" cy="170.5" r="5" fill="#a84a28"/><path d="M44 305 Q258 -25 472 305" stroke="#963242" stroke-width="2.5" fill="none"/><circle cx="258" cy="140" r="5" fill="#963242"/><path d="M44 305 Q243 -86 442 305" stroke="#4c4685" stroke-width="2.5" fill="none"/><circle cx="243" cy="109.5" r="5" fill="#4c4685"/><path d="M44 305 Q228 -147 412 305" stroke="#78426f" stroke-width="2.5" fill="none"/><circle cx="228" cy="79" r="5" fill="#78426f"/><path d="M44 305 Q213 -208 382 305" stroke="#2f4878" stroke-width="2.5" fill="none"/><circle cx="213" cy="48.5" r="5" fill="#2f4878"/></svg><div class="signature"><span>必修 第一至三册　 /　 选择性必修 第一至三册</span><b>14 个专题　154 张卡片</b></div><div class="palette"><i style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0"></i><i style="--tone:#1b6b63;--end:#3a998e;--offset:1"></i><i style="--tone:#a84a28;--end:#d47850;--offset:2"></i><i style="--tone:#963242;--end:#c45c6c;--offset:3"></i><i style="--tone:#4c4685;--end:#766fb0;--offset:4"></i><i style="--tone:#78426f;--end:#a66c9c;--offset:5"></i><i style="--tone:#2f4878;--end:#5572ab;--offset:6"></i><i style="--tone:#2d6a4f;--end:#529475;--offset:7"></i><i style="--tone:#a86420;--end:#d49048;--offset:8"></i><i style="--tone:#1e6478;--end:#4591a6;--offset:9"></i><i style="--tone:#59417d;--end:#8469ab;--offset:10"></i><i style="--tone:#9c3850;--end:#c9627a;--offset:11"></i><i style="--tone:#3d6b47;--end:#64966e;--offset:12"></i><i style="--tone:#2c4154;--end:#516d85;--offset:13"></i></div></section>
 <section class="sheet intro" id="toc">
 <header class="heading"><h1>目录与使用说明</h1><p>高中物理二级结论速查卡　·　每章一页　·　共 14 章</p></header>
-<div class="overview">
-<nav class="toc" aria-label="目录"><a class="entry" style="--tone:#2448af;--end:#507ad1;--offset:0" href="#c01"><strong>01</strong><span class="subject">直线运动 · 相互作用 · 牛顿运动定律</span><small>必修一</small><span class="pg">03</span></a>
-<a class="entry" style="--tone:#116d68;--end:#37a798;--offset:1" href="#c02"><strong>02</strong><span class="subject">曲线运动 · 万有引力 · 机械能</span><small>必修二</small><span class="pg">04</span></a>
-<a class="entry" style="--tone:#b83a24;--end:#e2743a;--offset:2" href="#c03"><strong>03</strong><span class="subject">静电场 · 恒定电流</span><small>必修三</small><span class="pg">05</span></a>
-<a class="entry" style="--tone:#a72134;--end:#db4548;--offset:3" href="#c04"><strong>04</strong><span class="subject">动量守恒定律</span><small>选必一</small><span class="pg">06</span></a>
-<a class="entry" style="--tone:#4a2eb0;--end:#7853dd;--offset:4" href="#c05"><strong>05</strong><span class="subject">机械振动 · 机械波</span><small>选必一</small><span class="pg">07</span></a>
-<a class="entry" style="--tone:#842198;--end:#bd50c8;--offset:5" href="#c06"><strong>06</strong><span class="subject">光</span><small>选必一</small><span class="pg">08</span></a>
-<a class="entry" style="--tone:#3336ac;--end:#626cd8;--offset:6" href="#c07"><strong>07</strong><span class="subject">安培力与洛伦兹力</span><small>选必二</small><span class="pg">09</span></a>
-<a class="entry" style="--tone:#14684b;--end:#42a37a;--offset:7" href="#c08"><strong>08</strong><span class="subject">电磁感应</span><small>选必二</small><span class="pg">10</span></a>
-<a class="entry" style="--tone:#ad511b;--end:#dc8742;--offset:8" href="#c09"><strong>09</strong><span class="subject">交变电流 · 电磁振荡与电磁波</span><small>选必二</small><span class="pg">11</span></a>
-<a class="entry" style="--tone:#14627e;--end:#259ab2;--offset:9" href="#c10"><strong>10</strong><span class="subject">热学</span><small>选必三</small><span class="pg">12</span></a>
-<a class="entry" style="--tone:#5d2aab;--end:#9460dc;--offset:10" href="#c11"><strong>11</strong><span class="subject">光电效应 · 波粒二象性</span><small>选必三</small><span class="pg">13</span></a>
-<a class="entry" style="--tone:#af203e;--end:#e8536f;--offset:11" href="#c12"><strong>12</strong><span class="subject">原子结构 · 玻尔模型</span><small>选必三</small><span class="pg">14</span></a>
-<a class="entry" style="--tone:#247045;--end:#48a165;--offset:12" href="#c13"><strong>13</strong><span class="subject">原子核</span><small>选必三</small><span class="pg">15</span></a>
-<a class="entry" style="--tone:#164b79;--end:#397fa8;--offset:13" href="#c14"><strong>14</strong><span class="subject">易混概念辨析</span><small>考前必看</small><span class="pg">16</span></a></nav>
+<div class="overview overview-editorial">
 <aside class="explain">
 <div class="note"><h2>怎么用</h2>
 <p>① 按目录或彩色页签查找章节。<span class="onscreen">点击卡片标题可放大阅读。</span>按页码选择，每章可单独打印在一张 A4 纸上。</p>
@@ -78,14 +596,29 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <span class="tag ">原始规律</span><span>本章的基本关系式</span><span class="tag ok">适用</span><span>结论成立的条件</span><span class="tag risk">易错</span><span>容易遗漏的限制与例外</span><span class="tag tip">妙用</span><span>快速判断和计算的方法</span></div></div>
 <div class="note"><h2>考前三遍法</h2><p><strong>第一遍</strong>　逐卡过一遍，圈出不能复述的结论。</p><p><strong>第二遍</strong>　遮住公式，根据图示与条件重新推导。</p><p><strong>第三遍</strong>　回看第 14 章和红色“易错”提示，逐项排除混淆。</p></div>
 <p class="hint"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg> 按 / 搜索结论，按 ← 或 → 切换章节</p>
-</aside></div><a class="flag" style="--tone:#2448af;--end:#507ad1;--offset:0" href="#c01">01</a><a class="flag" style="--tone:#116d68;--end:#37a798;--offset:1" href="#c02">02</a><a class="flag" style="--tone:#b83a24;--end:#e2743a;--offset:2" href="#c03">03</a><a class="flag" style="--tone:#a72134;--end:#db4548;--offset:3" href="#c04">04</a><a class="flag" style="--tone:#4a2eb0;--end:#7853dd;--offset:4" href="#c05">05</a><a class="flag" style="--tone:#842198;--end:#bd50c8;--offset:5" href="#c06">06</a><a class="flag" style="--tone:#3336ac;--end:#626cd8;--offset:6" href="#c07">07</a><a class="flag" style="--tone:#14684b;--end:#42a37a;--offset:7" href="#c08">08</a><a class="flag" style="--tone:#ad511b;--end:#dc8742;--offset:8" href="#c09">09</a><a class="flag" style="--tone:#14627e;--end:#259ab2;--offset:9" href="#c10">10</a><a class="flag" style="--tone:#5d2aab;--end:#9460dc;--offset:10" href="#c11">11</a><a class="flag" style="--tone:#af203e;--end:#e8536f;--offset:11" href="#c12">12</a><a class="flag" style="--tone:#247045;--end:#48a165;--offset:12" href="#c13">13</a><a class="flag" style="--tone:#164b79;--end:#397fa8;--offset:13" href="#c14">14</a>
+</aside>
+<nav class="toc" aria-label="目录"><a class="entry" style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0" href="#c01"><strong>01</strong><span class="subject">直线运动 · 相互作用 · 牛顿运动定律</span><small>必修一</small><span class="pg">03</span></a>
+<a class="entry" style="--tone:#1b6b63;--end:#3a998e;--offset:1" href="#c02"><strong>02</strong><span class="subject">曲线运动 · 万有引力 · 机械能</span><small>必修二</small><span class="pg">04</span></a>
+<a class="entry" style="--tone:#a84a28;--end:#d47850;--offset:2" href="#c03"><strong>03</strong><span class="subject">静电场 · 恒定电流</span><small>必修三</small><span class="pg">05</span></a>
+<a class="entry" style="--tone:#963242;--end:#c45c6c;--offset:3" href="#c04"><strong>04</strong><span class="subject">动量守恒定律</span><small>选必一</small><span class="pg">06</span></a>
+<a class="entry" style="--tone:#4c4685;--end:#766fb0;--offset:4" href="#c05"><strong>05</strong><span class="subject">机械振动 · 机械波</span><small>选必一</small><span class="pg">07</span></a>
+<a class="entry" style="--tone:#78426f;--end:#a66c9c;--offset:5" href="#c06"><strong>06</strong><span class="subject">光</span><small>选必一</small><span class="pg">08</span></a>
+<a class="entry" style="--tone:#2f4878;--end:#5572ab;--offset:6" href="#c07"><strong>07</strong><span class="subject">安培力与洛伦兹力</span><small>选必二</small><span class="pg">09</span></a>
+<a class="entry" style="--tone:#2d6a4f;--end:#529475;--offset:7" href="#c08"><strong>08</strong><span class="subject">电磁感应</span><small>选必二</small><span class="pg">10</span></a>
+<a class="entry" style="--tone:#a86420;--end:#d49048;--offset:8" href="#c09"><strong>09</strong><span class="subject">交变电流 · 电磁振荡与电磁波</span><small>选必二</small><span class="pg">11</span></a>
+<a class="entry" style="--tone:#1e6478;--end:#4591a6;--offset:9" href="#c10"><strong>10</strong><span class="subject">热学</span><small>选必三</small><span class="pg">12</span></a>
+<a class="entry" style="--tone:#59417d;--end:#8469ab;--offset:10" href="#c11"><strong>11</strong><span class="subject">光电效应 · 波粒二象性</span><small>选必三</small><span class="pg">13</span></a>
+<a class="entry" style="--tone:#9c3850;--end:#c9627a;--offset:11" href="#c12"><strong>12</strong><span class="subject">原子结构 · 玻尔模型</span><small>选必三</small><span class="pg">14</span></a>
+<a class="entry" style="--tone:#3d6b47;--end:#64966e;--offset:12" href="#c13"><strong>13</strong><span class="subject">原子核</span><small>选必三</small><span class="pg">15</span></a>
+<a class="entry" style="--tone:#2c4154;--end:#516d85;--offset:13" href="#c14"><strong>14</strong><span class="subject">易混概念辨析</span><small>考前必看</small><span class="pg">16</span></a></nav>
+</div><a class="flag" style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0" href="#c01">01</a><a class="flag" style="--tone:#1b6b63;--end:#3a998e;--offset:1" href="#c02">02</a><a class="flag" style="--tone:#a84a28;--end:#d47850;--offset:2" href="#c03">03</a><a class="flag" style="--tone:#963242;--end:#c45c6c;--offset:3" href="#c04">04</a><a class="flag" style="--tone:#4c4685;--end:#766fb0;--offset:4" href="#c05">05</a><a class="flag" style="--tone:#78426f;--end:#a66c9c;--offset:5" href="#c06">06</a><a class="flag" style="--tone:#2f4878;--end:#5572ab;--offset:6" href="#c07">07</a><a class="flag" style="--tone:#2d6a4f;--end:#529475;--offset:7" href="#c08">08</a><a class="flag" style="--tone:#a86420;--end:#d49048;--offset:8" href="#c09">09</a><a class="flag" style="--tone:#1e6478;--end:#4591a6;--offset:9" href="#c10">10</a><a class="flag" style="--tone:#59417d;--end:#8469ab;--offset:10" href="#c11">11</a><a class="flag" style="--tone:#9c3850;--end:#c9627a;--offset:11" href="#c12">12</a><a class="flag" style="--tone:#3d6b47;--end:#64966e;--offset:12" href="#c13">13</a><a class="flag" style="--tone:#2c4154;--end:#516d85;--offset:13" href="#c14">14</a>
 <footer class="footer"><span>高中物理二级结论速查卡</span><b>物理互动演示实验室</b><span>02</span></footer>
 </section>
-<section class="sheet chapter" id="c01" style="--tone:#2448af;--end:#507ad1;--offset:0" aria-labelledby="title01">
+<section class="sheet chapter" id="c01" style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0" aria-labelledby="title01">
 <header class="ribbon"><span class="chNo">01</span><div><h2 id="title01">直线运动 · 相互作用 · 牛顿运动定律</h2><p>比例式 · 追及临界 · 动态平衡 · 连接体 · 板块模型 · 等时圆</p></div><span class="vol">必修第一册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mi>t</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>2</mn><mi>a</mi><mi>x</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>F</mi><mtext>合</mtext></msub><mo>=</mo><mi>m</mi><mi>a</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo>=</mo><mi>μ</mi><mi>N</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo>=</mo><mi>k</mi><mi>x</mi></mrow></math></div>
 <div class="columns">
-<div class="col"><article class="card" id="k01-01"><h3><span class="no">1</span><button type="button" title="放大阅读">匀变速直线运动的三个推论</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic side" data-art="vt" viewBox="0 0 160 110" role="img" aria-label="匀变速直线运动的三个推论示意图"><path d="M19 88V61L131 16V88Z" stroke="none" fill="#dfeaff" stroke-width="1.6" /><path d="M19 88L143 88" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(143 88) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M19 88L19 10" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(19 10) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="149" y="92" fill="#283c57" font-size="12">t</text><text x="9" y="15" fill="#283c57" font-size="12">v</text><text x="11" y="100" fill="#64768b" font-size="10">O</text><path d="M19 61L131 16" stroke="#285aaf" fill="none" stroke-width="1.4" /><path d="M75 88L75 38" stroke="#c13e46" fill="none" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M86 88L86 34" stroke="#008173" fill="none" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="75" cy="38" r="3" stroke="#c13e46" fill="#c13e46" stroke-width="1.5" stroke-dasharray=""/><circle cx="86" cy="34" r="3" stroke="#008173" fill="#008173" stroke-width="1.5" stroke-dasharray=""/><text x="69" y="101" fill="#c13e46" font-size="12">t/2</text><text x="132" y="102" fill="#283c57" font-size="12">t</text><text x="12" y="59" fill="#283c57" font-size="12">v₀</text><text x="139" y="18" fill="#283c57" font-size="12">v</text><text x="52" y="74" fill="#285aaf" font-size="12">位移</text></svg><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>v</mi><mrow><mi>t</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msub><mo>=</mo><mover accent="true"><mi>v</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi></mrow><mn>2</mn></mfrac></mrow></math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>v</mi><mrow><mi>x</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msub><mo>=</mo><msqrt><mfrac><mrow><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></msqrt></mrow></math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><msub><mi>x</mi><mi>m</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo stretchy="false">)</mo><mi>a</mi><msup><mi>T</mi><mn>2</mn></msup></mrow></math></div><p><span class="tag ok">适用</span>物体沿正方向运动且不折返。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow></math> 为第 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> 个相等时间 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math> 内的位移。</p><p class="warn"><span class="tag risk">易错</span>中间位置的速率不小于中间时刻的速率。逐差法用等时段位移差求加速度。</p></div></article>
+<div class="col"><article class="card" id="k01-01"><h3><span class="no">1</span><button type="button" title="放大阅读">匀变速直线运动的三个推论</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic side" data-art="vt" viewBox="0 0 160 110" role="img" aria-label="匀变速直线运动的三个推论示意图"><path d="M19 88V61L131 16V88Z" stroke="none" fill="#dfeaff" stroke-width="1.6" /><path d="M19 88L143 88" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(143 88) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M19 88L19 10" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(19 10) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="149" y="92" fill="#283c57" font-size="12">t</text><text x="9" y="15" fill="#283c57" font-size="12">v</text><text x="11" y="100" fill="#64768b" font-size="10">O</text><path d="M19 61L131 16" stroke="#285aaf" fill="none" stroke-width="1.4" /><path d="M75 88L75 38" stroke="#c13e46" fill="none" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M86 88L86 34" stroke="#008173" fill="none" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="75" cy="38" r="3" stroke="#c13e46" fill="#c13e46" stroke-width="1.5" stroke-dasharray=""/><circle cx="86" cy="34" r="3" stroke="#008173" fill="#008173" stroke-width="1.5" stroke-dasharray=""/><text x="69" y="101" fill="#c13e46" font-size="12">t/2</text><text x="132" y="102" fill="#283c57" font-size="12">t</text><text x="12" y="59" fill="#283c57" font-size="12">v₀</text><text x="139" y="18" fill="#283c57" font-size="12">v</text><text x="52" y="74" fill="#285aaf" font-size="12">位移</text></svg><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>v</mi><mrow><mi>t</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msub><mo>=</mo><mover accent="true"><mi>v</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi></mrow><mn>2</mn></mfrac></mrow></math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>v</mi><mrow><mi>x</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msub><mo>=</mo><msqrt><mfrac><mrow><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></msqrt></mrow></math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><msub><mi>x</mi><mi>m</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo stretchy="false">)</mo><mi>a</mi><msup><mi>T</mi><mn>2</mn></msup></mrow></math></div><p><span class="tag ok">适用</span>前、后两式（矢量式）全程成立；比较中间位置与中间时刻速率时需单向不折返。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow></math> 为第 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> 个相等时间 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math> 内的位移。</p><p class="warn"><span class="tag risk">易错</span>中间位置的速率不小于中间时刻的速率。逐差法用等时段位移差求加速度。</p></div></article>
 <article class="card" id="k01-02"><h3><span class="no">2</span><button type="button" title="放大阅读">初速度为零的匀加速直线运动</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><svg class="pic wide" data-art="ratio" viewBox="0 0 320 44" role="img" aria-label="初速度为零的匀加速直线运动示意图"><path d="M12 20L310 20" stroke="#64768b" fill="none" stroke-width="1.4" /><path d="M14 13L14 28" stroke="#64768b" fill="none" stroke-width="1.4" /><text x="14" y="40" fill="#283c57" font-size="12">0</text><rect x="14" y="15" width="32" height="8" rx="1.5" stroke="none" fill="#285aaf" stroke-width="1.3"/><path d="M46 13L46 28" stroke="#64768b" fill="none" stroke-width="1.4" /><text x="46" y="40" fill="#283c57" font-size="12">T</text><rect x="46" y="15" width="96" height="8" rx="1.5" stroke="none" fill="#008173" stroke-width="1.3"/><path d="M142 13L142 28" stroke="#64768b" fill="none" stroke-width="1.4" /><text x="142" y="40" fill="#283c57" font-size="12">2T</text><rect x="142" y="15" width="160" height="8" rx="1.5" stroke="none" fill="#c6841a" stroke-width="1.3"/><path d="M302 13L302 28" stroke="#64768b" fill="none" stroke-width="1.4" /><text x="302" y="40" fill="#283c57" font-size="12">3T</text><text x="30" y="11" fill="#285aaf" font-size="12">1</text><text x="94" y="11" fill="#008173" font-size="12">3</text><text x="222" y="11" fill="#c6841a" font-size="12">5</text></svg><table class="pairtable"><tr><td>连续时刻 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo separator="true">,</mo><mn>2</mn><mi>T</mi><mo separator="true">,</mo><mn>3</mn><mi>T</mi></mrow></math> 的速度</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>:</mo><mn>2</mn><mo>:</mo><mn>3</mn></mrow></math></td></tr><tr><td>前 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo separator="true">,</mo><mn>2</mn><mi>T</mi><mo separator="true">,</mo><mn>3</mn><mi>T</mi></mrow></math> 的位移</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>:</mo><mn>4</mn><mo>:</mo><mn>9</mn></mrow></math></td></tr><tr><td>第 1、2、3 个 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math> 内的位移</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>:</mo><mn>3</mn><mo>:</mo><mn>5</mn></mrow></math></td></tr><tr><td>通过连续相等位移的时间</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>:</mo><mo stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>:</mo><mo stretchy="false">(</mo><msqrt><mn>3</mn></msqrt><mo>−</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false">)</mo></mrow></math></td></tr></table><p><span class="tag tip">妙用</span>匀减速到静止，可倒过来看最后几个等时段。</p></div></article>
 <article class="card" id="k01-03"><h3><span class="no">3</span><button type="button" title="放大阅读">刹车与竖直上抛</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><table class="pairtable"><tr><td>刹车至停</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mfrac><msub><mi>v</mi><mn>0</mn></msub><mi>a</mi></mfrac></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mfrac><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> 为减速度大小</td></tr><tr><td>上抛到顶点</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mtext>上</mtext></msub><mo>=</mo><mfrac><msub><mi>v</mi><mn>0</mn></msub><mi>g</mi></mfrac></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo>=</mo><mfrac><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac></mrow></math></td></tr></table><p class="warn"><span class="tag risk">易错</span>刹车先算停车时间。若 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>&gt;</mo><msub><mi>t</mi><mn>0</mn></msub></mrow></math>，位移仍为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>s</mi><mn>0</mn></msub></mrow></math>。</p><p><span class="tag tip">妙用</span>忽略空气阻力，上抛往返同一高度的速率相等、速度反向；往返发射点的时间为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msub><mi>v</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><mi>g</mi></mrow></math>。</p></div></article>
 <article class="card" id="k01-04"><h3><span class="no">4</span><button type="button" title="放大阅读">追及相遇的临界条件</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic side" data-art="catch" viewBox="0 0 160 110" role="img" aria-label="追及相遇的临界条件示意图"><path d="M19 88L88 48H19Z" stroke="none" fill="#fff0c5" stroke-width="1.6" /><path d="M19 88L143 88" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(143 88) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M19 88L19 10" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(19 10) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="149" y="92" fill="#283c57" font-size="12">t</text><text x="9" y="15" fill="#283c57" font-size="12">v</text><text x="11" y="100" fill="#64768b" font-size="10">O</text><path d="M19 88L140 18" stroke="#c13e46" fill="none" stroke-width="1.4" /><path d="M19 48L140 48" stroke="#285aaf" fill="none" stroke-width="1.4" /><circle cx="88" cy="48" r="3" stroke="#283c57" fill="#283c57" stroke-width="1.5" stroke-dasharray=""/><path d="M88 48L88 88" stroke="#64768b" fill="none" stroke-width="1.4" stroke-dasharray="3 3"/><text x="46" y="65" fill="#c6841a" font-size="12">Δx</text><text x="86" y="103" fill="#283c57" font-size="12">共速</text><text x="141" y="13" fill="#c13e46" font-size="12">甲</text><text x="139" y="42" fill="#285aaf" font-size="12">乙</text></svg><p>同向运动时，两车间距的变化量等于两条 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi></mrow></math> 图线间的有向面积。</p><p>追车从较快变为较慢，共速时距离最小；从较慢变为较快，共速时距离最大。</p><p class="warn"><span class="tag risk">易错</span>恰好追上要求位置相同且速度相同，还要核实车辆是否已停。</p></div></article>
@@ -97,8 +630,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k01-10"><h3><span class="no">10</span><button type="button" title="放大阅读">等时圆与光滑直轨道</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><svg class="pic side" data-art="chord" viewBox="0 0 160 110" role="img" aria-label="等时圆与光滑直轨道示意图"><circle cx="80" cy="55" r="45" stroke="#64768b" fill="#fff" stroke-width="1.5" stroke-dasharray=""/><path d="M80 10L41.15557850080069 32.28192529300641" stroke="#285aaf" fill="none" stroke-width="1.4" /><circle cx="41.15557850080069" cy="32.28192529300641" r="2.5" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><path d="M80 10L41.19180977404977 77.77991157547503" stroke="#285aaf" fill="none" stroke-width="1.4" /><circle cx="41.19180977404977" cy="77.77991157547503" r="2.5" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><path d="M80 10L80 100" stroke="#008173" fill="none" stroke-width="1.4" /><circle cx="80" cy="100" r="2.5" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><path d="M80 10L118.80819022595023 77.77991157547503" stroke="#285aaf" fill="none" stroke-width="1.4" /><circle cx="118.80819022595023" cy="77.77991157547503" r="2.5" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><path d="M80 10L118.84442149919931 32.28192529300641" stroke="#285aaf" fill="none" stroke-width="1.4" /><circle cx="118.84442149919931" cy="32.28192529300641" r="2.5" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><circle cx="80" cy="10" r="3" stroke="#c13e46" fill="#c13e46" stroke-width="1.5" stroke-dasharray=""/><text x="108" y="13" fill="#c13e46" font-size="12">A</text><text x="91" y="55" fill="#283c57" font-size="12">R</text></svg><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>=</mo><mn>2</mn><msqrt><mfrac><mi>R</mi><mi>g</mi></mfrac></msqrt></mrow></math></div><p>从竖直圆最高点沿各条斜弦由静止下滑，或从圆周各点滑向最低点，时间相同。</p><p><span class="tag ok">适用</span>弦长 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>R</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow></math>，加速度 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>θ</mi></mrow></math> 为弦与水平面的夹角。轨道光滑，弦长非零。</p></div></article>
 <article class="card" id="k01-11"><h3><span class="no">11</span><button type="button" title="放大阅读">超重、失重与完全失重</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><p>竖直向上取正，支持力 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mi>m</mi><mo stretchy="false">(</mo><mi>g</mi><mo>+</mo><msub><mi>a</mi><mi>y</mi></msub><mo stretchy="false">)</mo></mrow></math>。</p><table class="pairtable"><tr><td>向上加速或向下减速</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>&gt;</mo><mi>m</mi><mi>g</mi></mrow></math>，超重</td></tr><tr><td>向下加速或向上减速</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>&lt;</mo><mi>m</mi><mi>g</mi></mrow></math>，失重</td></tr><tr><td>只受重力</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow></math>，完全失重</td></tr></table><p class="warn"><span class="tag risk">易错</span>按竖直加速度方向判断，不能只看速度。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#2448af;--end:#507ad1;--offset:0" href="#c01">01</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>03</span></footer></section>
-<section class="sheet chapter" id="c02" style="--tone:#116d68;--end:#37a798;--offset:1" aria-labelledby="title02">
+<a class="flag" style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0" href="#c01">01</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>03</span></footer></section>
+<section class="sheet chapter" id="c02" style="--tone:#1b6b63;--end:#3a998e;--offset:1" aria-labelledby="title02">
 <header class="ribbon"><span class="chNo">02</span><div><h2 id="title02">曲线运动 · 万有引力 · 机械能</h2><p>平抛运动 · 圆周临界 · 机车启动 · 卫星变轨 · 双星系统 · 功能关系</p></div><span class="vol">必修第二册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mi>r</mi></mfrac><mo>=</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>r</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo>=</mo><mi>G</mi><mfrac><mrow><mi>M</mi><mi>m</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>W</mi><mtext>合</mtext></msub><mo>=</mo><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mi>k</mi></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><mi>F</mi><mi>v</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>k</mi></msub><mo>+</mo><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>C</mi></mrow></math></div>
 <div class="columns">
@@ -114,8 +647,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k02-10"><h3><span class="no">10</span><button type="button" title="放大阅读">双星系统</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><svg class="pic side" data-art="binary" viewBox="0 0 160 110" role="img" aria-label="双星系统示意图"><circle cx="70" cy="53" r="19" stroke="#a5b4c8" fill="none" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="70" cy="53" r="48" stroke="#a5b4c8" fill="none" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M51 53L118 53" stroke="#64768b" fill="none" stroke-width="1.4" /><circle cx="51" cy="53" r="9" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><circle cx="118" cy="53" r="5" stroke="#c6841a" fill="#c6841a" stroke-width="1.5" stroke-dasharray=""/><circle cx="70" cy="53" r="2" stroke="#283c57" fill="#283c57" stroke-width="1.5" stroke-dasharray=""/><text x="40" y="36" fill="#283c57" font-size="12">m₁</text><text x="134" y="44" fill="#283c57" font-size="12">m₂</text><text x="71" y="68" fill="#283c57" font-size="12">O</text><text x="92" y="47" fill="#c13e46" font-size="12">r₂</text></svg><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>r</mi><mn>2</mn></msub><mspace width="1em"/><msub><mi>r</mi><mn>1</mn></msub><mo>+</mo><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mi>L</mi></mrow></math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><msup><mi>L</mi><mn>3</mn></msup><mrow><mi>G</mi><mo stretchy="false">(</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mfrac></msqrt></mrow></math></div><p><span class="tag ok">适用</span>绕共同质心做匀速圆周运动。两星角速度相等，半径与质量成反比。</p></div></article>
 <article class="card" id="k02-11"><h3><span class="no">11</span><button type="button" title="放大阅读">功能关系的选择</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><table class="data"><tr><th>已知的功</th><th>对应的能量变化</th></tr><tr><td>所有力的总功</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mi>k</mi></msub></mrow></math></td></tr><tr><td>重力做功</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mrow><mi>p</mi><mtext>重</mtext></mrow></msub></mrow></math></td></tr><tr><td>弹簧弹力做功</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mrow><mi>p</mi><mtext>弹</mtext></mrow></msub></mrow></math></td></tr><tr><td>系统内一对滑动摩擦力</td><td>恒定摩擦力时生热 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Q</mi><mo>=</mo><mi>f</mi><msub><mi>s</mi><mtext>相对</mtext></msub></mrow></math></td></tr></table><p><span class="tag tip">妙用</span>列式前选定系统。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#116d68;--end:#37a798;--offset:1" href="#c02">02</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>04</span></footer></section>
-<section class="sheet chapter" id="c03" style="--tone:#b83a24;--end:#e2743a;--offset:2" aria-labelledby="title03">
+<a class="flag" style="--tone:#1b6b63;--end:#3a998e;--offset:1" href="#c02">02</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>04</span></footer></section>
+<section class="sheet chapter" id="c03" style="--tone:#a84a28;--end:#d47850;--offset:2" aria-labelledby="title03">
 <header class="ribbon"><span class="chNo">03</span><div><h2 id="title03">静电场 · 恒定电流</h2><p>电荷平衡 · 场强电势 · 电容器 · 加速偏转 · 电源功率 · 电表改装</p></div><span class="vol">必修第三册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo>=</mo><mi>k</mi><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>q</mi><mn>1</mn></msub><msub><mi>q</mi><mn>2</mn></msub><mi mathvariant="normal">∣</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>=</mo><mfrac><mi>F</mi><mrow><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>W</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mi>q</mi><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>=</mo><mfrac><mi>Q</mi><mi>U</mi></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo>=</mo><mfrac><mi mathvariant="script">E</mi><mrow><mi>R</mi><mo>+</mo><mi>r</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><mi>U</mi><mi>I</mi></mrow></math></div>
 <div class="columns">
@@ -124,14 +657,14 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k03-03"><h3><span class="no">3</span><button type="button" title="放大阅读">电场与电势线的判断</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><p>沿电场线方向电势降低，电场线与等势面处处垂直。等差等势面越密，局部场强越大。</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>φ</mi><mi>A</mi></msub><mo>−</mo><msub><mi>φ</mi><mi>B</mi></msub><mspace width="1em"/><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mo>−</mo><mi>q</mi><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></mrow></math></div><p><span class="tag tip">妙用</span>匀强电场中沿同一直线等距分点，电势成等差数列。负电荷向高电势处移动，电势能减少。</p></div></article>
 <article class="card" id="k03-04"><h3><span class="no">4</span><button type="button" title="放大阅读">从轨迹判断受力与能量</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic side" data-art="curve" viewBox="0 0 160 110" role="img" aria-label="从轨迹判断受力与能量示意图"><path d="M18 10L148 10" stroke="#a5b4c8" fill="none" stroke-width="1.4" /><path d="M18 31L148 31" stroke="#a5b4c8" fill="none" stroke-width="1.4" /><path d="M18 52L148 52" stroke="#a5b4c8" fill="none" stroke-width="1.4" /><path d="M18 73L148 73" stroke="#a5b4c8" fill="none" stroke-width="1.4" /><path d="M18 94L148 94" stroke="#a5b4c8" fill="none" stroke-width="1.4" /><path d="M24.0 10.0 L25.3 10.0 L26.6 10.1 L27.8 10.1 L29.1 10.2 L30.4 10.3 L31.6 10.5 L32.9 10.6 L34.2 10.8 L35.5 11.1 L36.8 11.3 L38.0 11.6 L39.3 11.9 L40.6 12.2 L41.9 12.5 L43.1 12.9 L44.4 13.3 L45.7 13.8 L47.0 14.2 L48.2 14.7 L49.5 15.2 L50.8 15.7 L52.0 16.3 L53.3 16.9 L54.6 17.5 L55.9 18.1 L57.1 18.8 L58.4 19.5 L59.7 20.2 L61.0 20.9 L62.3 21.7 L63.5 22.5 L64.8 23.3 L66.1 24.2 L67.3 25.0 L68.6 25.9 L69.9 26.9 L71.2 27.8 L72.5 28.8 L73.7 29.8 L75.0 30.8 L76.3 31.9 L77.5 32.9 L78.8 34.0 L80.1 35.2 L81.4 36.3 L82.7 37.5 L83.9 38.7 L85.2 40.0 L86.5 41.2 L87.8 42.5 L89.0 43.8 L90.3 45.2 L91.6 46.5 L92.8 47.9 L94.1 49.3 L95.4 50.8 L96.7 52.3 L98.0 53.7 L99.2 55.3 L100.5 56.8 L101.8 58.4 L103.0 60.0 L104.3 61.6 L105.6 63.3 L106.9 64.9 L108.2 66.6 L109.4 68.4 L110.7 70.1 L112.0 71.9 L113.3 73.7 L114.5 75.6 L115.8 77.4 L117.1 79.3 L118.3 81.2 L119.6 83.2 L120.9 85.1 L122.2 87.1 L123.5 89.1 L124.7 91.2 L126.0 93.2 " stroke="#285aaf" fill="none" stroke-width="2" /><circle cx="88" cy="42.8" r="3" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><path d="M88 42.8L88 79" stroke="#c13e46" fill="none" stroke-width="1.4" /><path transform="translate(88 79) rotate(90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#c13e46"/><path d="M88 42.8L119 75" stroke="#008173" fill="none" stroke-width="1.4" /><path transform="translate(119 75) rotate(46.08776384038409)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#008173"/><text x="79" y="86" fill="#c13e46" font-size="12">F</text><text x="129" y="81" fill="#008173" font-size="12">v</text><text x="37" y="106" fill="#64768b" font-size="12">等势线</text></svg><p>合力的法向分量指向轨迹的凹侧。合力与速度成锐角时动能增加，成钝角时动能减少。</p><p class="warn"><span class="tag risk">易错</span>只有电场力做功时，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>k</mi></msub><mo>+</mo><msub><mi>E</mi><mi>p</mi></msub></mrow></math> 守恒。电场线方向由正试探电荷受力确定。</p></div></article>
 <article class="card" id="k03-05"><h3><span class="no">5</span><button type="button" title="放大阅读">读懂电学图像</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><table class="data"><tr><th>图像</th><th>斜率或面积给出的量</th></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>φ</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math></td><td>切线斜率的负值为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>x</mi></msub></mrow></math></td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>x</mi></msub></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math></td><td>从 A 到 B 的有向面积为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></mrow></math></td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi></mrow></math></td><td>有向面积为通过截面的净电荷量</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi></mrow></math>（电源）</td><td>直线斜率为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mi>r</mi></mrow></math>，纵截距为电动势</td></tr></table></div></article></div>
-<div class="col"><article class="card" id="k03-06"><h3><span class="no">6</span><button type="button" title="放大阅读">平行板电容器的动态分析</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>=</mo><mfrac><mrow><mi>ε</mi><mi>S</mi></mrow><mi>d</mi></mfrac><mspace width="1em"/><mi>Q</mi><mo>=</mo><mi>C</mi><mi>U</mi><mspace width="1em"/><mi>E</mi><mo>=</mo><mfrac><mi>U</mi><mi>d</mi></mfrac></mrow></math></div><table class="data"><tr><th>只增大间距</th><th>保持不变</th><th>其他量</th></tr><tr><td>接恒压电源</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo separator="true">,</mo><mi>Q</mi><mo separator="true">,</mo><mi>E</mi></mrow></math> 均减小</td></tr><tr><td>充电后断开</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Q</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi></mrow></math> 减小，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi></mrow></math> 增大，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi></mrow></math> 不变</td></tr></table><p><span class="tag tip">妙用</span>忽略边缘效应。断开后由 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>=</mo><mi>Q</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>ε</mi><mi>S</mi><mo stretchy="false">)</mo></mrow></math> 快速判断。</p></div></article>
+<div class="col"><article class="card" id="k03-06"><h3><span class="no">6</span><button type="button" title="放大阅读">平行板电容器的动态分析</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>=</mo><mfrac><mrow><msub><mi>ε</mi><mi>r</mi></msub><mi>S</mi></mrow><mrow><mn>4</mn><mi>π</mi><mi>k</mi><mi>d</mi></mrow></mfrac><mspace width="1em"/><mi>Q</mi><mo>=</mo><mi>C</mi><mi>U</mi><mspace width="1em"/><mi>E</mi><mo>=</mo><mfrac><mi>U</mi><mi>d</mi></mfrac></mrow></math></div><table class="data"><tr><th>只增大间距</th><th>保持不变</th><th>其他量</th></tr><tr><td>接恒压电源</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo separator="true">,</mo><mi>Q</mi><mo separator="true">,</mo><mi>E</mi></mrow></math> 均减小</td></tr><tr><td>充电后断开</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Q</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi></mrow></math> 减小，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi></mrow></math> 增大，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi></mrow></math> 不变</td></tr></table><p><span class="tag tip">妙用</span>忽略边缘效应。断开后由 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>=</mo><mn>4</mn><mi>π</mi><mi>k</mi><mi>Q</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>ε</mi><mi>r</mi></msub><mi>S</mi><mo stretchy="false">)</mo></mrow></math> 快速判断。</p></div></article>
 <article class="card" id="k03-07"><h3><span class="no">7</span><button type="button" title="放大阅读">带电粒子的加速与偏转</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic wide" data-art="deflect" viewBox="0 0 320 112" role="img" aria-label="带电粒子的加速与偏转示意图"><rect x="54" y="12" width="128" height="5" rx="1.5" stroke="#c13e46" fill="#fbd1d0" stroke-width="1.3"/><rect x="54" y="74" width="128" height="5" rx="1.5" stroke="#285aaf" fill="#dfeaff" stroke-width="1.3"/><text x="119" y="10" fill="#c13e46" font-size="12">+   +   +   +</text><text x="123" y="90" fill="#285aaf" font-size="12">−   −   −   −</text><path d="M274 4L274 103" stroke="#64768b" fill="none" stroke-width="1.4" /><path d="M10 42L274 42" stroke="#64768b" fill="none" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M11 42L53 42" stroke="#008173" fill="none" stroke-width="1.4" /><path transform="translate(53 42) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#008173"/><text x="26" y="34" fill="#008173" font-size="12">v₀</text><path d="M54.0 42.0 L55.6 42.0 L57.2 42.0 L58.8 42.0 L60.4 42.0 L62.0 42.1 L63.6 42.1 L65.2 42.2 L66.8 42.2 L68.4 42.3 L70.0 42.3 L71.6 42.4 L73.2 42.4 L74.8 42.5 L76.4 42.6 L78.0 42.7 L79.6 42.8 L81.2 42.9 L82.8 43.0 L84.4 43.1 L86.0 43.2 L87.6 43.4 L89.2 43.5 L90.8 43.7 L92.4 43.8 L94.0 44.0 L95.6 44.1 L97.2 44.3 L98.8 44.4 L100.4 44.6 L102.0 44.8 L103.6 45.0 L105.2 45.2 L106.8 45.4 L108.4 45.6 L110.0 45.8 L111.6 46.0 L113.2 46.3 L114.8 46.5 L116.4 46.8 L118.0 47.0 L119.6 47.3 L121.2 47.5 L122.8 47.8 L124.4 48.0 L126.0 48.3 L127.6 48.6 L129.2 48.9 L130.8 49.2 L132.4 49.5 L134.0 49.8 L135.6 50.1 L137.2 50.4 L138.8 50.8 L140.4 51.1 L142.0 51.4 L143.6 51.8 L145.2 52.1 L146.8 52.5 L148.4 52.9 L150.0 53.2 L151.6 53.6 L153.2 54.0 L154.8 54.4 L156.4 54.8 L158.0 55.2 L159.6 55.6 L161.2 56.0 L162.8 56.4 L164.4 56.9 L166.0 57.3 L167.6 57.7 L169.2 58.2 L170.8 58.6 L172.4 59.1 L174.0 59.6 L175.6 60.0 L177.2 60.5 L178.8 61.0 L180.4 61.5 L182.0 62.0 " stroke="#285aaf" fill="none" stroke-width="2" /><path d="M118 42L274 90.72" stroke="#c13e46" fill="none" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M182 62L274 90.72" stroke="#285aaf" fill="none" stroke-width="1.4" /><path d="M182 18L182 74" stroke="#a5b4c8" fill="none" stroke-width="1.4" stroke-dasharray="3 3"/><text x="194" y="54" fill="#283c57" font-size="12">θ</text><text x="285" y="69" fill="#283c57" font-size="12">Y</text><circle cx="274" cy="90.72" r="3" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><text x="116" y="105" fill="#283c57" font-size="12">L</text><text x="228" y="105" fill="#283c57" font-size="12">D</text><text x="42" y="65" fill="#283c57" font-size="12">d</text></svg><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi><mi>U</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>m</mi><mi>d</mi><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mfrac><mspace width="1em"/><mi>tan</mi><mo>⁡</mo><mi>θ</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi><mi>U</mi><mi>L</mi></mrow><mrow><mi>m</mi><mi>d</mi><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mfrac></mrow></math></div><p><span class="tag ok">适用</span>板长 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi></mrow></math>，间距 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math>，初速度平行极板，不计重力。偏转方向由电荷正负决定。</p><p><span class="tag tip">妙用</span>从静止经电压 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>U</mi><mn>0</mn></msub></mrow></math> 加速后，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mi>U</mi><msup><mi>L</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mi>d</mi><msub><mi>U</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math>。飞出后再前进 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi></mrow></math>，总偏移为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">(</mo><mi>D</mi><mo>+</mo><mi>L</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mi>tan</mi><mo>⁡</mo><mi>θ</mi></mrow></math>。</p></div></article>
 <article class="card" id="k03-08"><h3><span class="no">8</span><button type="button" title="放大阅读">电源的输出功率</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic side" data-art="power" viewBox="0 0 160 110" role="img" aria-label="电源的输出功率示意图"><path d="M19 90L140 90" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(140 90) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M19 90L19 9" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(19 9) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="146" y="94" fill="#283c57" font-size="12">R</text><text x="9" y="14" fill="#283c57" font-size="12">P</text><text x="11" y="102" fill="#64768b" font-size="10">O</text><path d="M19.0 90.0 L20.5 78.3 L22.0 68.5 L23.5 60.4 L25.1 53.6 L26.6 47.9 L28.1 43.2 L29.6 39.2 L31.1 35.8 L32.6 33.1 L34.1 30.7 L35.6 28.8 L37.1 27.2 L38.7 25.9 L40.2 24.8 L41.7 24.0 L43.2 23.3 L44.7 22.8 L46.2 22.4 L47.7 22.2 L49.3 22.1 L50.8 22.0 L52.3 22.0 L53.8 22.1 L55.3 22.3 L56.8 22.5 L58.3 22.7 L59.8 23.0 L61.4 23.3 L62.9 23.7 L64.4 24.0 L65.9 24.4 L67.4 24.8 L68.9 25.3 L70.4 25.7 L71.9 26.1 L73.5 26.6 L75.0 27.0 L76.5 27.5 L78.0 28.0 L79.5 28.5 L81.0 28.9 L82.5 29.4 L84.0 29.9 L85.5 30.4 L87.1 30.8 L88.6 31.3 L90.1 31.8 L91.6 32.2 L93.1 32.7 L94.6 33.2 L96.1 33.6 L97.7 34.1 L99.2 34.5 L100.7 35.0 L102.2 35.4 L103.7 35.9 L105.2 36.3 L106.7 36.7 L108.2 37.2 L109.8 37.6 L111.3 38.0 L112.8 38.4 L114.3 38.8 L115.8 39.2 L117.3 39.6 L118.8 40.0 L120.3 40.4 L121.8 40.8 L123.4 41.1 L124.9 41.5 L126.4 41.9 L127.9 42.3 L129.4 42.6 L130.9 43.0 L132.4 43.3 L133.9 43.7 L135.5 44.0 L137.0 44.3 L138.5 44.7 L140.0 45.0 " stroke="#c13e46" fill="none" stroke-width="2" /><path d="M51 90L51 22" stroke="#64768b" fill="none" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="51" cy="22" r="3" stroke="#c13e46" fill="#c13e46" stroke-width="1.5" stroke-dasharray=""/><text x="51" y="104" fill="#283c57" font-size="12">r</text><text x="85" y="19" fill="#c13e46" font-size="12">Pₘₐₓ</text></svg><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><msup><mi mathvariant="script">E</mi><mn>2</mn></msup><mi>R</mi></mrow><mrow><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mfrac><msup><mi mathvariant="script">E</mi><mn>2</mn></msup><mrow><mn>4</mn><mi>r</mi></mrow></mfrac><mspace width="1em"/><mo stretchy="false">(</mo><mi>R</mi><mo>=</mo><mi>r</mi><mo stretchy="false">)</mo></mrow></math></div><p>正内阻电源接纯电阻。当两不同负载的功率相等，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mn>1</mn></msub><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></math>。</p><p class="warn"><span class="tag risk">易错</span>输出功率最大时效率只有 50%。效率 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>η</mi><mo>=</mo><mi>R</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow></math> 随 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi></mrow></math> 增大而增大。</p></div></article>
 <article class="card" id="k03-09"><h3><span class="no">9</span><button type="button" title="放大阅读">电表改装与伏安法</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><table class="data"><tr><th>用途</th><th>连接和判断</th></tr><tr><td>电压表</td><td>串联 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">/</mi><msub><mi>I</mi><mi>g</mi></msub><mo>−</mo><msub><mi>R</mi><mi>g</mi></msub></mrow></math></td></tr><tr><td>电流表</td><td>并联 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><msub><mi>I</mi><mi>g</mi></msub><msub><mi>R</mi><mi>g</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>I</mi><mo>−</mo><msub><mi>I</mi><mi>g</mi></msub><mo stretchy="false">)</mo></mrow></math></td></tr><tr><td>电流表内接</td><td>电压表多测分压，电阻测量值偏大</td></tr><tr><td>电流表外接</td><td>电流表多测分流，电阻测量值偏小</td></tr></table><p><span class="tag tip">妙用</span>表内阻为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi>A</mi></msub><mo separator="true">,</mo><msub><mi>R</mi><mi>V</mi></msub></mrow></math>，粗略比较 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi>x</mi></msub></mrow></math> 与 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msub><mi>R</mi><mi>A</mi></msub><msub><mi>R</mi><mi>V</mi></msub></mrow></msqrt></mrow></math>，大内小外。</p></div></article>
 <article class="card" id="k03-10"><h3><span class="no">10</span><button type="button" title="放大阅读">非纯电阻电路的能量分配</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mtext>入</mtext></msub><mo>=</mo><mi>U</mi><mi>I</mi><mspace width="1em"/><msub><mi>P</mi><mtext>热</mtext></msub><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow></math></div><p>电动机正常运转时，若只考虑线圈发热，输出机械功率为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mi>I</mi><mo>−</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow></math>。</p><p class="warn"><span class="tag risk">易错</span>电动机正常工作时不能直接用 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>U</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>R</mi></mrow></math> 算总功率。堵转后可按纯电阻模型估算电流。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#b83a24;--end:#e2743a;--offset:2" href="#c03">03</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>05</span></footer></section>
-<section class="sheet chapter" id="c04" style="--tone:#a72134;--end:#db4548;--offset:3" aria-labelledby="title04">
+<a class="flag" style="--tone:#a84a28;--end:#d47850;--offset:2" href="#c03">03</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>05</span></footer></section>
+<section class="sheet chapter" id="c04" style="--tone:#963242;--end:#c45c6c;--offset:3" aria-labelledby="title04">
 <header class="ribbon"><span class="chNo">04</span><div><h2 id="title04">动量守恒定律</h2><p>动量定理 · 碰撞三原则 · 双物体模型 · 人船模型 · 反冲与能量</p></div><span class="vol">选择性必修第一册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>=</mo><mi>m</mi><mi>v</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo>=</mo><mi>F</mi><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>p</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∑</mo><mi>p</mi><mo>=</mo><mo>∑</mo><msup><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><msup><mi>p</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi>m</mi><msub><mi>E</mi><mi>k</mi></msub></mrow></msqrt></mrow></math></div>
 <div class="columns">
@@ -146,8 +679,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k04-09"><h3><span class="no">9</span><button type="button" title="放大阅读">分离与反冲</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><p>静止系统分成两部分，若外力冲量可忽略，两部分动量等大反向。</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>v</mi><mn>1</mn></msub><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>v</mi><mn>2</mn></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><mo>=</mo><mfrac><msub><mi>m</mi><mn>2</mn></msub><msub><mi>m</mi><mn>1</mn></msub></mfrac><mspace width="1em"/><mfrac><msub><mi>E</mi><mrow><mi>k</mi><mn>1</mn></mrow></msub><msub><mi>E</mi><mrow><mi>k</mi><mn>2</mn></mrow></msub></mfrac><mo>=</mo><mfrac><msub><mi>m</mi><mn>2</mn></msub><msub><mi>m</mi><mn>1</mn></msub></mfrac></mrow></math></div><p><span class="tag tip">妙用</span>初动量为零时，质量越小的部分获得的动能越多。</p></div></article>
 <article class="card" id="k04-10"><h3><span class="no">10</span><button type="button" title="放大阅读">动量与能量的联合选用</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><table class="data"><tr><th>问题特征</th><th>优先考虑</th></tr><tr><td>已知时间或求平均冲力</td><td>动量定理、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi></mrow></math> 图面积</td></tr><tr><td>碰撞前后速度</td><td>动量守恒，再补能量或共速条件</td></tr><tr><td>路程、最大高度</td><td>动能定理或机械能守恒</td></tr><tr><td>相对滑动、求生热</td><td>系统能量守恒和相对路程</td></tr></table></div></article></div>
 </div>
-<a class="flag" style="--tone:#a72134;--end:#db4548;--offset:3" href="#c04">04</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>06</span></footer></section>
-<section class="sheet chapter" id="c05" style="--tone:#4a2eb0;--end:#7853dd;--offset:4" aria-labelledby="title05">
+<a class="flag" style="--tone:#963242;--end:#c45c6c;--offset:3" href="#c04">04</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>06</span></footer></section>
+<section class="sheet chapter" id="c05" style="--tone:#4c4685;--end:#766fb0;--offset:4" aria-labelledby="title05">
 <header class="ribbon"><span class="chNo">05</span><div><h2 id="title05">机械振动 · 机械波</h2><p>简谐运动 · 单摆 · 共振 · 波形图 · 多解问题 · 干涉与衍射</p></div><span class="vol">选择性必修第一册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mi>A</mi><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>φ</mi><mo stretchy="false">)</mo></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>=</mo><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>x</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>m</mi><mi>k</mi></mfrac></msqrt></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>l</mi><mi>g</mi></mfrac></msqrt></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo>=</mo><mi>λ</mi><mi>f</mi></mrow></math></div>
 <div class="columns">
@@ -163,8 +696,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k05-10"><h3><span class="no">10</span><button type="button" title="放大阅读">两列同相波的干涉</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic side" data-art="interference" viewBox="0 0 160 110" role="img" aria-label="两列同相波的干涉示意图"><circle cx="54" cy="48" r="11" stroke="#285aaf" fill="none" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="106" cy="48" r="11" stroke="#008173" fill="none" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="54" cy="48" r="22" stroke="#285aaf" fill="none" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="106" cy="48" r="22" stroke="#008173" fill="none" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="54" cy="48" r="33" stroke="#285aaf" fill="none" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="106" cy="48" r="33" stroke="#008173" fill="none" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="54" cy="48" r="44" stroke="#285aaf" fill="none" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="106" cy="48" r="44" stroke="#008173" fill="none" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="54" cy="48" r="3" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><circle cx="106" cy="48" r="3" stroke="#008173" fill="#008173" stroke-width="1.5" stroke-dasharray=""/><path d="M80 4L80 93" stroke="#c13e46" fill="none" stroke-width="1.4" stroke-dasharray="3 2"/><text x="80" y="106" fill="#c13e46" font-size="12">同相波源</text></svg><table class="pairtable"><tr><td>振动加强</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>r</mi><mo>=</mo><mi>n</mi><mi>λ</mi></mrow></math></td></tr><tr><td>振动减弱</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>r</mi><mo>=</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">)</mo><mi>λ</mi></mrow></math></td></tr></table><p><span class="tag ok">适用</span>同频、相位差恒定且振动方向相同。两源反相时对调。振幅相等才可能完全抵消。</p><p class="warn"><span class="tag risk">易错</span>加强点也会经过平衡位置。</p></div></article>
 <article class="card" id="k05-11"><h3><span class="no">11</span><button type="button" title="放大阅读">衍射与多普勒效应</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><p>孔或障碍物的尺寸与波长相近或更小时，衍射现象明显。</p><p>观察者与波源相互靠近时接收频率升高，相互远离时降低。</p><p><span class="tag tip">妙用</span>静止介质中，波源运动可改变前后方波长，介质中的波速仍由介质决定。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#4a2eb0;--end:#7853dd;--offset:4" href="#c05">05</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>07</span></footer></section>
-<section class="sheet chapter" id="c06" style="--tone:#842198;--end:#bd50c8;--offset:5" aria-labelledby="title06">
+<a class="flag" style="--tone:#4c4685;--end:#766fb0;--offset:4" href="#c05">05</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>07</span></footer></section>
+<section class="sheet chapter" id="c06" style="--tone:#78426f;--end:#a66c9c;--offset:5" aria-labelledby="title06">
 <header class="ribbon"><span class="chNo">06</span><div><h2 id="title06">光</h2><p>色散 · 折射定律 · 全反射 · 干涉 · 衍射 · 偏振</p></div><span class="vol">选择性必修第一册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>=</mo><mfrac><mi>c</mi><mi>v</mi></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>n</mi><mn>1</mn></msub><mi>sin</mi><mo>⁡</mo><mi>i</mi><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub><mi>sin</mi><mo>⁡</mo><mi>r</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>sin</mi><mo>⁡</mo><mi>C</mi><mo>=</mo><mfrac><msub><mi>n</mi><mn>2</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo>=</mo><mfrac><mi>v</mi><mi>f</mi></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mfrac><mi>L</mi><mi>d</mi></mfrac><mi>λ</mi></mrow></math></div>
 <div class="columns">
@@ -179,8 +712,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k06-09"><h3><span class="no">9</span><button type="button" title="放大阅读">常见光现象归类</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><table class="data"><tr><th>现象</th><th>主要原理</th></tr><tr><td>海市蜃楼、水中物体看起来较浅</td><td>折射</td></tr><tr><td>光导纤维、全反射棱镜</td><td>全反射</td></tr><tr><td>肥皂膜彩纹、空气劈尖</td><td>薄膜干涉</td></tr><tr><td>障碍物后出现泊松亮斑</td><td>衍射</td></tr><tr><td>偏振镜削弱水面反光</td><td>偏振</td></tr></table></div></article>
 <article class="card" id="k06-10"><h3><span class="no">10</span><button type="button" title="放大阅读">实验测定玻璃折射率</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><p>插针法确定入射光线和折射光线。大头针保持竖直，同侧两针的间距适当大些。</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>⁡</mo><mi>i</mi></mrow><mrow><mi>sin</mi><mo>⁡</mo><mi>r</mi></mrow></mfrac></mrow></math></div><p><span class="tag tip">妙用</span>以 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>sin</mi><mo>⁡</mo><mi>r</mi></mrow></math> 为横轴、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>sin</mi><mo>⁡</mo><mi>i</mi></mrow></math> 为纵轴，拟合直线的斜率为玻璃相对空气的折射率。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#842198;--end:#bd50c8;--offset:5" href="#c06">06</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>08</span></footer></section>
-<section class="sheet chapter" id="c07" style="--tone:#3336ac;--end:#626cd8;--offset:6" aria-labelledby="title07">
+<a class="flag" style="--tone:#78426f;--end:#a66c9c;--offset:5" href="#c06">06</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>08</span></footer></section>
+<section class="sheet chapter" id="c07" style="--tone:#2f4878;--end:#5572ab;--offset:6" aria-labelledby="title07">
 <header class="ribbon"><span class="chNo">07</span><div><h2 id="title07">安培力与洛伦兹力</h2><p>有效长度 · 定圆心 · 求半径 · 算时间 · 动态圆 · 复合场</p></div><span class="vol">选择性必修第二册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo>=</mo><mi>B</mi><mi>I</mi><mi>L</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo>=</mo><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi><mi>v</mi><mi>B</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mrow><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi><mi>B</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>m</mi></mrow><mrow><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi><mi>B</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>=</mo><mfrac><mi>φ</mi><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mi>T</mi></mrow></math></div>
 <div class="columns">
@@ -196,8 +729,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k07-10"><h3><span class="no">10</span><button type="button" title="放大阅读">复合场中的典型运动</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><table class="pairtable"><tr><td>匀速直线</td><td>电场力、重力、磁场力的合力为零</td></tr><tr><td>匀速圆周</td><td>电场力与重力平衡，磁场力提供向心力</td></tr><tr><td>一般曲线</td><td>由电场力和重力做功求速率变化</td></tr></table><p><span class="tag tip">妙用</span>正交匀强电磁场中，可叠加速率为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mi mathvariant="normal">/</mi><mi>B</mi></mrow></math> 的横向漂移与相对该漂移的回旋（初速度垂直磁场，忽略重力）。</p></div></article>
 <article class="card" id="k07-11"><h3><span class="no">11</span><button type="button" title="放大阅读">多解从哪里来</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><p>电荷正负、磁场方向、入射角或转过的圈数未定时，分别画出可能轨迹。优先检查出界顺序与速度方向，剔除已越界的圆弧。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#3336ac;--end:#626cd8;--offset:6" href="#c07">07</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>09</span></footer></section>
-<section class="sheet chapter" id="c08" style="--tone:#14684b;--end:#42a37a;--offset:7" aria-labelledby="title08">
+<a class="flag" style="--tone:#2f4878;--end:#5572ab;--offset:6" href="#c07">07</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>09</span></footer></section>
+<section class="sheet chapter" id="c08" style="--tone:#2d6a4f;--end:#529475;--offset:7" aria-labelledby="title08">
 <header class="ribbon"><span class="chNo">08</span><div><h2 id="title08">电磁感应</h2><p>楞次定律 · 电动势 · 电荷量 · 单棒与双棒 · 焦耳热 · 图像</p></div><span class="vol">选择性必修第二册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><mi>B</mi><mi>S</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">∣</mi><mover accent="true"><mi mathvariant="script">E</mi><mo>ˉ</mo></mover><mi mathvariant="normal">∣</mi><mo>=</mo><mi>N</mi><mfrac><mrow><mi mathvariant="normal">∣</mi><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="script">E</mi><mo>=</mo><mi>B</mi><mi>L</mi><mi>v</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo>=</mo><mfrac><mi mathvariant="script">E</mi><mrow><mi>R</mi><mo>+</mo><mi>r</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo>=</mo><mi>B</mi><mi>I</mi><mi>L</mi></mrow></math></div>
 <div class="columns">
@@ -212,8 +745,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k08-09"><h3><span class="no">9</span><button type="button" title="放大阅读">线框穿过有界磁场的图像</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic wide" data-art="emf" viewBox="0 0 320 92" role="img" aria-label="线框穿过有界磁场的图像示意图"><path d="M22 72L146 72" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(146 72) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M22 72L22 6" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(22 6) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="152" y="76" fill="#283c57" font-size="12">t</text><text x="12" y="11" fill="#283c57" font-size="12">Φ</text><text x="14" y="84" fill="#64768b" font-size="10">O</text><path d="M23 72L56 18H100L133 72" stroke="#285aaf" fill="none" stroke-width="2.5" /><path d="M182 46L304 46" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(304 46) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M182 46L182 7" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(182 7) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="310" y="50" fill="#283c57" font-size="12">t</text><text x="172" y="12" fill="#283c57" font-size="12">e</text><text x="174" y="58" fill="#64768b" font-size="10">O</text><path d="M182 46V78H215V46H259V14H292V46" stroke="#c13e46" fill="none" stroke-width="2.5" /><text x="237" y="90" fill="#64768b" font-size="11">感应电动势</text></svg><p>矩形线框匀速穿过宽于自身的匀强磁场。进入时磁通量线性增加，完全进入后不变，离开时线性减小。</p><p><span class="tag tip">妙用</span>先规定正向，再用 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="script">E</mi><mo>=</mo><mo>−</mo><mi>N</mi><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></math> 判图像的正负。两端脉冲的有向面积相互抵消。</p></div></article>
 <article class="card" id="k08-10"><h3><span class="no">10</span><button type="button" title="放大阅读">自感与线圈中的电流</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi mathvariant="script">E</mi><mo>ˉ</mo></mover><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi>L</mi><mrow><mo fence="true">∣</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>I</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac><mo fence="true">∣</mo></mrow></mrow></math></div><p>通电时自感阻碍电流增大，断电时阻碍电流减小。断开后若有放电回路，线圈中电流最初仍沿原方向。</p><p class="warn"><span class="tag risk">易错</span>小灯泡是否闪亮取决于断电前各支路电流及断电后的回路。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#14684b;--end:#42a37a;--offset:7" href="#c08">08</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>10</span></footer></section>
-<section class="sheet chapter" id="c09" style="--tone:#ad511b;--end:#dc8742;--offset:8" aria-labelledby="title09">
+<a class="flag" style="--tone:#2d6a4f;--end:#529475;--offset:7" href="#c08">08</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>10</span></footer></section>
+<section class="sheet chapter" id="c09" style="--tone:#a86420;--end:#d49048;--offset:8" aria-labelledby="title09">
 <header class="ribbon"><span class="chNo">09</span><div><h2 id="title09">交变电流 · 电磁振荡与电磁波</h2><p>正弦交流 · 四值辨析 · 变压器 · 远距离输电 · LC 振荡 · 电磁波</p></div><span class="vol">选择性必修第二册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi mathvariant="script">E</mi><mi>m</mi></msub><mo>=</mo><mi>N</mi><mi>B</mi><mi>S</mi><mi>ω</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo>=</mo><mfrac><msub><mi>U</mi><mi>m</mi></msub><msqrt><mn>2</mn></msqrt></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><msub><mi>U</mi><mn>1</mn></msub><msub><mi>U</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">C</mi></mrow></msub><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><mi>λ</mi><mi>f</mi></mrow></math></div>
 <div class="columns">
@@ -228,8 +761,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k09-09"><h3><span class="no">9</span><button type="button" title="放大阅读">LC 电磁振荡</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><svg class="pic side" data-art="lc" viewBox="0 0 160 110" role="img" aria-label="LC 电磁振荡示意图"><path d="M26 48V17H125V30M26 62V92H125V75" stroke="#283c57" fill="none" stroke-width="1.6" /><path d="M125 30q14 4.5 0 9" stroke="#c13e46" fill="none" stroke-width="1.6" /><path d="M125 39q14 4.5 0 9" stroke="#c13e46" fill="none" stroke-width="1.6" /><path d="M125 48q14 4.5 0 9" stroke="#c13e46" fill="none" stroke-width="1.6" /><path d="M125 57q14 4.5 0 9" stroke="#c13e46" fill="none" stroke-width="1.6" /><path d="M125 66q14 4.5 0 9" stroke="#c13e46" fill="none" stroke-width="1.6" /><path d="M8 48L44 48" stroke="#285aaf" fill="none" stroke-width="1.4" /><path d="M8 62L44 62" stroke="#285aaf" fill="none" stroke-width="1.4" /><text x="55" y="59" fill="#285aaf" font-size="12">C</text><text x="110" y="56" fill="#c13e46" font-size="12">L</text><path d="M57 17L99 17" stroke="#008173" fill="none" stroke-width="1.4" /><path transform="translate(99 17) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#008173"/><text x="80" y="12" fill="#008173" font-size="12">i</text></svg><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mrow></math></div><p>电容器电荷量最大时电流为零，电场能最大。电容器刚放电完毕时电流最大，磁场能最大。</p><p><span class="tag tip">妙用</span>理想回路中电场能与磁场能之和不变。相邻两次电场能最大相隔 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></math>。</p></div></article>
 <article class="card" id="k09-10"><h3><span class="no">10</span><button type="button" title="放大阅读">电磁波与电磁波谱</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><p>频率从低到高依次为无线电波、红外线、可见光、紫外线、X 射线、γ 射线。</p><p>电磁波是横波，可在真空传播。振荡电路的频率越高，发射电磁波的真空波长越短。</p><p class="warn"><span class="tag risk">易错</span>电磁波进入介质后频率不变，波速和波长可能改变。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#ad511b;--end:#dc8742;--offset:8" href="#c09">09</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>11</span></footer></section>
-<section class="sheet chapter" id="c10" style="--tone:#14627e;--end:#259ab2;--offset:9" aria-labelledby="title10">
+<a class="flag" style="--tone:#a86420;--end:#d49048;--offset:8" href="#c09">09</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>11</span></footer></section>
+<section class="sheet chapter" id="c10" style="--tone:#1e6478;--end:#4591a6;--offset:9" aria-labelledby="title10">
 <header class="ribbon"><span class="chNo">10</span><div><h2 id="title10">热学</h2><p>分子动理论 · 气体实验定律 · 压强 · 热力学定律 · 气体图像</p></div><span class="vol">选择性必修第三册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mfrac><mi>m</mi><mi>M</mi></mfrac><msub><mi>N</mi><mi>A</mi></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">K</mi><mo>=</mo><mi>t</mi><msup><mi mathvariant="normal">/</mi><mo>∘</mo></msup><mi mathvariant="normal">C</mi><mo>+</mo><mn>273.15</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi><mo>+</mo><mi>W</mi></mrow></math></div>
 <div class="columns">
@@ -241,12 +774,12 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k10-06"><h3><span class="no">6</span><button type="button" title="放大阅读">固体与液体</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><table class="data"><tr><th>材料</th><th>熔点</th><th>宏观物理性质</th></tr><tr><td>单晶体</td><td>固定</td><td>某些性质各向异性</td></tr><tr><td>多晶体</td><td>固定</td><td>一般各向同性</td></tr><tr><td>非晶体</td><td>无固定熔点</td><td>一般各向同性</td></tr></table><p>液体表面张力使液面趋于收缩。浸润与否还与固体材料有关。</p></div></article></div>
 <div class="col"><article class="card" id="k10-07"><h3><span class="no">7</span><button type="button" title="放大阅读">气体实验定律与图像</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic wide" data-art="gas" viewBox="0 0 320 92" role="img" aria-label="气体实验定律与图像示意图"><g transform="translate(0 0) scale(0.66)"><path d="M19 105L137 105" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(137 105) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M19 105L19 6" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(19 6) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="143" y="109" fill="#283c57" font-size="12">V</text><text x="9" y="11" fill="#283c57" font-size="12">p</text><text x="11" y="117" fill="#64768b" font-size="10">O</text><path d="M29.0 18.0 L30.3 28.3 L31.7 36.4 L33.0 42.9 L34.4 48.3 L35.7 52.9 L37.0 56.7 L38.4 60.1 L39.7 63.0 L41.0 65.5 L42.4 67.8 L43.7 69.8 L45.0 71.6 L46.4 73.2 L47.7 74.7 L49.1 76.1 L50.4 77.3 L51.7 78.4 L53.1 79.5 L54.4 80.4 L55.8 81.3 L57.1 82.2 L58.4 82.9 L59.8 83.7 L61.1 84.3 L62.4 85.0 L63.8 85.6 L65.1 86.1 L66.5 86.7 L67.8 87.2 L69.1 87.6 L70.5 88.1 L71.8 88.5 L73.1 88.9 L74.5 89.3 L75.8 89.7 L77.2 90.0 L78.5 90.4 L79.8 90.7 L81.2 91.0 L82.5 91.3 L83.8 91.6 L85.2 91.9 L86.5 92.1 L87.8 92.4 L89.2 92.6 L90.5 92.8 L91.9 93.1 L93.2 93.3 L94.5 93.5 L95.9 93.7 L97.2 93.9 L98.5 94.1 L99.9 94.2 L101.2 94.4 L102.6 94.6 L103.9 94.8 L105.2 94.9 L106.6 95.1 L107.9 95.2 L109.3 95.4 L110.6 95.5 L111.9 95.6 L113.3 95.8 L114.6 95.9 L115.9 96.0 L117.3 96.1 L118.6 96.3 L120.0 96.4 L121.3 96.5 L122.6 96.6 L124.0 96.7 L125.3 96.8 L126.6 96.9 L128.0 97.0 L129.3 97.1 L130.7 97.2 L132.0 97.3 L133.3 97.4 L134.7 97.5 L136.0 97.6 " stroke="#285aaf" fill="none" stroke-width="2" /><path d="M38.0 12.9 L39.2 18.5 L40.5 23.4 L41.7 27.8 L42.9 31.8 L44.1 35.3 L45.4 38.6 L46.6 41.5 L47.8 44.2 L49.0 46.7 L50.3 49.0 L51.5 51.1 L52.7 53.1 L53.9 54.9 L55.1 56.6 L56.4 58.2 L57.6 59.7 L58.8 61.1 L60.0 62.4 L61.3 63.6 L62.5 64.8 L63.7 65.9 L65.0 66.9 L66.2 67.9 L67.4 68.8 L68.6 69.7 L69.8 70.6 L71.1 71.4 L72.3 72.2 L73.5 72.9 L74.8 73.6 L76.0 74.3 L77.2 74.9 L78.4 75.6 L79.7 76.1 L80.9 76.7 L82.1 77.3 L83.3 77.8 L84.5 78.3 L85.8 78.8 L87.0 79.3 L88.2 79.7 L89.5 80.2 L90.7 80.6 L91.9 81.0 L93.1 81.4 L94.3 81.8 L95.6 82.1 L96.8 82.5 L98.0 82.9 L99.3 83.2 L100.5 83.5 L101.7 83.8 L102.9 84.1 L104.2 84.4 L105.4 84.7 L106.6 85.0 L107.8 85.3 L109.0 85.6 L110.3 85.8 L111.5 86.1 L112.7 86.3 L114.0 86.6 L115.2 86.8 L116.4 87.0 L117.6 87.3 L118.8 87.5 L120.1 87.7 L121.3 87.9 L122.5 88.1 L123.8 88.3 L125.0 88.5 L126.2 88.7 L127.4 88.9 L128.7 89.0 L129.9 89.2 L131.1 89.4 L132.3 89.6 L133.6 89.7 L134.8 89.9 L136.0 90.0 " stroke="#c13e46" fill="none" stroke-width="2" /><text x="78" y="135" fill="#283c57" font-size="17">等温线</text></g><g transform="translate(107 0) scale(0.66)"><path d="M19 105L137 105" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(137 105) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M19 105L19 6" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(19 6) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="143" y="109" fill="#283c57" font-size="12">T</text><text x="9" y="11" fill="#283c57" font-size="12">p</text><text x="11" y="117" fill="#64768b" font-size="10">O</text><path d="M19 105L83 12" stroke="#c13e46" fill="none" stroke-width="1.4" /><path d="M19 105L135 40" stroke="#285aaf" fill="none" stroke-width="1.4" /><text x="78" y="135" fill="#283c57" font-size="17">等容线</text></g><g transform="translate(214 0) scale(0.66)"><path d="M19 105L137 105" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(137 105) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M19 105L19 6" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(19 6) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="143" y="109" fill="#283c57" font-size="12">T</text><text x="9" y="11" fill="#283c57" font-size="12">V</text><text x="11" y="117" fill="#64768b" font-size="10">O</text><path d="M19 105L83 12" stroke="#c13e46" fill="none" stroke-width="1.4" /><path d="M19 105L135 40" stroke="#285aaf" fill="none" stroke-width="1.4" /><text x="78" y="135" fill="#283c57" font-size="17">等压线</text></g></svg><table class="data"><tr><th>状态变化</th><th>不变量</th><th>判断方法</th></tr><tr><td>等温</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mi>V</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi></mrow></math> 图上离原点较远的等温线温度高</td></tr><tr><td>等容</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mi mathvariant="normal">/</mi><mi>T</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math> 直线越陡，体积越小</td></tr><tr><td>等压</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mi mathvariant="normal">/</mi><mi>T</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math> 直线越陡，压强越小</td></tr></table><p><span class="tag ok">适用</span>同一份理想气体，温度一律换算为开尔文。</p></div></article>
 <article class="card" id="k10-08"><h3><span class="no">8</span><button type="button" title="放大阅读">封闭气体压强的计算</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><svg class="pic side" data-art="piston" viewBox="0 0 160 110" role="img" aria-label="封闭气体压强的计算示意图"><rect x="15" y="40" width="52" height="54" rx="1.5" stroke="none" fill="#daf3ec" stroke-width="1.3"/><path d="M15 14V94H67V14M93 11V94H142V11" stroke="#64768b" fill="none" stroke-width="2" /><rect x="15" y="38" width="52" height="9" rx="1.5" stroke="#285aaf" fill="#dfeaff" stroke-width="1.3"/><path d="M41 15L41 38" stroke="#c13e46" fill="none" stroke-width="1.4" /><path transform="translate(41 38) rotate(90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#c13e46"/><text x="53" y="12" fill="#c13e46" font-size="12">mg</text><rect x="94" y="56" width="47" height="37" rx="1.5" stroke="none" fill="#daf3ec" stroke-width="1.3"/><rect x="94" y="27" width="47" height="29" rx="1.5" stroke="#285aaf" fill="#c3d7e8" stroke-width="1.3"/><text x="117" y="45" fill="#285aaf" font-size="12">液柱</text><text x="41" y="74" fill="#008173" font-size="12">p</text><text x="117" y="78" fill="#008173" font-size="12">p</text></svg><table class="pairtable"><tr><td>竖直活塞</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub><mo>+</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">/</mi><mi>S</mi></mrow></math></td></tr><tr><td>液柱下方</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mtext>下</mtext></msub><mo>=</mo><msub><mi>p</mi><mtext>上</mtext></msub><mo>+</mo><mi>ρ</mi><mi>g</mi><mi>h</mi></mrow></math></td></tr><tr><td>活塞向上加速</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub><mo>+</mo><mi>m</mi><mo stretchy="false">(</mo><mi>g</mi><mo>+</mo><mi>a</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>S</mi></mrow></math></td></tr></table><p><span class="tag ok">适用</span>活塞上方为大气，下方封闭气体，活塞与缸壁无摩擦。液柱静止时，比较同一连通液体同一水平面的压强。</p></div></article>
-<article class="card" id="k10-09"><h3><span class="no">9</span><button type="button" title="放大阅读">热力学第一定律</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi><mo>+</mo><mi>W</mi></mrow></math></div><p>规定吸热为正，外界对气体做功为正。</p><table class="data"><tr><th>过程</th><th>一定质量理想气体的能量关系</th></tr><tr><td>等温</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mn>0</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Q</mi><mo>=</mo><mo>−</mo><mi>W</mi></mrow></math></td></tr><tr><td>等容</td><td>仅有体积功，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>=</mo><mn>0</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi></mrow></math></td></tr><tr><td>等压</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>=</mo><mo>−</mo><mi>p</mi><mi mathvariant="normal">Δ</mi><mi>V</mi></mrow></math></td></tr><tr><td>绝热</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Q</mi><mo>=</mo><mn>0</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>W</mi></mrow></math></td></tr></table><p><span class="tag tip">妙用</span>准静态过程在 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi></mrow></math> 图线上对应的有向面积表示气体对外做功。</p></div></article>
+<article class="card" id="k10-09"><h3><span class="no">9</span><button type="button" title="放大阅读">热力学第一定律</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi><mo>+</mo><mi>W</mi></mrow></math></div><p>规定吸热为正，外界对气体做功为正。</p><table class="data"><tr><th>过程</th><th>一定质量理想气体的能量关系</th></tr><tr><td>等温</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mn>0</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Q</mi><mo>=</mo><mo>−</mo><mi>W</mi></mrow></math></td></tr><tr><td>等容</td><td>仅有体积功，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>=</mo><mn>0</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi></mrow></math></td></tr><tr><td>等压</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>=</mo><mo>−</mo><mi>p</mi><mi mathvariant="normal">Δ</mi><mi>V</mi></mrow></math></td></tr><tr><td>绝热</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Q</mi><mo>=</mo><mn>0</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>W</mi></mrow></math></td></tr></table><p><span class="tag tip">妙用</span>准静态过程在 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math>–<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi></mrow></math> 图线上对应的有向面积表示气体对外做功（与外界对气体做功 W 互为相反数）。</p></div></article>
 <article class="card" id="k10-10"><h3><span class="no">10</span><button type="button" title="放大阅读">变质量问题的处理</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><p>同种理想气体分装或合并，无泄漏时总物质的量守恒。</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>p</mi><mi>V</mi></mrow><mi>T</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mrow><msub><mi>T</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mrow><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><msub><mi>T</mi><mn>2</mn></msub></mfrac></mrow></math></div><p><span class="tag ok">适用</span>右侧为混合前两部分，左侧为最终状态。若各状态温度相同，可直接比较 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mi>V</mi></mrow></math>。</p><p class="warn"><span class="tag risk">易错</span>有充气、抽气时，先圈出整个过程中质量不变的那部分气体。</p></div></article>
 <article class="card" id="k10-11"><h3><span class="no">11</span><button type="button" title="放大阅读">热力学第二定律</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><p>热量不能自发地从低温物体传到高温物体。循环工作的热机不能只从单一热源吸热，把热量全部转化为功而不产生其他影响。</p><p><span class="tag tip">妙用</span>制冷机依靠外界做功向高温环境放热。能量守恒还需结合过程的方向性判断。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#14627e;--end:#259ab2;--offset:9" href="#c10">10</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>12</span></footer></section>
-<section class="sheet chapter" id="c11" style="--tone:#5d2aab;--end:#9460dc;--offset:10" aria-labelledby="title11">
+<a class="flag" style="--tone:#1e6478;--end:#4591a6;--offset:9" href="#c10">10</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>12</span></footer></section>
+<section class="sheet chapter" id="c11" style="--tone:#59417d;--end:#8469ab;--offset:10" aria-labelledby="title11">
 <header class="ribbon"><span class="chNo">11</span><div><h2 id="title11">光电效应 · 波粒二象性</h2><p>能量子 · 光电效应 · 遏止电压 · 康普顿效应 · 物质波</p></div><span class="vol">选择性必修第三册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ε</mi><mo>=</mo><mi>h</mi><mi>ν</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mrow><mi>k</mi><mi>max</mi><mo>⁡</mo></mrow></msub><mo>=</mo><mi>h</mi><mi>ν</mi><mo>−</mo><msub><mi>W</mi><mn>0</mn></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>e</mi><msub><mi>U</mi><mi>c</mi></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>k</mi><mi>max</mi><mo>⁡</mo></mrow></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><mi>h</mi><msub><mi>ν</mi><mi>c</mi></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><mi>p</mi></mfrac></mrow></math></div>
 <div class="columns">
@@ -262,8 +795,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k11-10"><h3><span class="no">10</span><button type="button" title="放大阅读">物质波与加速电压</button><span class="star" aria-label="推荐等级 3 星">★★★</span></h3><div class="inside"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><mi>p</mi></mfrac><mo>=</mo><mfrac><mi>h</mi><msqrt><mrow><mn>2</mn><mi>m</mi><msub><mi>E</mi><mi>k</mi></msub></mrow></msqrt></mfrac></mrow></math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><msqrt><mrow><mn>2</mn><mi>m</mi><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi><mi>U</mi></mrow></msqrt></mfrac></mrow></math></div><p><span class="tag ok">适用</span>非相对论粒子从静止经电势差大小 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi></mrow></math> 加速。动量越大，德布罗意波长越短。</p><p><span class="tag tip">妙用</span>电子衍射说明实物粒子也有波动性。</p></div></article>
 <article class="card" id="k11-11"><h3><span class="no">11</span><button type="button" title="放大阅读">人物与关键贡献</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><table class="pairtable"><tr><td>普朗克</td><td>提出能量量子化假说</td></tr><tr><td>爱因斯坦</td><td>提出光量子假说，解释光电效应</td></tr><tr><td>康普顿</td><td>研究 X 射线散射中的波长变化</td></tr><tr><td>德布罗意</td><td>提出物质波假说</td></tr></table></div></article></div>
 </div>
-<a class="flag" style="--tone:#5d2aab;--end:#9460dc;--offset:10" href="#c11">11</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>13</span></footer></section>
-<section class="sheet chapter" id="c12" style="--tone:#af203e;--end:#e8536f;--offset:11" aria-labelledby="title12">
+<a class="flag" style="--tone:#59417d;--end:#8469ab;--offset:10" href="#c11">11</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>13</span></footer></section>
+<section class="sheet chapter" id="c12" style="--tone:#9c3850;--end:#c9627a;--offset:11" aria-labelledby="title12">
 <header class="ribbon"><span class="chNo">12</span><div><h2 id="title12">原子结构 · 玻尔模型</h2><p>粒子散射 · 氢原子能级 · 跃迁规则 · 电离与激发 · 光谱</p></div><span class="vol">选择性必修第三册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mi>ν</mi><mo>=</mo><msub><mi>E</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>f</mi></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mfrac><msub><mi>E</mi><mn>1</mn></msub><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>r</mi><mi>n</mi></msub><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup><msub><mi>r</mi><mn>1</mn></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>=</mo><mo>−</mo><mn>13.6</mn><mtext> </mtext><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>≈</mo><mn>0.053</mn><mtext> </mtext><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">m</mi></mrow></mrow></math></div>
 <div class="columns">
@@ -278,8 +811,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k12-09"><h3><span class="no">9</span><button type="button" title="放大阅读">发射光谱与吸收光谱</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><table class="pairtable"><tr><td>发射光谱</td><td>稀薄原子气体发光，出现特征亮线</td></tr><tr><td>吸收光谱</td><td>连续光通过较冷气体，特定频率处变暗</td></tr></table><p><span class="tag tip">妙用</span>同一种元素的特征谱线可用于光谱分析。吸收和发射对应相同的能级差。</p></div></article>
 <article class="card" id="k12-10"><h3><span class="no">10</span><button type="button" title="放大阅读">玻尔模型的适用范围</button><span class="star" aria-label="推荐等级 1 星">★</span></h3><div class="inside"><p>玻尔模型能解释氢原子和类氢离子的部分光谱规律。现代量子理论用概率分布描述核外电子，不能把电子云理解为经典轨道的照片。</p></div></article></div>
 </div>
-<a class="flag" style="--tone:#af203e;--end:#e8536f;--offset:11" href="#c12">12</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>14</span></footer></section>
-<section class="sheet chapter" id="c13" style="--tone:#247045;--end:#48a165;--offset:12" aria-labelledby="title13">
+<a class="flag" style="--tone:#9c3850;--end:#c9627a;--offset:11" href="#c12">12</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>14</span></footer></section>
+<section class="sheet chapter" id="c13" style="--tone:#3d6b47;--end:#64966e;--offset:12" aria-labelledby="title13">
 <header class="ribbon"><span class="chNo">13</span><div><h2 id="title13">原子核</h2><p>天然放射 · 衰变规律 · 半衰期 · 质量亏损 · 比结合能 · 能量分配</p></div><span class="vol">选择性必修第三册</span></header>
 <div class="laws"><span class="tag ">原始规律</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>=</mo><mi>Z</mi><mo>+</mo><mi>N</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mi>t</mi></msub><mo>=</mo><msub><mi>N</mi><mn>0</mn></msub><msup><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mrow><mi>t</mi><mi mathvariant="normal">/</mi><mi>T</mi></mrow></msup></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mtext> </mtext><mi mathvariant="normal">u</mi><mtext> </mtext><msup><mi>c</mi><mn>2</mn></msup><mo>≈</mo><mn>931.5</mn><mtext> </mtext><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow></math></div>
 <div class="columns">
@@ -294,8 +827,8 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k13-09"><h3><span class="no">9</span><button type="button" title="放大阅读">放射性同位素的应用</button><span class="star" aria-label="推荐等级 2 星">★★</span></h3><div class="inside"><p>利用同位素的放射性可进行示踪。已知母核初始含量与剩余比例，可用半衰期估算年代。</p><p class="warn"><span class="tag risk">易错</span>若样品和外界仍交换母核，简单的封闭体系衰变模型可能失效。</p></div></article>
 <article class="card" id="k13-10"><h3><span class="no">10</span><button type="button" title="放大阅读">原子核物理学史</button><span class="star" aria-label="推荐等级 1 星">★</span></h3><div class="inside"><table class="pairtable"><tr><td>贝克勒尔</td><td>发现天然放射现象</td></tr><tr><td>卢瑟福</td><td>提出核式结构，发现质子</td></tr><tr><td>查德威克</td><td>发现中子</td></tr><tr><td>居里夫妇</td><td>发现钋和镭</td></tr></table></div></article></div>
 </div>
-<a class="flag" style="--tone:#247045;--end:#48a165;--offset:12" href="#c13">13</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>15</span></footer></section>
-<section class="sheet chapter compare" id="c14" style="--tone:#164b79;--end:#397fa8;--offset:13" aria-labelledby="title14">
+<a class="flag" style="--tone:#3d6b47;--end:#64966e;--offset:12" href="#c13">13</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>15</span></footer></section>
+<section class="sheet chapter compare" id="c14" style="--tone:#2c4154;--end:#516d85;--offset:13" aria-labelledby="title14">
 <header class="ribbon"><span class="chNo">14</span><div><h2 id="title14">易混概念辨析</h2><p>18 组容易混淆的概念，每组一张卡</p></div><span class="vol">考前必看</span></header>
 
 <div class="columns">
@@ -309,7 +842,7 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k14-08"><h3><span class="no">8</span><button type="button" title="放大阅读">系统动量守恒 · 机械能守恒</button></h3><div class="inside"><table class="pairtable"><tr><td>动量</td><td>合外力为零时系统动量守恒，碰撞可损失机械能。</td></tr><tr><td>机械能</td><td>只有重力和系统内弹力做功时守恒，总动量可以改变。</td></tr></table></div></article>
 <article class="card" id="k14-09"><h3><span class="no">9</span><button type="button" title="放大阅读">振动方向 · 波传播方向</button></h3><div class="inside"><table class="pairtable"><tr><td>振动</td><td>质点在平衡位置附近运动，方向可周期性改变。</td></tr><tr><td>传播</td><td>波形传播的方向。横波中二者垂直，纵波中二者平行。</td></tr></table></div></article></div>
 <div class="col"><article class="card" id="k14-10"><h3><span class="no">10</span><button type="button" title="放大阅读">电场强度 · 电势</button></h3><div class="inside"><table class="pairtable"><tr><td>场强</td><td>矢量，指向电势降低最快的方向，大小看电势的空间变化率。</td></tr><tr><td>电势</td><td>标量，与零电势的选择有关。电势为零处场强未必为零。</td></tr></table></div></article>
-<article class="card" id="k14-11"><h3><span class="no">11</span><button type="button" title="放大阅读">定义式 · 决定式</button></h3><div class="inside"><table class="pairtable"><tr><td>定义式</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>=</mo><mi>F</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>=</mo><mi>Q</mi><mi mathvariant="normal">/</mi><mi>U</mi></mrow></math>。试探电荷或所带电量不决定场强或电容。</td></tr><tr><td>决定式</td><td>点电荷场强 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>=</mo><mi>k</mi><mi mathvariant="normal">∣</mi><mi>Q</mi><mi mathvariant="normal">∣</mi><mi mathvariant="normal">/</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math>，平行板电容 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>=</mo><mi>ε</mi><mi>S</mi><mi mathvariant="normal">/</mi><mi>d</mi></mrow></math>。</td></tr></table></div></article>
+<article class="card" id="k14-11"><h3><span class="no">11</span><button type="button" title="放大阅读">定义式 · 决定式</button></h3><div class="inside"><table class="pairtable"><tr><td>定义式</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>=</mo><mi>F</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>=</mo><mi>Q</mi><mi mathvariant="normal">/</mi><mi>U</mi></mrow></math>。试探电荷或所带电量不决定场强或电容。</td></tr><tr><td>决定式</td><td>点电荷场强 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>=</mo><mi>k</mi><mi mathvariant="normal">∣</mi><mi>Q</mi><mi mathvariant="normal">∣</mi><mi mathvariant="normal">/</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math>，平行板电容 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>=</mo><msub><mi>ε</mi><mi>r</mi></msub><mi>S</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mi>π</mi><mi>k</mi><mi>d</mi><mo stretchy="false">)</mo></mrow></math>。</td></tr></table></div></article>
 <article class="card" id="k14-12"><h3><span class="no">12</span><button type="button" title="放大阅读">电动势 · 路端电压</button></h3><div class="inside"><table class="pairtable"><tr><td>电动势</td><td>描述电源将其他形式能转化为电能的本领。</td></tr><tr><td>路端电压</td><td>放电时 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo>=</mo><mi mathvariant="script">E</mi><mo>−</mo><mi>I</mi><mi>r</mi></mrow></math>。开路时等于电动势，理想短路时为零。</td></tr></table></div></article>
 <article class="card" id="k14-13"><h3><span class="no">13</span><button type="button" title="放大阅读">安培力 · 洛伦兹力</button></h3><div class="inside"><table class="pairtable"><tr><td>安培力</td><td>磁场对通电导线的作用力，能对运动的导体做功。</td></tr><tr><td>洛伦兹力</td><td>磁场力始终垂直于带电粒子速度，不改变粒子速率。</td></tr></table></div></article>
 <article class="card" id="k14-14"><h3><span class="no">14</span><button type="button" title="放大阅读">磁通量 · 变化量 · 变化率</button></h3><div class="inside"><svg class="pic side" data-art="flux" viewBox="0 0 160 110" role="img" aria-label="磁通量 · 变化量 · 变化率示意图"><path d="M19 52L139 52" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(139 52) rotate(0)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><path d="M19 52L19 8" stroke="#283c57" fill="none" stroke-width="1.4" /><path transform="translate(19 8) rotate(-90)" d="M0 0L-7 -3L-6 0L-7 3Z" fill="#283c57"/><text x="145" y="56" fill="#283c57" font-size="12">t</text><text x="9" y="13" fill="#283c57" font-size="12">Φ</text><text x="11" y="64" fill="#64768b" font-size="10">O</text><path d="M19.0 21.0 L20.5 21.1 L22.0 21.4 L23.5 22.0 L25.0 22.7 L26.5 23.7 L28.0 24.9 L29.5 26.2 L31.0 27.8 L32.5 29.5 L34.0 31.3 L35.5 33.4 L37.0 35.5 L38.5 37.8 L40.0 40.1 L41.5 42.6 L43.0 45.1 L44.5 47.7 L46.0 50.3 L47.5 52.9 L49.0 55.5 L50.5 58.0 L52.0 60.6 L53.5 63.1 L55.0 65.5 L56.5 67.8 L58.0 69.9 L59.5 72.0 L61.0 73.9 L62.5 75.7 L64.0 77.3 L65.5 78.7 L67.0 79.9 L68.5 81.0 L70.0 81.8 L71.5 82.4 L73.0 82.8 L74.5 83.0 L76.0 83.0 L77.5 82.7 L79.0 82.2 L80.5 81.5 L82.0 80.6 L83.5 79.5 L85.0 78.2 L86.5 76.8 L88.0 75.1 L89.5 73.3 L91.0 71.3 L92.5 69.2 L94.0 67.0 L95.5 64.7 L97.0 62.2 L98.5 59.7 L100.0 57.2 L101.5 54.6 L103.0 52.0 L104.5 49.4 L106.0 46.8 L107.5 44.3 L109.0 41.8 L110.5 39.3 L112.0 37.0 L113.5 34.8 L115.0 32.7 L116.5 30.7 L118.0 28.9 L119.5 27.2 L121.0 25.8 L122.5 24.5 L124.0 23.4 L125.5 22.5 L127.0 21.8 L128.5 21.3 L130.0 21.0 L131.5 21.0 L133.0 21.2 L134.5 21.6 L136.0 22.2 L137.5 23.0 L139.0 24.1 " stroke="#008173" fill="none" stroke-width="2" /><path d="M47 11L47 90" stroke="#a5b4c8" fill="none" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M75 52L75 84" stroke="#a5b4c8" fill="none" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="47" cy="52" r="3" stroke="#c13e46" fill="#c13e46" stroke-width="1.5" stroke-dasharray=""/><circle cx="75" cy="83" r="3" stroke="#285aaf" fill="#285aaf" stroke-width="1.5" stroke-dasharray=""/><text x="104" y="102" fill="#285aaf" font-size="10">变化率为零</text><text x="85" y="17" fill="#c13e46" font-size="10">变化率绝对值最大</text></svg><table class="pairtable"><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Φ</mi></mrow></math></td><td>磁场穿过某一面的磁通量。</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi></mrow></math></td><td>决定定电阻回路的感应净电荷量。</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></math></td><td>决定平均感应电动势。</td></tr></table></div></article>
@@ -318,7 +851,7 @@ dialog{width:min(650px,94vw);padding:0;max-height:85dvh;border:none;box-shadow:0
 <article class="card" id="k14-17"><h3><span class="no">17</span><button type="button" title="放大阅读">光的频率 · 光的强度</button></h3><div class="inside"><table class="pairtable"><tr><td>频率</td><td>决定单个光子的能量，决定能否超过光电效应阈值。</td></tr><tr><td>强度</td><td>同频时，光强越大，单位面积单位时间内入射的光子越多。</td></tr></table></div></article>
 <article class="card" id="k14-18"><h3><span class="no">18</span><button type="button" title="放大阅读">结合能 · 比结合能</button></h3><div class="inside"><table class="pairtable"><tr><td>结合能</td><td>原子核拆成自由核子所需能量，与核子总数有关。</td></tr><tr><td>比结合能</td><td>结合能除以质量数，比较核子平均结合的牢固程度。</td></tr></table></div></article></div>
 </div>
-<a class="flag" style="--tone:#164b79;--end:#397fa8;--offset:13" href="#c14">14</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>16</span></footer></section>
+<a class="flag" style="--tone:#2c4154;--end:#516d85;--offset:13" href="#c14">14</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>16</span></footer></section>
 </main>
 <dialog id="search" aria-label="搜索结论"><div class="row"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg><input id="keyword" type="search" placeholder="输入关键词，如平抛、变压器" aria-label="搜索关键词" autocomplete="off"><button class="close" aria-label="关闭搜索"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div><div class="matches"><h2 aria-live="polite">查找结论</h2><div class="results"></div></div></dialog>
 <dialog class="focusCard" id="focus" aria-labelledby="fcLabel"><div class="row"><strong id="fcLabel"></strong><button class="close" aria-label="关闭放大阅读"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div><div id="slot"></div><div class="nextrow"><button class="ctrl" id="lastCard"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>上一张</button><button class="ctrl" id="nextCard">下一张<svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></dialog>
