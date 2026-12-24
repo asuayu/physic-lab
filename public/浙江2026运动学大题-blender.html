@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a121d">
+<meta name="description" content="2026年6月浙江高考物理第16题 Blender 5.3 精密 3D 装置展示页（GLB），与原版实验剧场并存保留。">
+<title>U型轨道与传送带折返 · Blender 精密模型版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#e6eef7;background:#070d16;font:15.5px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:auto;padding:18px 22px 36px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav .links{display:flex;gap:16px;flex-wrap:wrap}
+a{color:#7cc4fa;text-decoration:none;font-size:14px}
+a:hover{text-decoration:underline}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:20px 0 14px}
+.eyebrow{font-size:12.5px;letter-spacing:.12em;color:#f5c56b;margin-bottom:4px}
+h1{font-size:clamp(22px,2.8vw,32px);margin:0;color:#f5f9ff;letter-spacing:.03em}
+header p{margin:4px 0 0;color:#9bb2c9;font-size:14.5px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#1a2230;border:1px solid #4d4228;color:#f5c56b;font-size:12.5px;font-weight:600;white-space:nowrap}
+.panel{background:#0a121d;border:1px solid #22354d;border-radius:16px;overflow:hidden;box-shadow:0 20px 54px rgba(0,0,0,.4)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;min-height:360px;background:#0a121d}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.hud{position:absolute;left:14px;bottom:12px;padding:5px 12px;border-radius:999px;background:rgba(7,13,22,.78);border:1px solid rgba(245,197,107,.28);color:#d7e3f0;font-size:12.5px;pointer-events:none;backdrop-filter:blur(6px)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #1e3046;background:#0d1724}
+.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{border:1px solid #2d4664;background:#142336;color:#dce9f7;font:inherit;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:#1d344e;border-color:#5a84b2}
+button[aria-pressed=true]{background:#805a17;border-color:#f5c56b;color:#fff}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:16px}
+.card{background:#0d1724;border:1px solid #1e3248;border-radius:12px;padding:14px 16px}
+.card h2{font-size:14.5px;margin:0 0 6px;color:#f5d592}
+.card p{margin:0;color:#9eb5cc;font-size:13.5px;line-height:1.65}
+@media(max-width:640px){main{padding:12px 12px 28px}.stage{min-height:290px}.controls{padding:10px 12px}}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <div class="links">
+      <a href="/浙江2026运动学大题.html">← 返回原版完整实验剧场（含分步板书）</a>
+    </div>
+    <a href="/">返回展厅</a>
+  </nav>
+
+  <header>
+    <div>
+      <div class="eyebrow">2026 浙江高考第 16 题 · Blender 5.3 精密仪器建模</div>
+      <h1>U 型轨道与传送带折返 · Blender 模型版</h1>
+      <p>与原版并存保留：按题目真实比例（<code>L_AB = L_FG = 0.5 m</code>、<code>L_BF = 1.75 m</code>、<code>R = 0.3 m</code>）建模导出为 343 KB 的 <code>.glb</code>。</p>
+    </div>
+    <span class="badge">● 倒角黄铜护壁 · 光学轨道</span>
+  </header>
+
+  <section class="panel">
+    <div class="stage">
+      <canvas id="viewport" aria-label="2026浙江高考第16题 Blender 精密3D装置"></canvas>
+      <div class="hud" id="status">正在加载 Blender 精密模型…</div>
+    </div>
+    <div class="controls">
+      <div class="group" role="group" aria-label="预设视角">
+        <button type="button" data-view="oblique">立体全景</button>
+        <button type="button" data-view="top">俯视全轨</button>
+        <button type="button" data-view="belt">近看传送带 AB</button>
+        <button type="button" data-view="spring">近看弹簧 FG</button>
+      </div>
+      <div class="group">
+        <button type="button" id="toggleAuto" aria-pressed="false">▶ 自动环绕</button>
+        <button type="button" id="resetView">↺ 复位</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="card">
+      <h2>Blender 建模细节</h2>
+      <p>阳极氧化铝重型实验底座（倒角边缘）+ 6 根黄铜支撑柱 + 工业级橡胶传送带（凸起导向条、双黄铜滚筒与钢轴）+ 高透光学 U 型滑轨 + 拉丝黄铜半圆护壁 + 精密螺旋金属弹簧 + 琥珀金物块 a(m) 与钴蓝钢物块 b(5m)。</p>
+    </div>
+    <div class="card">
+      <h2>核心答案速查</h2>
+      <p>静止传送带时：首次过 B 点 <code>v_B = 3 m/s</code>；过 D 点侧壁弹力 <code>N = 3 N</code>；首碰后弹簧最大弹性势能 <code>E_p = 0.25 J</code>。传送带 <code>3 m/s</code> 向右传动时，<code>Δt = 2.25 s = 2¼ T</code> 二次碰撞发生在 FG 压缩段。</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="/exercise/zj2026-blender-viewer.mjs"></script>
+</body>
+</html>
