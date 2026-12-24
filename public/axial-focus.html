@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三维磁聚焦 · 一个回旋周期</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f48;background:#eef4f7;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1160px;margin:auto;padding:18px 22px 36px}
+nav,header,.row,.controls,.scale{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between}
+a{color:#356082;text-decoration:none;font-size:14px}
+header{justify-content:space-between;margin:22px 0 16px}
+h1{font-size:clamp(24px,3vw,35px);margin:0;letter-spacing:1px}
+p{margin:3px 0;color:#48657a}
+section{background:white;border:1px solid #d5e1ea;border-radius:20px;overflow:hidden}
+.row{justify-content:space-between;padding:16px 22px}
+.legend{display:flex;gap:18px;color:#135cc1;font-weight:600}
+.legend span:last-child{color:#007d70}
+output{font:600 18px Cambria,serif;color:#17466e;font-variant-numeric:tabular-nums}
+.plots{display:grid;grid-template-columns:1.65fr 1fr}
+canvas{display:block;width:100%;height:auto}
+#end{border-left:1px solid #e0e9ef}
+#note{padding:12px;text-align:center;background:#eff8fc;color:#12476a;font-weight:600}
+.controls{padding:20px 22px 12px}
+button{border:1px solid #c7d8e5;color:#19496c;background:white;font:inherit;cursor:pointer;padding:7px 15px;border-radius:10px}
+button:hover,button[aria-pressed=true]{background:#e6f3fd;border-color:#1872bc}
+#play{background:#125bbb;color:white;min-width:98px}
+.scale{flex:1;min-width:185px}
+input{width:100%;accent-color:#155fc0;cursor:pointer;margin:0}
+label{display:flex;align-items:center;gap:12px}
+#angle{width:110px}
+footer{margin-top:14px;padding:0 6px}
+b{font-weight:650}
+@media(max-width:700px){main{padding:12px 9px}.plots{grid-template-columns:1fr}#end{border-left:0;border-top:1px solid #e0e9ef;max-width:365px;margin:auto}.row,.controls{padding:12px;gap:7px}button{padding:6px 10px}body{font-size:14px}header{margin:14px 4px}output{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/有界磁场旋转圆.html">← 有界单磁场全模型</a><a href="/">返回展厅</a></nav>
+<header><div><h1>三维磁聚焦</h1><p>两电子从同一点出发，轴向速度相同，横向速度不同。</p></div>
+<label>观察角 <input type="range" id="angle" min="0" max="78" value="65"><output id="angleOut">65°</output></label></header>
+<section>
+<div id="visual">
+<div class="row"><div class="legend"><span>● 电子 A　ρ</span><span>● 电子 B　0.6ρ</span></div><output id="phase" aria-label="时间与转角"></output></div>
+<div class="plots"><canvas id="space" width="1320" height="800" aria-label="一周螺旋运动的空间投影"></canvas><canvas id="end" width="800" height="800" aria-label="从磁场正向看横截面，两电子分别绕行一圈"></canvas></div>
+<div id="note"></div></div>
+<div class="controls"><button id="play">播放</button><div class="scale"><span>0</span><input aria-label="回旋角度" id="time" type="range" min="0" max="360" step="1" value="0" style="flex:1"><span>T</span></div><button id="again">回到起点</button></div>
+<div class="row" id="stops"><b>分步观察</b><button data-step="90">¼ T</button><button data-step="180">½ T</button><button data-step="270">¾ T</button><button data-step="360">一整圈</button></div>
+</section>
+<footer><b>为什么同时聚焦？</b><p>横向速度越大，回旋半径 ρ = mv⊥/(eB) 越大，但回旋周期 T = 2πm/(eB) 相同。经过一个周期，两电子沿磁场前进相同的距离 L = v∥T，横向位移同时归零。</p>
+<p>观察角从正侧视起算。灰色虚线表示磁场轴，浅色轨迹表示尚未走过的部分。右图把横向运动投影到同一个端面上。</p></footer>
+</main>
+<script type="module" src="/magnetic-models/axial-focus.mjs"></script>
+</body></html>
