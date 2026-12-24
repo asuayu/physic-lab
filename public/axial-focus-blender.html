@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1522">
+<meta name="description" content="Blender 5.3 建模导出的三维磁聚焦双电子螺旋轨道 GLB 互动展示页，与原版实时参数版并存对比。">
+<title>三维磁聚焦 · Blender 3D 模型版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#e6eef7;background:#09111c;font:15.5px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:auto;padding:18px 22px 36px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav .links{display:flex;gap:16px;flex-wrap:wrap}
+a{color:#7cc4fa;text-decoration:none;font-size:14px}
+a:hover{text-decoration:underline}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:20px 0 14px}
+.eyebrow{font-size:12.5px;letter-spacing:.12em;color:#7ca0c4;text-transform:uppercase;margin-bottom:4px}
+h1{font-size:clamp(22px,2.8vw,32px);margin:0;color:#f5f9ff;letter-spacing:.04em}
+header p{margin:4px 0 0;color:#9bb2c9;font-size:14.5px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#13253a;border:1px solid #294566;color:#7cc4fa;font-size:12.5px;font-weight:600;white-space:nowrap}
+.panel{background:#0c1522;border:1px solid #22354d;border-radius:16px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;min-height:360px;background:#0c1522}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.hud{position:absolute;left:14px;bottom:12px;padding:5px 12px;border-radius:999px;background:rgba(9,17,28,.76);border:1px solid rgba(124,196,250,.22);color:#c3d7ec;font-size:12.5px;pointer-events:none;backdrop-filter:blur(6px)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #1e3046;background:#0f1a29}
+.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{border:1px solid #2d4664;background:#152538;color:#dce9f7;font:inherit;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:#1d344e;border-color:#4b78a8}
+button[aria-pressed=true]{background:#1b5a94;border-color:#5ea8e8;color:#fff}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.card{background:#0f1a29;border:1px solid #1f334a;border-radius:12px;padding:14px 16px}
+.card h2{font-size:14.5px;margin:0 0 6px;color:#dbeaff}
+.card p{margin:0;color:#9ab1c8;font-size:13.5px;line-height:1.65}
+.card a{font-weight:600}
+@media(max-width:640px){main{padding:12px 12px 28px}.stage{min-height:290px}.controls{padding:10px 12px}}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <div class="links">
+      <a href="/axial-focus.html">← 对比原版实时参数版（Three.js）</a>
+      <a href="/有界磁场旋转圆.html">有界单磁场全模型</a>
+    </div>
+    <a href="/">返回展厅</a>
+  </nav>
+
+  <header>
+    <div>
+      <div class="eyebrow">Blender 5.3 · glTF 2.0 (.glb) 导出演示</div>
+      <h1>三维磁聚焦 · Blender 模型版</h1>
+      <p>与原版 <code>axial-focus.html</code> 并存保留：本页直接加载 Blender 建模导出的 <code>axial-focus-blender.glb</code>。</p>
+    </div>
+    <span class="badge">● 本地零外部依赖 · GLB</span>
+  </header>
+
+  <section class="panel">
+    <div class="stage">
+      <canvas id="viewport" aria-label="Blender 三维磁聚焦 GLB 模型交互视图"></canvas>
+      <div class="hud" id="status">正在加载 Blender GLB 模型…</div>
+    </div>
+    <div class="controls">
+      <div class="group" role="group" aria-label="预设视角">
+        <button type="button" data-view="oblique">立体 3/4</button>
+        <button type="button" data-view="side">正侧视</button>
+        <button type="button" data-view="end">端视（沿 B）</button>
+        <button type="button" data-view="top">俯视</button>
+      </div>
+      <div class="group">
+        <button type="button" id="toggleAuto" aria-pressed="true">⏸ 暂停自转</button>
+        <button type="button" id="resetView">↺ 复位</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="card">
+      <h2>与原版有什么区别？</h2>
+      <p>原版 <a href="/axial-focus.html">axial-focus.html</a> 用纯代码实时生成几何体，支持时间滑块、¼T 分步跳转与端面联动；本页直接加载 Blender 导出的 <code>.glb</code> PBR 材质模型，适合展示复杂仪器与高质感静态/预设资产。</p>
+    </div>
+    <div class="card">
+      <h2>物理规律回顾</h2>
+      <p>两电子从 O′ 点出发，轴向速度 <code>v∥</code> 相同、横向速度不同。回旋半径 <code>ρ = mv⊥/(eB)</code> 不同，但回旋周期 <code>T = 2πm/(eB)</code> 相同，经过一个周期后同时聚焦于 O 点。</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="/magnetic-models/axial-focus-blender.mjs"></script>
+</body>
+</html>
