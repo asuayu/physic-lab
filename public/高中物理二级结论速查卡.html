@@ -426,6 +426,68 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
 .focusCard .nextrow{display:flex;justify-content:space-between;margin-top:14px;font-size:14.5px}
 .focusCard .ctrl{background:#efece4}
 .focusCard .card h3{font-size:1.02em}
+.focusCard .card h3 .demoBadge{display:none}
+/* Interactive Card Demos (Scheme C) */
+.demoBadge{
+  font:600 .66em/1.45 "PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--tone);
+  background:var(--mist);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:.04em .52em;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.demoBox{
+  margin-top:.8em;
+  border:1px solid var(--border);
+  border-top:3px solid var(--tone);
+  border-radius:8px;
+  background:#fff;
+  padding:.7em .85em;
+  font-size:14px;
+}
+.demoHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.5em;flex-wrap:wrap}
+.demoTitle{font-weight:700;color:var(--ink);font-size:13.5px;letter-spacing:.04em}
+.demoLabLink{
+  font-size:12.5px;
+  font-weight:600;
+  color:#fff;
+  background:var(--tone);
+  padding:4px 11px;
+  border-radius:999px;
+  transition:opacity .15s;
+}
+.demoLabLink:hover{opacity:.88;color:#fff}
+.demoStage{display:flex;justify-content:center;background:#faf9f6;border:1px solid #ece7dc;border-radius:6px;padding:6px}
+.demoCanvas{display:block;border-radius:4px}
+.demoControls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:9px}
+.demoSlider{display:flex;flex-direction:column;gap:2px;flex:1 1 135px;min-width:120px;font-size:12px;color:var(--ink-muted)}
+.demoSliderHead{display:flex;justify-content:space-between;gap:6px}
+.demoSliderHead strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.demoSlider input[type=range]{width:100%;accent-color:var(--tone);cursor:pointer;height:18px}
+.demoBtn{
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid var(--border-strong);
+  background:#f4f1ea;
+  color:var(--ink-main);
+  font-size:12.5px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.demoBtn:hover{background:#e7e2d7;color:var(--brand)}
+.demoReadout{
+  margin-top:8px;
+  padding:6px 10px;
+  border-radius:5px;
+  background:#f7f5f0;
+  color:#2b3a48;
+  font-size:12.5px;
+  line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+.demoOnlyLab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-muted)}
 
 /* Responsive */
 @media screen and (max-width:1180px){
@@ -507,7 +569,7 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
 @media print{
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none!important;transition:none!important}
   html,body{background:#fff!important;background-image:none!important;margin:0!important;padding:0!important;font-size:12px}
-  .top,.rail,dialog,.footer a,.hint,.onscreen{display:none!important}
+  .top,.rail,dialog,.footer a,.hint,.onscreen,.demoBadge,.demoBox{display:none!important}
   .sheet{background:#fff;display:flex;flex-direction:column;width:210mm;height:296.5mm;break-after:page;break-inside:avoid;margin:0;padding:8mm 10mm 6.2mm 9.5mm;border:none;border-radius:0;font-size:12.2px}
   .sheet:last-child{margin:0;break-after:auto}
   .cover{padding:20mm 16mm 12mm 20mm;background:#fdfcf9;justify-content:space-between;position:relative;overflow:hidden;border-left:6mm solid #132a3e}
@@ -882,7 +944,9 @@ function expand(index){
  $('#slot').className=sect.classList.contains('compare')?'compare':'';
  $('#slot').replaceChildren(card);$('#lastCard').disabled=idx===0;$('#nextCard').disabled=idx===cards.length-1;
  if(!focus.open)focus.showModal();focus.scrollTop=0;
+ window.CardDemos?.mount(original.id,sect.style.getPropertyValue('--tone').trim());
 }
+focus.addEventListener('close',()=>window.CardDemos?.unmount());
 $('#lastCard').onclick=()=>expand(idx-1);$('#nextCard').onclick=()=>expand(idx+1);
 for (const d of [focus,search]){
  d.querySelector('.close').onclick=()=>d.close();
@@ -926,4 +990,5 @@ document.addEventListener('keydown',ev=>{
 })();
 
 </script>
+<script src="/scripts/card-demos.js" defer></script>
 </body></html>
