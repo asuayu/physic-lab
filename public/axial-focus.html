@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>三维磁聚焦 · 一个回旋周期</title>
+<title>三维磁聚焦 · 3D 螺旋运动</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#142f48;background:#eef4f7;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
@@ -34,23 +34,32 @@ label{display:flex;align-items:center;gap:12px}
 footer{margin-top:14px;padding:0 6px}
 b{font-weight:650}
 @media(max-width:700px){main{padding:12px 9px}.plots{grid-template-columns:1fr}#end{border-left:0;border-top:1px solid #e0e9ef;max-width:365px;margin:auto}.row,.controls{padding:12px;gap:7px}button{padding:6px 10px}body{font-size:14px}header{margin:14px 4px}output{font-size:16px}}
+.views{display:flex;gap:6px}.scene{position:relative;min-width:0}
+#space{touch-action:none;cursor:grab}#space:active{cursor:grabbing}
+.hint{position:absolute;top:4%;right:4%;pointer-events:none;color:#526f85;font-size:13px}
+.ruler{position:absolute;bottom:3%;left:6%;width:88%;display:flex;gap:12px;align-items:center;font-family:Cambria,serif;pointer-events:none}
+.rail{flex:1;background:#d9e5ec;height:4px;border-radius:4px}
+.rail i{display:block;background:#cb5c16;height:4px;position:relative}
+.rail i:after{content:"";width:10px;height:10px;border-radius:50%;position:absolute;right:-5px;top:-3px;background:#cb5c16}
+#distance{min-width:6em;font-size:16px}
+@media(max-width:700px){.hint{font-size:11px}#distance{font-size:14px}.ruler{bottom:1%}}
 </style>
 </head>
 <body>
 <main>
 <nav><a href="/有界磁场旋转圆.html">← 有界单磁场全模型</a><a href="/">返回展厅</a></nav>
 <header><div><h1>三维磁聚焦</h1><p>两电子从同一点出发，轴向速度相同，横向速度不同。</p></div>
-<label>观察角 <input type="range" id="angle" min="0" max="78" value="65"><output id="angleOut">65°</output></label></header>
+<div class="views"><button id="oblique">立体</button><button id="side">正侧视</button><button id="along">端视</button></div></header>
 <section>
 <div id="visual">
 <div class="row"><div class="legend"><span>● 电子 A　ρ</span><span>● 电子 B　0.6ρ</span></div><output id="phase" aria-label="时间与转角"></output></div>
-<div class="plots"><canvas id="space" width="1320" height="800" aria-label="一周螺旋运动的空间投影"></canvas><canvas id="end" width="800" height="800" aria-label="从磁场正向看横截面，两电子分别绕行一圈"></canvas></div>
+<div class="plots"><div class="scene"><canvas id="space" tabindex="0" title="拖动或用方向键旋转，双击复位" width="1320" height="800" aria-label="可旋转的三维螺旋轨迹"></canvas><div class="hint">拖动旋转 · 双击复位</div><div class="ruler"><span>O′</span><div class="rail"><i id="progress"></i></div><span>O</span><output id="distance"></output></div></div><canvas id="end" width="800" height="800" aria-label="从磁场正向看横截面，两电子分别绕行一圈"></canvas></div>
 <div id="note"></div></div>
 <div class="controls"><button id="play">播放</button><div class="scale"><span>0</span><input aria-label="回旋角度" id="time" type="range" min="0" max="360" step="1" value="0" style="flex:1"><span>T</span></div><button id="again">回到起点</button></div>
 <div class="row" id="stops"><b>分步观察</b><button data-step="90">¼ T</button><button data-step="180">½ T</button><button data-step="270">¾ T</button><button data-step="360">一整圈</button></div>
 </section>
 <footer><b>为什么同时聚焦？</b><p>横向速度越大，回旋半径 ρ = mv⊥/(eB) 越大，但回旋周期 T = 2πm/(eB) 相同。经过一个周期，两电子沿磁场前进相同的距离 L = v∥T，横向位移同时归零。</p>
-<p>观察角从正侧视起算。灰色虚线表示磁场轴，浅色轨迹表示尚未走过的部分。右图把横向运动投影到同一个端面上。</p></footer>
+<p>浅色圆框标示电子 A 的回旋截面。橙点标出电子在磁场轴上的位置。斜看时轨迹可能向左回折，切到「正侧视」就能看出轴向运动始终向前。端面图沿磁场反方向观察，磁场朝向观察者。</p></footer>
 </main>
 <script type="module" src="/magnetic-models/axial-focus.mjs"></script>
 </body></html>
