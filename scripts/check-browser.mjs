@@ -89,6 +89,12 @@ try {
             assetFailures.length = 0;
             await page.goto(new URL(path, baseUrl).href, { waitUntil: "networkidle" });
             if (experimentPaths.has(path)) {
+                if (path === "/浙江2026运动学大题.html") {
+                    assert.equal(await page.locator("#paperView").isVisible(), true, `${path} should open on the exam paper view`);
+                    assert.equal(await page.locator("#labView").isHidden(), true, `${path} should not auto-jump to 3D lab view`);
+                    await page.locator("#enterLabBtn").click();
+                    await page.locator("#labView").waitFor({ state: "visible" });
+                }
                 await page.waitForFunction(() => [...document.querySelectorAll("canvas, svg[data-lab-export]")].some((surface) => {
                     const box = surface.getBoundingClientRect();
                     return box.width > 0 && box.height > 0 && (surface.localName === "svg"
