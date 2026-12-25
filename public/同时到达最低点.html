@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="竖直圆周上的点以相同速率射向圆心，在自由落体参考系中观察收缩圆，所有小球同时汇聚于最低点。">
+  <title>竖直圆周等速射心：同时到达最低点</title>
+  <link rel="stylesheet" href="/lab-common.css">
+  <script src="/lab-runtime.js"></script>
+  <style>
+    :root{--bg:#07111f;--panel:#101c2d;--line:#26374d;--text:#edf6ff;--muted:#91a4bb;--cyan:#39d5ff;--gold:#ffc857;--pink:#ff6b9e;--green:#55e6a5}
+    *{box-sizing:border-box}
+    body{margin:0;height:100vh;overflow:hidden;display:flex;background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+    .controls{width:366px;flex:0 0 auto;padding:20px 22px;background:linear-gradient(180deg,#132238,#0d1828);border-right:1px solid var(--line);overflow:auto;box-shadow:12px 0 35px #0005;z-index:2}
+    h1{font-size:1.3rem;margin:0 0 5px}
+    .lead{margin:0 0 12px;color:var(--muted);font-size:.85rem;line-height:1.5}
+    .formula{padding:10px;margin:10px 0 14px;border:1px solid #2b4a66;border-radius:11px;background:#071421;color:#cceeff;text-align:center;font-family:Cambria,"Times New Roman",serif;font-size:.95rem;line-height:1.6}
+    .formula strong{display:block;color:var(--gold);font-size:1.05rem}
+    .formula small{display:block;color:#8da4ba;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:.74rem;margin-top:2px}
+    .group{margin:10px 0}
+    .group label{display:flex;justify-content:space-between;color:var(--muted);font-size:.84rem;margin-bottom:4px}
+    .value{color:var(--cyan);font-variant-numeric:tabular-nums;font-weight:700}
+    input[type=range]{width:100%;accent-color:var(--cyan)}
+    .speed-row{display:flex;gap:8px;align-items:center}
+    .speed-row input{flex:1}
+    .mini-btn{border:1px solid #35506d;border-radius:7px;background:#1b3049;color:#dff3ff;padding:4px 8px;font-size:.75rem;cursor:pointer;white-space:nowrap}
+    .mini-btn:hover{border-color:var(--cyan);color:#fff}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+    .checks label{font-size:.8rem;color:#c7d5e5;display:flex;align-items:center;gap:6px;cursor:pointer}
+    .buttons{display:grid;grid-template-columns:1.2fr .8fr;gap:8px;margin-top:4px}
+    .buttons button{border:1px solid #35506d;border-radius:9px;background:#1b3049;color:var(--text);padding:10px 5px;cursor:pointer;font-weight:700}
+    .buttons .primary{background:var(--cyan);color:#05202c;border-color:transparent}
+    .buttons .primary.running{background:var(--gold)}
+    details{margin-top:14px;border-top:1px solid var(--line);padding-top:11px}
+    summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:.9rem}
+    .derivation{color:#b7c6d8;font-size:.8rem;line-height:1.65}
+    .derivation .eq{display:block;color:#eaf6ff;text-align:center;font-family:Cambria,"Times New Roman",serif;margin:6px 0}
+    .note{padding:8px 10px;border-left:3px solid var(--gold);background:#ffc85710;border-radius:0 7px 7px 0;margin:8px 0 0}
+    .stage{position:relative;flex:1;min-width:0;min-height:0}
+    canvas{display:block;width:100%;height:100%}
+    .home{position:absolute;right:16px;top:14px;color:#b9c9d9;text-decoration:none;background:#0b1726dd;border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:.82rem}
+    .readout{position:absolute;left:18px;top:17px;min-width:215px;background:#081522e8;border:1px solid #29445e;border-radius:12px;backdrop-filter:blur(8px);font-size:.8rem;line-height:1.62;color:#adc0d4;box-shadow:0 8px 30px #0004;overflow:hidden;z-index:4;user-select:none}
+    .readout-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:7px 7px 6px 12px;background:#13273a;cursor:grab;touch-action:none}
+    .readout-head:active{cursor:grabbing}
+    .readout-title{color:var(--text);font-size:.78rem;font-weight:700;letter-spacing:.04em}
+    .readout-min{all:unset;display:grid;place-items:center;width:25px;height:23px;min-height:0!important;border:1px solid #35516b;border-radius:6px;color:#bdd0e0;background:#1d354c;cursor:pointer;font-size:16px;line-height:1}
+    .readout-min:hover{color:#fff;border-color:var(--cyan)}
+    .readout-body{padding:9px 13px 11px;white-space:nowrap}
+    .readout-body b{color:var(--text)}
+    .readout.collapsed{min-width:150px}
+    .readout.collapsed .readout-body{display:none}
+    .legend{position:absolute;right:17px;bottom:14px;display:flex;gap:11px;flex-wrap:wrap;padding:8px 11px;background:#081522cc;border:1px solid var(--line);border-radius:9px;color:#b7c8d9;font-size:.76rem}
+    .swatch{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;border-radius:4px}
+    @media(max-width:900px){body{height:100dvh;flex-direction:column}.controls{width:100%;max-height:46dvh;padding:12px 15px}.lead,details{display:none}.stage{min-height:54dvh}.readout{left:9px;top:9px}.legend{display:none}}
+  </style>
+</head>
+<body>
+  <aside class="controls">
+    <h1>竖直圆周等速射心</h1>
+    <p class="lead">竖直圆面上的点同时以相同速率射向圆心，观察自由落体参考系中的“收缩圆”与同时汇聚。</p>
+    <div class="formula" id="formula">
+      <strong>v₀* = √(gR/2) ， T = √(2R/g)</strong>
+      <span>r<sub>i</sub>(t) = C + (1 − v₀t/R)(P<sub>i</sub> − C) − ½gt² ĵ</span>
+      <small id="statusNote">当前恰好同时汇聚于圆周最低点 B</small>
+    </div>
+    <div class="group"><label>圆半径 R <span class="value" id="rText"></span></label><input id="radius" type="range" min="1" max="5" step="0.1" value="2"></div>
+    <div class="group"><label>重力加速度 g <span class="value" id="gText"></span></label><input id="g" type="range" min="1.6" max="15" step="0.1" value="9.8"></div>
+    <div class="group"><label>发射点数 N <span class="value" id="nText"></span></label><input id="count" type="range" min="6" max="36" step="2" value="16"></div>
+    <div class="group">
+      <label>初速倍率 k = v₀ / v₀* <span class="value" id="kText"></span></label>
+      <div class="speed-row">
+        <input id="ratio" type="range" min="0.6" max="1.6" step="0.02" value="1">
+        <button type="button" class="mini-btn" id="resetSpeed">设为 √(gR/2)</button>
+      </div>
+    </div>
+    <div class="group"><label>播放倍速 <span class="value" id="playText"></span></label><input id="playSpeed" type="range" min="0.1" max="1" step="0.05" value="0.3"></div>
+    <div class="group"><label>时间进度 t <span class="value" id="tText"></span></label><input id="scrub" type="range" min="0" max="1" step="0.001" value="0"></div>
+    <div class="checks">
+      <label><input id="showTrails" type="checkbox" checked>显示轨迹</label>
+      <label><input id="showShrink" type="checkbox" checked>显示下落的收缩圆</label>
+      <label><input id="showVel" type="checkbox">显示速度矢量</label>
+      <label><input id="showAim" type="checkbox" checked>显示初速方向</label>
+    </div>
+    <div class="buttons">
+      <button class="primary" id="togglePlay" type="button">▶ 播放</button>
+      <button id="resetTime" type="button">↻ 重置</button>
+    </div>
+    <details open>
+      <summary>公式推导与参考系解释</summary>
+      <div class="derivation">
+        <p>以圆心 C 为参考原点（y 轴向上），圆周上任一点 P<sub>i</sub> 沿指向圆心的单位矢量射出，运动方程为：</p>
+        <span class="eq">r<sub>i</sub>(t) = C + (1 − v₀t/R)(P<sub>i</sub> − C) − (0, ½gt²)</span>
+        <p>在自由落体参考系中看，所有点均以速率 v₀ 沿半径匀速直线射向圆心 C(t) = C − (0, ½gt²)，始终共圆于半径为 R − v₀t 的收缩圆。</p>
+        <p>当 T = R/v₀ 时，收缩圆半径缩为 0，所有质点同时在圆心正下方 ½gT² = gR²/(2v₀²) 处相遇。</p>
+        <span class="eq">令 ½gT² = R ⇒ v₀* = √(gR/2)，T = √(2R/g)</span>
+        <p class="note">特例检验：最低点竖直上抛再落回，往返时间 T = 2v₀*/g = √(2R/g)；左右端点水平位移 R、竖直下落 ½gT² = R，同样到达最低点 B。</p>
+      </div>
+    </details>
+  </aside>
+  <main class="stage" id="stage">
+    <canvas id="canvas" aria-label="竖直圆周等速射心同时到达最低点动画演示"></canvas>
+    <a class="home" href="/">⌂ 返回展厅</a>
+    <div class="readout" id="readout">
+      <div class="readout-head" id="readoutDrag">
+        <span class="readout-title">运动数据</span>
+        <button class="readout-min" id="readoutMin" type="button" title="最小化运动数据" aria-label="最小化运动数据" aria-expanded="true">−</button>
+      </div>
+      <div class="readout-body" id="readoutBody"></div>
+    </div>
+    <div class="legend">
+      <span><i class="swatch" style="background:#39d5ff"></i>初始圆 / 粒子</span>
+      <span><i class="swatch" style="background:#55e6a5"></i>收缩圆 C(t)</span>
+      <span><i class="swatch" style="background:#ffc857"></i>最低点 B / 汇聚点</span>
+      <span><i class="swatch" style="background:#ff6b9e"></i>速度矢量</span>
+    </div>
+  </main>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), ctx = canvas.getContext('2d'), stage = $('stage');
+const ui = {
+  radius: $('radius'), g: $('g'), count: $('count'), ratio: $('ratio'),
+  playSpeed: $('playSpeed'), scrub: $('scrub'),
+  showTrails: $('showTrails'), showShrink: $('showShrink'),
+  showVel: $('showVel'), showAim: $('showAim'),
+  togglePlay: $('togglePlay'), resetTime: $('resetTime'), resetSpeed: $('resetSpeed')
+};
+const readout = $('readout'), readoutDrag = $('readoutDrag'), readoutMin = $('readoutMin'), readoutBody = $('readoutBody');
+let sim = { playing: false, t: 0 }, dpr = 1, W = 0, H = 0, animation = null;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+function params() {
+  const R = +ui.radius.value, g = +ui.g.value, N = +ui.count.value, k = +ui.ratio.value;
+  const vStar = Math.sqrt(g * R / 2), v0 = k * vStar, T = R / v0;
+  const meetDrop = 0.5 * g * T * T; // R / k^2
+  return { R, g, N, k, vStar, v0, T, meetDrop, playRate: +ui.playSpeed.value };
+}
+
+function particlePos(p, phi, t) {
+  const shrink = 1 - p.v0 * t / p.R;
+  const x = shrink * p.R * Math.cos(phi);
+  const y = shrink * p.R * Math.sin(phi) - 0.5 * p.g * t * t;
+  return { x, y };
+}
+
+function particleVel(p, phi, t) {
+  return { vx: -p.v0 * Math.cos(phi), vy: -p.v0 * Math.sin(phi) - p.g * t };
+}
+
+function viewTransform(p) {
+  const lowestY = Math.min(-p.R, -p.meetDrop);
+  const topY = p.R + 0.15 * p.R;
+  const botY = lowestY - 0.22 * p.R;
+  const spanY = topY - botY;
+  const spanX = 2.4 * p.R;
+  const padX = 56, padTop = 44, padBot = 48;
+  const s = Math.max(12, Math.min((W - padX * 2) / spanX, (H - padTop - padBot) / spanY));
+  const cx = W * 0.5 + (W > 700 ? 35 : 0);
+  const cy = padTop + topY * s + (H - padTop - padBot - spanY * s) * 0.5;
+  return { s, cx, cy };
+}
+
+function toPx(M, x, y) { return [M.cx + x * M.s, M.cy - y * M.s]; }
+
+function resize() {
+  const r = stage.getBoundingClientRect();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+function drawArrow(x1, y1, x2, y2, color) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+  if (len < 3) return;
+  const ux = dx / len, uy = dy / len, head = Math.min(8, len * 0.35);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * (ux + 0.45 * uy), y2 - head * (uy - 0.45 * ux));
+  ctx.lineTo(x2 - head * (ux - 0.45 * uy), y2 - head * (uy + 0.45 * ux));
+  ctx.closePath(); ctx.fill();
+}
+
+function draw() {
+  if (!W || !H) return;
+  const p = params(), M = viewTransform(p), t = clamp(sim.t, 0, p.T);
+  ctx.clearRect(0, 0, W, H);
+
+  // Subtle vertical axis through C
+  const [cxPx, cyPx] = toPx(M, 0, 0);
+  const [, bxPx] = [0, toPx(M, 0, -p.R)[1]];
+  const [, meetPx] = [0, toPx(M, 0, -p.meetDrop)[1]];
+  ctx.strokeStyle = '#1b2d44'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cxPx, 20); ctx.lineTo(cxPx, H - 20); ctx.stroke();
+
+  // Original circle
+  ctx.strokeStyle = 'rgba(57, 213, 255, 0.35)'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.arc(cxPx, cyPx, p.R * M.s, 0, Math.PI * 2); ctx.stroke();
+
+  // Center C and Lowest point B
+  ctx.fillStyle = '#91a4bb'; ctx.beginPath(); ctx.arc(cxPx, cyPx, 3.5, 0, Math.PI * 2); ctx.fill();
+  ctx.font = '12px "Segoe UI", sans-serif'; ctx.fillText('C', cxPx + 7, cyPx - 5);
+
+  ctx.fillStyle = '#ffc857'; ctx.beginPath(); ctx.arc(cxPx, bxPx, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillText('B (最低点)', cxPx + 8, bxPx + 4);
+
+  if (Math.abs(p.k - 1) > 0.015) {
+    ctx.strokeStyle = 'rgba(255, 107, 158, 0.65)'; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.arc(cxPx, meetPx, 6, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ff9ec0';
+    ctx.fillText(p.k > 1 ? '汇聚点 (在 B 上方)' : '汇聚点 (在 B 下方)', cxPx + 10, meetPx + 4);
+  }
+
+  // Aim lines P_i -> C
+  if (ui.showAim.checked) {
+    ctx.strokeStyle = 'rgba(145, 164, 187, 0.18)'; ctx.lineWidth = 1; ctx.setLineDash([4, 5]);
+    for (let i = 0; i < p.N; i++) {
+      const phi = (i / p.N) * Math.PI * 2 - Math.PI / 2;
+      const [px, py] = toPx(M, p.R * Math.cos(phi), p.R * Math.sin(phi));
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cxPx, cyPx); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+  // Falling shrinking circle C(t)
+  const drop = 0.5 * p.g * t * t;
+  const rShrink = Math.max(0, p.R - p.v0 * t);
+  const [ctX, ctY] = toPx(M, 0, -drop);
+  if (ui.showShrink.checked) {
+    if (rShrink > 0.005) {
+      ctx.strokeStyle = 'rgba(85, 230, 165, 0.78)'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.arc(ctX, ctY, rShrink * M.s, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.fillStyle = '#55e6a5'; ctx.beginPath(); ctx.arc(ctX, ctY, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText('C(t)', ctX + 8, ctY - 4);
+  }
+
+  // Trails, particles, velocity vectors
+  const steps = Math.max(12, Math.ceil((t / p.T) * 48));
+  const vScale = Math.min(34, 0.25 * p.R * M.s) / Math.max(p.v0, 1);
+  for (let i = 0; i < p.N; i++) {
+    const phi = (i / p.N) * Math.PI * 2 - Math.PI / 2;
+    const hue = Math.round((i / p.N) * 360);
+    const col = `hsl(${hue}, 88%, 64%)`;
+    if (ui.showTrails.checked && t > 1e-4) {
+      ctx.strokeStyle = `hsla(${hue}, 85%, 64%, 0.55)`; ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      for (let sIdx = 0; sIdx <= steps; sIdx++) {
+        const ts = (t * sIdx) / steps;
+        const pos = particlePos(p, phi, ts);
+        const [px, py] = toPx(M, pos.x, pos.y);
+        if (sIdx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    const pos = particlePos(p, phi, t);
+    const [px, py] = toPx(M, pos.x, pos.y);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 4.8, 0, Math.PI * 2); ctx.fill();
+    if (ui.showVel.checked) {
+      const vel = particleVel(p, phi, t);
+      drawArrow(px, py, px + vel.vx * vScale, py - vel.vy * vScale, '#ff6b9e');
+    }
+  }
+
+  // Convergence flash at t = T
+  if (t >= p.T - 1e-4) {
+    ctx.strokeStyle = '#ffc857'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(cxPx, meetPx, 15, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#ffc857'; ctx.font = 'bold 13px "Segoe UI", sans-serif';
+    ctx.fillText('同时到达!', cxPx + 20, meetPx + 4);
+  }
+  updateUI(p, t, rShrink, drop);
+}
+function updateUI(p, t, rShrink, drop) {
+  $('rText').textContent = `${p.R.toFixed(1)} m`;
+  $('gText').textContent = `${p.g.toFixed(1)} m/s²`;
+  $('nText').textContent = `${p.N}`;
+  $('kText').textContent = `${p.k.toFixed(2)}× (v₀=${p.v0.toFixed(2)} m/s)`;
+  $('playText').textContent = `${p.playRate.toFixed(2)}×`;
+  $('tText').textContent = `${t.toFixed(3)} / ${p.T.toFixed(3)} s`;
+  ui.scrub.value = p.T > 0 ? clamp(t / p.T, 0, 1) : 0;
+
+  const note = $('statusNote');
+  if (Math.abs(p.k - 1) <= 0.015) {
+    note.textContent = '当前 k ≈ 1：所有质点同时汇聚于圆周最低点 B';
+    note.style.color = '#55e6a5';
+  } else if (p.k > 1) {
+    note.textContent = `当前 k > 1：汇聚点距圆心 ${p.meetDrop.toFixed(2)} m，在最低点 B 上方`;
+    note.style.color = '#ffc857';
+  } else {
+    note.textContent = `当前 k < 1：汇聚点距圆心 ${p.meetDrop.toFixed(2)} m，在最低点 B 下方`;
+    note.style.color = '#ff6b9e';
+  }
+
+  readoutBody.innerHTML =
+    `t = <b>${t.toFixed(3)} s</b> / T = <b>${p.T.toFixed(3)} s</b><br>` +
+    `v₀ = <b>${p.v0.toFixed(2)} m/s</b> (v₀* = ${p.vStar.toFixed(2)})<br>` +
+    `收缩圆半径 = <b>${rShrink.toFixed(2)} m</b><br>` +
+    `圆心下落 ½gt² = <b>${drop.toFixed(2)} m</b>`;
+}
+
+function setPlaying(on) {
+  sim.playing = on;
+  ui.togglePlay.textContent = on ? '⏸ 暂停' : '▶ 播放';
+  ui.togglePlay.classList.toggle('running', on);
+}
+
+ui.togglePlay.onclick = () => {
+  const p = params();
+  if (!sim.playing && sim.t >= p.T - 1e-4) sim.t = 0;
+  setPlaying(!sim.playing);
+};
+ui.resetTime.onclick = () => { setPlaying(false); sim.t = 0; draw(); };
+ui.resetSpeed.onclick = () => { ui.ratio.value = '1'; sim.t = Math.min(sim.t, params().T); draw(); };
+ui.scrub.oninput = () => { setPlaying(false); sim.t = +ui.scrub.value * params().T; draw(); };
+[ui.radius, ui.g, ui.count, ui.ratio, ui.playSpeed, ui.showTrails, ui.showShrink, ui.showVel, ui.showAim].forEach(el => {
+  el.addEventListener('input', () => { sim.t = clamp(sim.t, 0, params().T); draw(); });
+});
+
+readoutMin.onclick = e => {
+  e.stopPropagation();
+  const c = readout.classList.toggle('collapsed');
+  readoutMin.textContent = c ? '+' : '−';
+  readoutMin.setAttribute('aria-expanded', String(!c));
+};
+readoutDrag.addEventListener('pointerdown', e => {
+  if (e.target === readoutMin) return;
+  e.preventDefault();
+  const box = readout.getBoundingClientRect(), area = stage.getBoundingClientRect();
+  const dx = e.clientX - box.left, dy = e.clientY - box.top;
+  readoutDrag.setPointerCapture(e.pointerId);
+  const move = ev => {
+    readout.style.left = clamp(ev.clientX - area.left - dx, 8, Math.max(8, area.width - readout.offsetWidth - 8)) + 'px';
+    readout.style.top = clamp(ev.clientY - area.top - dy, 8, Math.max(8, area.height - readout.offsetHeight - 8)) + 'px';
+  };
+  readoutDrag.addEventListener('pointermove', move);
+  readoutDrag.addEventListener('pointerup', () => readoutDrag.removeEventListener('pointermove', move), { once: true });
+});
+
+function advance(dt) {
+  if (!sim.playing) return;
+  const p = params();
+  sim.t += dt * p.playRate;
+  if (sim.t >= p.T) { sim.t = p.T; setPlaying(false); }
+}
+
+animation = PhysicsLab.createAnimation({ update: advance, render: draw, isActive: () => sim.playing });
+window.addEventListener('resize', resize);
+resize();
+animation.start();
+</script>
+</body>
+</html>

@@ -5,6 +5,13 @@
     "color": "#f59e0b",
     "animations": [
       {
+        "title": "竖直圆周等速射心：同时到达最低点",
+        "desc": "圆周各点以相同速率 √(gR/2) 射向圆心，在自由落体参考系中看收缩圆，所有小球同时汇聚于最低点。",
+        "image": "/covers/isochronous-circle.svg",
+        "link": "/同时到达最低点.html",
+        "publishedAt": "2026-12-25T23:10:00+08:00"
+      },
+      {
         "title": "速度矢端图：实际空间与速度空间",
         "desc": "平移速度箭头，同步观察平抛运动、匀速圆周运动和摆线运动的轨迹与速度圆。",
         "image": "/covers/velocity-space.svg",

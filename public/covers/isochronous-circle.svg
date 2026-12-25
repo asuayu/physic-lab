@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#142942"/>
+      <stop offset="100%" stop-color="#07111f"/>
+    </radialGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#39d5ff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffc857" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="320" cy="148" r="92" fill="none" stroke="#39d5ff" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="320" cy="186" r="54" fill="none" stroke="#55e6a5" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g fill="none" stroke-width="2.2" stroke-linecap="round">
+    <path d="M 320 56 Q 320 148 320 240" stroke="#39d5ff" stroke-opacity="0.85"/>
+    <path d="M 255 83 Q 290 135 320 240" stroke="#55e6a5" stroke-opacity="0.85"/>
+    <path d="M 385 83 Q 350 135 320 240" stroke="#55e6a5" stroke-opacity="0.85"/>
+    <path d="M 228 148 Q 285 152 320 240" stroke="#ffc857" stroke-opacity="0.9"/>
+    <path d="M 412 148 Q 355 152 320 240" stroke="#ffc857" stroke-opacity="0.9"/>
+    <path d="M 255 213 Q 290 198 320 240" stroke="#ff6b9e" stroke-opacity="0.9"/>
+    <path d="M 385 213 Q 350 198 320 240" stroke="#ff6b9e" stroke-opacity="0.9"/>
+  </g>
+  <circle cx="320" cy="148" r="4" fill="#91a4bb"/>
+  <circle cx="320" cy="240" r="14" fill="none" stroke="#ffc857" stroke-width="2" stroke-opacity="0.7"/>
+  <circle cx="320" cy="240" r="6" fill="#ffc857"/>
+  <g fill="#edf6ff">
+    <circle cx="320" cy="56" r="4" fill="#39d5ff"/>
+    <circle cx="255" cy="83" r="4" fill="#55e6a5"/>
+    <circle cx="385" cy="83" r="4" fill="#55e6a5"/>
+    <circle cx="228" cy="148" r="4" fill="#ffc857"/>
+    <circle cx="412" cy="148" r="4" fill="#ffc857"/>
+    <circle cx="255" cy="213" r="4" fill="#ff6b9e"/>
+    <circle cx="385" cy="213" r="4" fill="#ff6b9e"/>
+  </g>
+  <text x="320" y="294" text-anchor="middle" fill="#edf6ff" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22" font-weight="700">竖直圆周等速射心 · 同时到达最低点</text>
+  <text x="320" y="324" text-anchor="middle" fill="#39d5ff" font-family="Cambria, Times New Roman, serif" font-size="16">v₀ = √(gR/2)   ·   T = √(2R/g)</text>
+</svg>
