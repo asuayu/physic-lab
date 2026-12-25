@@ -54,40 +54,65 @@ export function createZJ2026Stage(container) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1.4, 0.1, 100);
-    const hemi = new THREE.HemisphereLight(0xffe8c2, 0x1e293b, 0.95);
-    const lamp = new THREE.DirectionalLight(0xffdfb0, 1.65);
-    lamp.position.set(7, 11, 5);
-    const rim = new THREE.DirectionalLight(0x7dd3fc, 0.72);
-    rim.position.set(-8, 6, -6);
-    scene.add(hemi, lamp, rim);
+    const hemi = new THREE.HemisphereLight(0xffe9cc, 0x162232, 1.05);
+    const lamp = new THREE.DirectionalLight(0xffebd0, 2.15);
+    lamp.position.set(6, 11, 6);
+    const fill = new THREE.DirectionalLight(0x93c5fd, 1.05);
+    fill.position.set(-7, 6, 4);
+    const rim = new THREE.DirectionalLight(0xe0f2fe, 0.95);
+    rim.position.set(0, 6, -8);
+    scene.add(hemi, lamp, fill, rim);
 
-    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a24c, metalness: 0.78, roughness: 0.24 });
+    const plinthMat = new THREE.MeshStandardMaterial({ color: 0x1b2430, metalness: 0.62, roughness: 0.34 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a44d, metalness: 0.86, roughness: 0.22 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.2 });
     const glassMat = new THREE.MeshPhysicalMaterial({
-        color: 0xbae6fd, transparent: true, opacity: 0.34, roughness: 0.14, metalness: 0.12, side: THREE.DoubleSide,
+        color: 0x9dd8f8, transparent: true, opacity: 0.42, roughness: 0.14, metalness: 0.16, side: THREE.DoubleSide,
     });
-    const edgeMat = new THREE.LineBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.72 });
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.58 });
 
-    // Conveyor belt AB (x: 0..0.5, y: -R)
+    // Heavy anodized lab plinth & 6 brass support pillars (aligned under track)
+    const plinthLen = (CONST.sC + CONST.R) * SCALE + 1.5;
+    const plinthW = (2 * CONST.R) * SCALE + 1.75;
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(plinthLen, 0.22, plinthW), plinthMat);
+    plinth.position.copy(toWorld((CONST.sC + CONST.R) / 2 - 0.04, 0, -0.14));
+    const plinthTrim = new THREE.LineSegments(new THREE.EdgesGeometry(plinth.geometry), new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.45 }));
+    plinth.add(plinthTrim);
+    scene.add(plinth);
+    const pillarGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.24, 20);
+    for (const px of [0.05, 0.48, CONST.sC]) {
+        for (const py of [-CONST.R, CONST.R]) {
+            const leg = new THREE.Mesh(pillarGeo, brassMat);
+            leg.position.copy(toWorld(px, py, 0.08));
+            scene.add(leg);
+        }
+    }
+
+    // Conveyor belt AB (x: 0..0.5, y: -R) with twin brass rollers & steel axles
     const beltTex = makeBeltTexture();
     const beltLen = CONST.L_AB * SCALE;
     const beltMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(beltLen, 0.14, 0.72),
-        new THREE.MeshStandardMaterial({ map: beltTex, roughness: 0.65, metalness: 0.15 }),
+        new THREE.BoxGeometry(beltLen, 0.16, 0.72),
+        new THREE.MeshStandardMaterial({ map: beltTex, roughness: 0.68, metalness: 0.12 }),
     );
-    beltMesh.position.copy(toWorld(CONST.L_AB / 2, -CONST.R, DECK_Y - 0.08));
-    const rollerGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.8, 24);
+    beltMesh.position.copy(toWorld(CONST.L_AB / 2, -CONST.R, DECK_Y - 0.09));
+    const rollerGeo = new THREE.CylinderGeometry(0.115, 0.115, 0.84, 28);
     rollerGeo.rotateX(Math.PI / 2);
+    const axleGeo = new THREE.CylinderGeometry(0.042, 0.042, 0.98, 20);
+    axleGeo.rotateX(Math.PI / 2);
     const rollerA = new THREE.Mesh(rollerGeo, brassMat);
-    rollerA.position.copy(toWorld(0, -CONST.R, DECK_Y - 0.1));
+    rollerA.position.copy(toWorld(0, -CONST.R, DECK_Y - 0.09));
+    rollerA.add(new THREE.Mesh(axleGeo, steelMat));
     const rollerB = new THREE.Mesh(rollerGeo, brassMat);
-    rollerB.position.copy(toWorld(CONST.L_AB, -CONST.R, DECK_Y - 0.1));
+    rollerB.position.copy(toWorld(CONST.L_AB, -CONST.R, DECK_Y - 0.09));
+    rollerB.add(new THREE.Mesh(axleGeo, steelMat));
     scene.add(beltMesh, rollerA, rollerB);
 
-    // Smooth glass straight tracks BC, EF, FG + curved CDE ribbon
+    // Smooth optical U-track BC, EF, FG + outer brass guide rails
     const addDeck = (x0, x1, y) => {
         const len = Math.abs(x1 - x0) * SCALE;
-        const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.08, 0.72), glassMat);
-        m.position.copy(toWorld((x0 + x1) / 2, y, DECK_Y - 0.04));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.09, 0.72), glassMat);
+        m.position.copy(toWorld((x0 + x1) / 2, y, DECK_Y - 0.045));
         const wire = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), edgeMat);
         m.add(wire);
         scene.add(m);
@@ -95,32 +120,39 @@ export function createZJ2026Stage(container) {
     addDeck(CONST.sB, CONST.sC, -CONST.R);
     addDeck(0, CONST.sC, CONST.R);
 
+    const railBC = new THREE.Mesh(new THREE.BoxGeometry((CONST.sC - CONST.sB) * SCALE, 0.34, 0.085), brassMat);
+    railBC.position.copy(toWorld((CONST.sB + CONST.sC) / 2, -CONST.R - 0.40 / SCALE, DECK_Y + 0.11));
+    const railEG = new THREE.Mesh(new THREE.BoxGeometry(CONST.sC * SCALE, 0.34, 0.085), brassMat);
+    railEG.position.copy(toWorld(CONST.sC / 2, CONST.R + 0.40 / SCALE, DECK_Y + 0.11));
+    scene.add(railBC, railEG);
+
     const rWorld = CONST.R * SCALE;
     const arcDeck = new THREE.Mesh(
-        new THREE.RingGeometry(rWorld - 0.36, rWorld + 0.36, 48, 1, -Math.PI / 2, Math.PI),
+        new THREE.RingGeometry(rWorld - 0.36, rWorld + 0.36, 56, 1, -Math.PI / 2, Math.PI),
         glassMat,
     );
     arcDeck.rotation.x = -Math.PI / 2;
     arcDeck.position.copy(toWorld(CONST.sC, 0, DECK_Y));
     const outerWall = new THREE.Mesh(
-        new THREE.CylinderGeometry(rWorld + 0.36, rWorld + 0.36, 0.32, 48, 1, true, 0, Math.PI),
+        new THREE.CylinderGeometry(rWorld + 0.38, rWorld + 0.38, 0.34, 56, 1, true, 0, Math.PI),
         brassMat,
     );
-    outerWall.position.copy(toWorld(CONST.sC, 0, DECK_Y + 0.14));
-    const wallG = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.48, 0.78), brassMat);
-    wallG.position.copy(toWorld(0, CONST.R, DECK_Y + 0.2));
+    outerWall.material.side = THREE.DoubleSide;
+    outerWall.position.copy(toWorld(CONST.sC, 0, DECK_Y + 0.11));
+    const wallG = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.50, 0.86), brassMat);
+    wallG.position.copy(toWorld(0, CONST.R, DECK_Y + 0.19));
     scene.add(arcDeck, outerWall, wallG);
 
-    // Helical spring FG, block a (amber), block b (sapphire)
-    const springMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.82, roughness: 0.22 });
+    // Helical spring FG, block a (amber), block b (cobalt steel 5m)
+    const springMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.88, roughness: 0.20 });
     const springMesh = new THREE.Mesh(buildHelixGeo(toWorld(0, CONST.R).x + 0.06, toWorld(0.5, CONST.R).x - 0.2, -CONST.R * SCALE, DECK_Y + 0.16), springMat);
     const blockA = new THREE.Mesh(
-        new THREE.BoxGeometry(0.30, 0.28, 0.30),
-        new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.45, metalness: 0.4, roughness: 0.22 }),
+        new THREE.BoxGeometry(0.31, 0.29, 0.31),
+        new THREE.MeshStandardMaterial({ color: 0xf6a623, emissive: 0xc26d06, emissiveIntensity: 0.42, metalness: 0.45, roughness: 0.20 }),
     );
     const blockB = new THREE.Mesh(
-        new THREE.BoxGeometry(0.42, 0.36, 0.42),
-        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35, metalness: 0.45, roughness: 0.22 }),
+        new THREE.BoxGeometry(0.46, 0.38, 0.44),
+        new THREE.MeshStandardMaterial({ color: 0x2b82e8, emissive: 0x0b52a8, emissiveIntensity: 0.35, metalness: 0.52, roughness: 0.22 }),
     );
     scene.add(springMesh, blockA, blockB);
 
