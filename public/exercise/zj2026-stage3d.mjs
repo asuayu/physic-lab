@@ -172,24 +172,69 @@ export function createZJ2026Stage(container) {
     );
     scene.add(arrowV, arrowF, centerDot, radiusLine, fMark);
 
-    const cam = { theta: 0.12, phi: 0.88, radius: 13.8, tTheta: 0.12, tPhi: 0.88, tRadius: 13.8, target: new THREE.Vector3(0.05, -0.42, 0.38) };
-    let topView = false, lastUB = -99, beltPhase = 0;
+    // Pulsing 3D focus ring (replaces cross-screen connector line)
+    const focusRingGeo = new THREE.RingGeometry(0.28, 0.38, 40);
+    focusRingGeo.rotateX(-Math.PI / 2);
+    const focusRingMat = new THREE.MeshBasicMaterial({
+        color: 0xf5c56b, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false,
+    });
+    const focusRing = new THREE.Mesh(focusRingGeo, focusRingMat);
+    focusRing.position.copy(toWorld(CONST.sB, -CONST.R, DECK_Y + 0.03));
+    scene.add(focusRing);
+
+    const SHOTS = [
+        { theta: -0.34, phi: 0.96, radius: 10.6, target: [-0.95, 0.15, 1.35] },  // 01 过B点（前侧传送带）
+        { theta: 0.62, phi: 0.84, radius: 9.8, target: [2.35, 0.18, 0.0] },     // 02 D点弹力（半圆弧）
+        { theta: -0.25, phi: 0.88, radius: 10.2, target: [0.15, 0.18, -1.55] }, // 03 弹性碰撞（EF-F）
+        { theta: -0.52, phi: 0.86, radius: 9.0, target: [-1.55, 0.22, -1.75] }, // 04 最大势能（FG弹簧）
+        { theta: 0.08, phi: 0.78, radius: 13.6, target: [0.25, -0.05, 0.05] },  // 05 传送带折返（全局）
+        { theta: -0.44, phi: 0.82, radius: 9.6, target: [-1.35, 0.20, -1.65] }, // 06 二次碰撞（FG相位）
+    ];
+    let currentShot = 0;
+    const cam = {
+        theta: SHOTS[0].theta, phi: SHOTS[0].phi, radius: SHOTS[0].radius,
+        tTheta: SHOTS[0].theta, tPhi: SHOTS[0].phi, tRadius: SHOTS[0].radius,
+        target: new THREE.Vector3(...SHOTS[0].target),
+        tTarget: new THREE.Vector3(...SHOTS[0].target),
+    };
+    let topView = false, lastUB = -99, beltPhase = 0, pulseTime = 0;
+    const applyShot = (idx) => {
+        const s = SHOTS[Math.max(0, Math.min(SHOTS.length - 1, idx))];
+        cam.tTheta = s.theta;
+        cam.tPhi = s.phi;
+        cam.tRadius = s.radius;
+        cam.tTarget.set(...s.target);
+    };
+    const focusChapter = (idx) => {
+        currentShot = Math.max(0, Math.min(SHOTS.length - 1, idx));
+        topView = false;
+        applyShot(currentShot);
+    };
     const setTopView = (on) => {
         topView = Boolean(on);
-        cam.tTheta = topView ? 0 : 0.12;
-        cam.tPhi = topView ? 0.08 : 0.88;
-        cam.tRadius = topView ? 14.0 : 13.8;
+        if (topView) {
+            cam.tTheta = 0;
+            cam.tPhi = 0.08;
+            cam.tRadius = 13.8;
+            cam.tTarget.set(0.25, 0, 0);
+        } else {
+            applyShot(currentShot);
+        }
     };
     let drag = null;
     renderer.domElement.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, th: cam.tTheta, ph: cam.tPhi }; renderer.domElement.setPointerCapture(e.pointerId); });
     renderer.domElement.addEventListener("pointermove", (e) => {
         if (!drag) return;
-        cam.tTheta = Math.max(-1.1, Math.min(1.1, drag.th - (e.clientX - drag.x) * 0.006));
+        cam.tTheta = Math.max(-1.6, Math.min(1.6, drag.th - (e.clientX - drag.x) * 0.006));
         cam.tPhi = Math.max(0.08, Math.min(1.38, drag.ph - (e.clientY - drag.y) * 0.006));
     });
     const endDrag = () => { drag = null; };
     renderer.domElement.addEventListener("pointerup", endDrag);
     renderer.domElement.addEventListener("pointercancel", endDrag);
+    renderer.domElement.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        cam.tRadius = Math.max(6.5, Math.min(19.5, cam.tRadius + e.deltaY * 0.008));
+    }, { passive: false });
 
     function resize() {
         const w = Math.max(1, container.clientWidth), h = Math.max(1, container.clientHeight);
@@ -204,37 +249,47 @@ export function createZJ2026Stage(container) {
         const v = vec.clone().project(camera);
         return { x: (v.x * 0.5 + 0.5) * container.clientWidth, y: (-v.y * 0.5 + 0.5) * container.clientHeight };
     }
-    function projectAnchor(name, sample, sol) {
+    function anchorWorld(name, sample, sol, yLift = 0.18) {
         const map = {
-            A: toWorld(0, -CONST.R, DECK_Y + 0.18),
-            B: toWorld(CONST.sB, -CONST.R, DECK_Y + 0.18),
-            D: toWorld(CONST.sC + CONST.R, 0, DECK_Y + 0.18),
+            A: toWorld(0, -CONST.R, DECK_Y + yLift),
+            B: toWorld(CONST.sB, -CONST.R, DECK_Y + yLift),
+            D: toWorld(CONST.sC + CONST.R, 0, DECK_Y + yLift),
             O: toWorld(CONST.sC, 0, DECK_Y + 0.1),
-            F: toWorld(CONST.sB, CONST.R, DECK_Y + 0.18),
-            G: toWorld(0, CONST.R, DECK_Y + 0.22),
-            beltTurn: toWorld(Math.max(0.05, CONST.sB - sol.xStop), -CONST.R, DECK_Y + 0.18),
-            spring: toWorld(0.25 - sample.uB * 0.5, CONST.R, DECK_Y + 0.2),
-            col2: toWorld(CONST.sB - (sol.uCol2 || 0.145), CONST.R, DECK_Y + 0.2),
+            F: toWorld(CONST.sB, CONST.R, DECK_Y + yLift),
+            G: toWorld(0, CONST.R, DECK_Y + Math.max(0.18, yLift)),
+            beltTurn: toWorld(Math.max(0.05, CONST.sB - sol.xStop), -CONST.R, DECK_Y + yLift),
+            spring: toWorld(0.25 - sample.uB * 0.5, CONST.R, DECK_Y + yLift),
+            col2: toWorld(CONST.sB - (sol.uCol2 || 0.145), CONST.R, DECK_Y + yLift),
             blockA: blockA.position.clone().add(new THREE.Vector3(0, 0.22, 0)),
             blockB: blockB.position.clone().add(new THREE.Vector3(0, 0.24, 0)),
         };
-        return projectWorld(map[name] || map.F);
+        return map[name] || map.F;
+    }
+    function projectAnchor(name, sample, sol) {
+        return projectWorld(anchorWorld(name, sample, sol, name === "G" ? 0.22 : 0.18));
     }
 
     function render(sample, sol, opts, dt) {
-        const ease = 1 - Math.exp(-9 * Math.min(0.05, dt || 0.016));
+        const stepDt = Math.min(0.05, dt || 0.016);
+        const ease = 1 - Math.exp(-7.5 * stepDt);
+        pulseTime += stepDt;
         cam.theta += (cam.tTheta - cam.theta) * ease;
         cam.phi += (cam.tPhi - cam.phi) * ease;
         cam.radius += (cam.tRadius - cam.radius) * ease;
+        cam.target.lerp(cam.tTarget, ease);
         const sp = Math.sin(cam.phi);
-        camera.position.set(cam.target.x + cam.radius * sp * Math.sin(cam.theta), cam.target.y + cam.radius * Math.cos(cam.phi), cam.target.z + cam.radius * sp * Math.cos(cam.theta));
+        camera.position.set(
+            cam.target.x + cam.radius * sp * Math.sin(cam.theta),
+            cam.target.y + cam.radius * Math.cos(cam.phi),
+            cam.target.z + cam.radius * sp * Math.cos(cam.theta),
+        );
         camera.lookAt(cam.target);
 
         if (sol.vBelt > 0 && opts.playing) {
-            beltPhase += sol.vBelt * (dt || 0.016);
+            beltPhase += sol.vBelt * stepDt;
             beltTex.offset.x = -(beltPhase * 1.15) % 1;
-            rollerA.rotation.z -= sol.vBelt * (dt || 0.016) * 4.5;
-            rollerB.rotation.z -= sol.vBelt * (dt || 0.016) * 4.5;
+            rollerA.rotation.z -= sol.vBelt * stepDt * 4.5;
+            rollerB.rotation.z -= sol.vBelt * stepDt * 4.5;
         }
         blockA.position.copy(toWorld(sample.pA.x, sample.pA.y, DECK_Y + 0.15));
         blockB.position.copy(toWorld(sample.pB.x, sample.pB.y, DECK_Y + 0.19));
@@ -247,6 +302,14 @@ export function createZJ2026Stage(container) {
             const comp = Math.max(0, Math.min(1, sample.uB / 0.16));
             springMat.emissive.setRGB(comp * 0.72, comp * 0.22, comp * 0.08);
         }
+        // Subtle breathing anchor ring at active chapter focus point
+        const ringPos = anchorWorld(opts.anchor || "B", sample, sol, 0.035);
+        focusRing.position.copy(ringPos);
+        const pulse = 1 + 0.22 * Math.sin(pulseTime * 3.6);
+        focusRing.scale.set(pulse, 1, pulse);
+        focusRingMat.opacity = 0.42 + 0.32 * (0.5 + 0.5 * Math.sin(pulseTime * 3.6));
+        focusRing.visible = opts.showGuides !== false;
+
         centerDot.visible = opts.showGuides;
         radiusLine.visible = opts.showGuides;
         const showV = opts.showForces && Math.abs(sample.vA) > 0.08;
@@ -275,5 +338,5 @@ export function createZJ2026Stage(container) {
         }
         renderer.render(scene, camera);
     }
-    return { render, setTopView, isTopView: () => topView, projectAnchor, resize };
+    return { render, setTopView, focusChapter, isTopView: () => topView, projectAnchor, resize };
 }

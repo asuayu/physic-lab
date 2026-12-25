@@ -35,7 +35,7 @@ const app = {
     sol: null,
     showForces: true,
     showGuides: true,
-    showClock: true,
+    showClock: false,
     showLabels: true,
     lastTs: 0,
     stage: null,
@@ -46,6 +46,21 @@ function recompute() {
     $("beltModeBtn").innerHTML = app.vBelt > 0 ? renderLatex("传送带 $v'=3\\,\\text{m/s}$") : renderLatex("传送带静止 $v'=0$");
     $("beltModeBtn").classList.toggle("active", app.vBelt > 0);
     $("v0Out").textContent = `${fmt(app.v0, 2)} m/s`;
+}
+
+function setCompTab(which) {
+    const isBoard = which === "board";
+    $("tabBoardBtn").classList.toggle("active", isBoard);
+    $("tabBoardBtn").setAttribute("aria-selected", String(isBoard));
+    $("tabRefBtn").classList.toggle("active", !isBoard);
+    $("tabRefBtn").setAttribute("aria-selected", String(!isBoard));
+    $("panelBoard").hidden = !isBoard;
+    $("panelRef").hidden = isBoard;
+}
+
+function setParamDrawer(open) {
+    $("paramDrawer").hidden = !open;
+    $("paramToggleBtn").classList.toggle("active", open);
 }
 
 function buildUI() {
@@ -108,6 +123,11 @@ function selectChapter(idx, autoPlay = true) {
             line.classList.remove("writing");
         });
     });
+    if (app.stage) {
+        app.stage.focusChapter(app.chapterIdx);
+        $("topViewBtn").classList.remove("active");
+        $("topViewBtn").textContent = "📐 俯视";
+    }
     const board = $("chalkSteps")?.closest(".chalkboard");
     if (board) board.scrollTop = board.scrollHeight;
 }
@@ -129,9 +149,13 @@ function updateChalkReveal() {
 }
 
 function updateOverlays(sample) {
-    const ch = CHAPTERS[app.chapterIdx];
     const sol = app.sol;
-    $("telemetry").innerHTML = `v<sub>a</sub> = <b>${fmt(Math.abs(sample.vA), 2)} m/s</b> · N<sub>D</sub> = <b>${fmt(sol.nD, 2)} N</b> · E<sub>p</sub> = <b>${fmt(sample.ep, 2)} J</b> · ${sample.phase}`;
+    $("telVa").textContent = `${fmt(Math.abs(sample.vA), 2)} m/s`;
+    $("telVb").textContent = `${fmt(Math.abs(sample.vB), 2)} m/s`;
+    $("telNd").textContent = `${fmt(sol.nD, 2)} N`;
+    $("telEp").textContent = `${fmt(sample.ep, 2)} J`;
+    $("telPhase").textContent = sample.phase;
+
     const clockBox = $("phaseClock");
     clockBox.hidden = !app.showClock;
     if (app.showClock) {
@@ -163,29 +187,14 @@ function updateOverlays(sample) {
             return span;
         }));
     }
-    // Cross-screen glowing purple dashed Bezier curve from active chalkboard card -> 3D anchor
-    const pathEl = $("connectorPath");
-    const activeCard = $(`chalk-step-${app.chapterIdx}`);
-    if (app.inLab && app.stage && activeCard && window.innerWidth > 960) {
-        const stageRect = $("stage3d").getBoundingClientRect();
-        const cardRect = activeCard.getBoundingClientRect();
-        const pt = app.stage.projectAnchor(ch.anchor, sample, sol);
-        const x1 = stageRect.left + pt.x, y1 = stageRect.top + pt.y;
-        const x2 = cardRect.left + 6, y2 = cardRect.top + cardRect.height * 0.5;
-        const cx = (x1 + x2) * 0.5;
-        pathEl.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx.toFixed(1)} ${y1.toFixed(1)}, ${cx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`);
-        $("connectorDot").setAttribute("cx", x1.toFixed(1));
-        $("connectorDot").setAttribute("cy", y1.toFixed(1));
-        $("connectorSvg").style.opacity = "1";
-    } else {
-        $("connectorSvg").style.opacity = "0";
-    }
 }
 
 function enterLab(initialChapter = 0) {
     app.inLab = true;
     $("paperView").hidden = true;
     $("labView").hidden = false;
+    setParamDrawer(false);
+    setCompTab("board");
     if (!app.stage) app.stage = createZJ2026Stage($("stage3d"));
     app.stage.resize();
     selectChapter(initialChapter, true);
@@ -194,9 +203,9 @@ function enterLab(initialChapter = 0) {
 function exitToPaper() {
     app.inLab = false;
     app.playing = false;
+    setParamDrawer(false);
     $("labView").hidden = true;
     $("paperView").hidden = false;
-    $("connectorSvg").style.opacity = "0";
 }
 
 function tick(ts) {
@@ -224,13 +233,27 @@ function tick(ts) {
     const sample = sampleState(app.sol, app.t);
     $("timeSlider").value = String(Math.round((app.t / app.sol.duration) * 1000));
     $("timeOut").textContent = `${fmt(app.t, 2)} / ${fmt(app.sol.duration, 2)} s`;
-    app.stage.render(sample, app.sol, app, dt);
+    app.stage.render(sample, app.sol, { ...app, anchor: ch.anchor }, dt);
     updateOverlays(sample);
 }
 
 function bindEvents() {
-    $("q16Portal").addEventListener("click", () => enterLab(0));
+    const portal = $("q16Portal");
+    portal.addEventListener("click", () => enterLab(0));
+    portal.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            enterLab(0);
+        }
+    });
+    $("enterLabBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        enterLab(0);
+    });
     $("backToPaperBtn").addEventListener("click", exitToPaper);
+    $("paramToggleBtn").addEventListener("click", () => setParamDrawer($("paramDrawer").hidden));
+    $("tabBoardBtn").addEventListener("click", () => setCompTab("board"));
+    $("tabRefBtn").addEventListener("click", () => setCompTab("ref"));
     $("playBtn").addEventListener("click", () => {
         const ch = CHAPTERS[app.chapterIdx];
         if (!app.manualScrub && app.chElapsed >= ch.motionSec + ch.holdSec) {
@@ -254,7 +277,7 @@ function bindEvents() {
         const next = !app.stage.isTopView();
         app.stage.setTopView(next);
         $("topViewBtn").classList.toggle("active", next);
-        $("topViewBtn").textContent = next ? "🧊 斜视 3D" : "📐 正视";
+        $("topViewBtn").textContent = next ? "🧊 3D 分镜" : "📐 俯视";
     });
     $("labelBtn").addEventListener("click", () => {
         app.showLabels = !app.showLabels;
@@ -290,5 +313,5 @@ function bindEvents() {
 buildUI();
 recompute();
 bindEvents();
-if (new URLSearchParams(location.search).get("view") !== "paper") enterLab(0);
+if (new URLSearchParams(location.search).get("view") === "lab") enterLab(0);
 requestAnimationFrame(tick);

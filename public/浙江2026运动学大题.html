@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#16142a">
+    <meta name="theme-color" content="#0b1320">
     <meta name="description" content="2026年6月浙江高考物理第16题交互3D实验剧场：U型轨道、传送带折返、弹性碰撞与弹簧简谐相位分步讲解与黑板板书联动。">
     <title>U型轨道与传送带折返｜2026 浙江高考第16题</title>
     <link rel="stylesheet" href="/lab-common.css">
@@ -52,8 +52,16 @@
                     <div class="exam-q" data-latex>
                         （2）若传送带以 $v' = 3\,\text{m/s}$ 向右传动，判断二次碰撞时弹簧状态及 $b$ 的运动方向。
                     </div>
-                    <p class="red-note" data-latex>解：$v_B = 3\,\text{m/s},\ N = 3\,\text{N},\ E_p = 0.25\,\text{J};\ \Delta t = 2.25\,\text{s} = 2\dfrac{1}{4}T$</p>
-                    <button type="button" class="enter-3d-btn" id="enterLabBtn">🧊 点击进入 3D 实验演示</button>
+                    <div class="answer-lines" aria-label="分小问参考答案">
+                        <div class="answer-row"><span class="ans-tag">(1)①</span><span data-latex>首次过 $B$ 点速度：$v_B = 3\,\text{m/s}$</span></div>
+                        <div class="answer-row"><span class="ans-tag">(1)②</span><span data-latex>首次过 $D$ 点侧壁弹力：$N = 3\,\text{N}$</span></div>
+                        <div class="answer-row"><span class="ans-tag">(1)③</span><span data-latex>首碰后弹簧最大势能：$E_{p\max} = 0.25\,\text{J}$</span></div>
+                        <div class="answer-row"><span class="ans-tag">(2)</span><span data-latex>$v'=3\,\text{m/s}$ 时折返历时 $\Delta t = 2.25\,\text{s} = 2\dfrac{1}{4}T$，二次碰撞时弹簧处于<strong>压缩状态</strong>，$b$ 沿 <strong>$FE$ 方向（向右）</strong></span></div>
+                    </div>
+                    <div class="portal-actions">
+                        <span class="portal-hint">点击题目卡片或按钮进入导播分镜 3D 实验台</span>
+                        <button type="button" class="enter-3d-btn" id="enterLabBtn">🧊 点击进入 3D 实验演示</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -65,25 +73,54 @@
                 <canvas id="simCanvas" role="img" tabindex="0" aria-label="2026浙江高考第16题 U型水平轨道、传送带与弹簧振子3D演示"></canvas>
             </div>
             <div class="callout-layer" id="calloutLayer"></div>
+
             <div class="stage-top">
-                <div class="telemetry-pill" id="telemetry">准备就绪</div>
-                <div style="display:flex;gap:6px;align-items:center;">
+                <div class="hud-metrics" aria-label="实时物理量读数">
+                    <div class="metric m-va"><small>v<sub>a</sub></small><strong id="telVa">4.12 m/s</strong></div>
+                    <div class="metric m-vb"><small>v<sub>b</sub></small><strong id="telVb">0.00 m/s</strong></div>
+                    <div class="metric m-nd"><small>N<sub>D</sub></small><strong id="telNd">3.00 N</strong></div>
+                    <div class="metric m-ep"><small>E<sub>p</sub></small><strong id="telEp">0.00 J</strong></div>
+                    <div class="metric-phase" id="telPhase">准备就绪</div>
+                </div>
+                <div class="hud-actions">
+                    <button type="button" class="pill-btn" id="topViewBtn">📐 俯视</button>
                     <button type="button" class="pill-btn active" id="labelBtn">🏷 标注</button>
+                    <button type="button" class="pill-btn" id="paramToggleBtn">⚙ 参数</button>
+                    <button type="button" class="pill-btn" id="backToPaperBtn">↩ 试卷</button>
                     <a class="pill-btn" href="/">🏠 展厅</a>
                 </div>
             </div>
+
+            <div class="param-drawer" id="paramDrawer" hidden aria-label="高级实验参数" data-lab-precision-panel>
+                <div class="drawer-row">
+                    <button type="button" class="pill-btn" id="beltModeBtn">传送带静止 v′ = 0</button>
+                    <label for="v0Slider" class="drawer-slider">
+                        <span>初速度 v₀</span>
+                        <input type="range" id="v0Slider" min="3.2" max="5.2" step="0.01" value="4.12" data-lab-step="off" data-lab-precision-unit="m/s">
+                        <strong id="v0Out">4.12 m/s</strong>
+                    </label>
+                </div>
+                <div class="drawer-row drawer-checks">
+                    <label><input type="checkbox" id="chkForces" checked>受力矢量</label>
+                    <label><input type="checkbox" id="chkGuides" checked>圆心与锚点</label>
+                    <label><input type="checkbox" id="chkClock">相位钟</label>
+                    <span data-lab-precision-anchor></span>
+                </div>
+            </div>
+
             <div class="phase-clock" id="phaseClock" hidden>
                 <svg viewBox="0 0 80 80" aria-hidden="true">
-                    <circle cx="40" cy="40" r="34" fill="rgba(124,58,237,0.12)" stroke="#a78bfa" stroke-width="2"/>
+                    <circle cx="40" cy="40" r="34" fill="rgba(245,197,107,0.08)" stroke="#f5c56b" stroke-width="2"/>
                     <path d="M40 6V12M74 40H68M40 74V68M6 40H12" stroke="#94a3b8" stroke-width="1.5"/>
                     <path d="M40 40 L40 6 A34 34 0 0 1 74 40 Z" fill="rgba(251,191,36,0.16)"/>
-                    <path d="M40 40 L74 40 A34 34 0 0 1 40 74 Z" fill="rgba(251,113,133,0.18)"/>
+                    <path d="M40 40 L74 40 A34 34 0 0 1 40 74 Z" fill="rgba(96,165,250,0.18)"/>
                     <line id="phaseHand" x1="40" y1="40" x2="40" y2="10" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>
                     <circle cx="40" cy="40" r="3.5" fill="#fde047"/>
                 </svg>
                 <small id="phaseLabel">0.00 T</small>
-                <small id="phaseSub" style="color:#c4b5fd;">弹簧振子相位</small>
+                <small id="phaseSub" style="color:#93c5fd;">弹簧振子相位</small>
             </div>
+
             <div class="stage-bottom">
                 <div class="cc-bar">
                     <span class="cc-badge" id="ccBadge">01过B点</span>
@@ -92,25 +129,17 @@
                 <div class="dock">
                     <div class="dock-row">
                         <button type="button" class="play-btn" id="playBtn">❚❚ 暂停讲解</button>
-                        <select id="paceSelect" class="pill-btn" aria-label="讲解节奏" style="padding:5px 8px;">
+                        <div class="chapters" id="chapterBar"></div>
+                        <select id="paceSelect" class="pill-btn pace-select" aria-label="讲解节奏">
                             <option value="0.6">0.6× 慢讲</option>
                             <option value="1" selected>1× 适中</option>
                             <option value="1.5">1.5× 稍快</option>
                         </select>
-                        <div class="chapters" id="chapterBar"></div>
                     </div>
-                    <div class="knob-row">
-                        <input type="range" id="timeSlider" min="0" max="1000" step="1" value="0" data-lab-step="off" data-lab-precision="off" aria-label="实验时间进度" style="flex:1;min-width:120px;">
-                        <span id="timeOut" style="font-variant-numeric:tabular-nums;font-weight:700;color:#4c1d95;">0.00 s</span>
-                        <label><input type="checkbox" id="chkAutoNext" checked>自动连播</label>
-                    </div>
-                    <div class="knob-row" data-lab-precision-panel>
-                        <button type="button" class="pill-btn" id="beltModeBtn">传送带静止 v′ = 0</button>
-                        <label for="v0Slider"><span>v₀</span><input type="range" id="v0Slider" min="3.2" max="5.2" step="0.01" value="4.12" data-lab-step="off" data-lab-precision-unit="m/s"><strong id="v0Out">4.12 m/s</strong></label>
-                        <label><input type="checkbox" id="chkForces" checked>受力</label>
-                        <label><input type="checkbox" id="chkGuides" checked>圆心</label>
-                        <label><input type="checkbox" id="chkClock">相位钟</label>
-                        <span data-lab-precision-anchor></span>
+                    <div class="dock-row time-row">
+                        <input type="range" id="timeSlider" min="0" max="1000" step="1" value="0" data-lab-step="off" data-lab-precision="off" aria-label="实验时间进度">
+                        <span id="timeOut">0.00 s</span>
+                        <label class="auto-next"><input type="checkbox" id="chkAutoNext" checked>自动连播</label>
                     </div>
                 </div>
             </div>
@@ -122,40 +151,44 @@
                     <span class="tag-chip">2026 浙江高考 · 6 月第 16 题 · 11 分</span>
                     <h2>U 型轨道与传送带折返</h2>
                 </div>
-                <button type="button" class="pill-btn" id="topViewBtn">📐 正视</button>
+                <span class="comp-tip">拖动旋转 · 滚轮缩放</span>
             </div>
-            <div class="stem-box">
-                <div data-latex>质量 $m$ 的 $a$ 以 $v_0=\sqrt{17}\,\text{m/s}$ 滑上传送带 $AB$（$L=0.5\,\text{m},\ \mu=0.8$），经光滑 U 轨 $BCDEF$（$L_{BF}=\dfrac{7}{4}\,\text{m},\ R=0.3\,\text{m}$）与弹簧连接的 $b$（$5m,\ T=1\,\text{s}$）弹性正碰。</div>
-                <img src="/gaokao-bank/data/images/06d904eecde00a870c2bbfec.png" alt="原题装置简图">
-            </div>
+
             <div class="subq-list" id="subqList"></div>
-            <div class="stem-box" aria-label="关键点物理等式" style="background:rgba(30,41,59,0.58);border-color:rgba(245,197,107,0.34);">
-                <div style="font-size:12px;font-weight:700;color:#fcd34d;margin-bottom:6px;letter-spacing:.05em;">关键点物理等式（LaTeX 速查）</div>
-                <div style="font-size:12.5px;line-height:1.9;color:#e2e8f0;" data-latex>① 传送带 $AB$：$-\mu mgL_{AB}=\dfrac{1}{2}mv_B^2-\dfrac{1}{2}mv_0^2 \Rightarrow v_B=3\,\text{m/s}$</div>
-                <div style="font-size:12.5px;line-height:1.9;color:#e2e8f0;" data-latex>② 圆弧 $D$ 点：$N=m\dfrac{v_D^2}{R}=3\,\text{N}$</div>
-                <div style="font-size:12.5px;line-height:1.9;color:#e2e8f0;" data-latex>③ 弹性正碰：$mv_B=mv_a+5mv_b,\ \dfrac{1}{2}mv_B^2=\dfrac{1}{2}mv_a^2+\dfrac{1}{2}(5m)v_b^2$</div>
-                <div style="font-size:12.5px;line-height:1.9;color:#e2e8f0;" data-latex>④ 最大势能与相位：$E_{p\max}=\dfrac{1}{2}(5m)v_b^2=0.25\,\text{J},\ \Delta t=2t_1+t_{\text{带}}=2.25\,T$</div>
+
+            <div class="comp-tabs" role="tablist" aria-label="伴学内容切换">
+                <button type="button" class="tab-btn active" id="tabBoardBtn" role="tab" aria-selected="true" aria-controls="panelBoard">黑板分步推导</button>
+                <button type="button" class="tab-btn" id="tabRefBtn" role="tab" aria-selected="false" aria-controls="panelRef">原题与关键等式</button>
             </div>
-            <div class="chalkboard" aria-label="黑板分步推导">
-                <div class="chalk-title">黑板解题 · 点击任意步骤联动演示</div>
-                <div id="chalkSteps"></div>
+
+            <div class="tab-panel" id="panelBoard" role="tabpanel" aria-labelledby="tabBoardBtn">
+                <div class="chalkboard" aria-label="黑板分步推导">
+                    <div class="chalk-title">黑板解题 · 点击任意步骤联动分镜演示</div>
+                    <div id="chalkSteps"></div>
+                </div>
             </div>
+
+            <div class="tab-panel ref-panel" id="panelRef" role="tabpanel" aria-labelledby="tabRefBtn" hidden>
+                <div class="ref-stem">
+                    <div data-latex>质量 $m$ 的 $a$ 以 $v_0=\sqrt{17}\,\text{m/s}$ 滑上传送带 $AB$（$L=0.5\,\text{m},\ \mu=0.8$），经光滑 U 轨 $BCDEF$（$L_{BF}=\dfrac{7}{4}\,\text{m},\ R=0.3\,\text{m}$）与弹簧连接的 $b$（$5m,\ T=1\,\text{s}$）弹性正碰。</div>
+                    <img src="/gaokao-bank/data/images/06d904eecde00a870c2bbfec.png" alt="原题装置简图">
+                </div>
+                <div class="eq-list" aria-label="关键点物理等式">
+                    <div class="eq-title">关键点物理等式（LaTeX 速查）</div>
+                    <div class="eq-item"><span class="eq-tag">(1)①</span><span data-latex>传送带 $AB$ 动能定理：$-\mu mgL_{AB}=\dfrac{1}{2}mv_B^2-\dfrac{1}{2}mv_0^2 \Rightarrow v_B=3\,\text{m/s}$</span></div>
+                    <div class="eq-item"><span class="eq-tag">(1)②</span><span data-latex>圆弧 $D$ 点向心力：$N=m\dfrac{v_D^2}{R}=3\,\text{N}$</span></div>
+                    <div class="eq-item"><span class="eq-tag">(1)③</span><span data-latex>弹性正碰与最大势能：$mv_B=mv_a+5mv_b,\ \dfrac{1}{2}mv_B^2=\dfrac{1}{2}mv_a^2+\dfrac{1}{2}(5m)v_b^2 \Rightarrow E_{p\max}=\dfrac{1}{2}(5m)v_b^2=0.25\,\text{J}$</span></div>
+                    <div class="eq-item"><span class="eq-tag">(2)</span><span data-latex>折返计时与相位：$\Delta t=2\dfrac{L_{BF}}{|v_a|}+\dfrac{2|v_a|}{\mu g}=2.25\,\text{s}=2\dfrac{1}{4}T$，二次碰撞弹簧压缩、$b$ 沿 $FE$ 方向</span></div>
+                </div>
+            </div>
+
             <div class="comp-foot">
-                <button type="button" id="backToPaperBtn">放回试卷 ↩</button>
                 <button type="button" id="prevQBtn">‹ 上一步</button>
                 <button type="button" id="nextQBtn">下一步 ›</button>
                 <button type="button" class="primary" id="resetBtn">↺ 重置</button>
             </div>
         </aside>
     </main>
-
-    <svg id="connectorSvg" aria-hidden="true">
-        <defs>
-            <filter id="cGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        </defs>
-        <path id="connectorPath" fill="none" stroke="#a855f7" stroke-width="2.4" stroke-dasharray="6 5" filter="url(#cGlow)"/>
-        <circle id="connectorDot" r="5" fill="#fde047" stroke="#a855f7" stroke-width="2" filter="url(#cGlow)"/>
-    </svg>
     <script type="module" src="/exercise/zj2026-controller.mjs"></script>
 </body>
 </html>
