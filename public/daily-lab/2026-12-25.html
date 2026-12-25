@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c172b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>伏安法：离真曲线近，测得的电阻就更准吗？</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#0c172b;color:#f3f8ff;--muted:#b9cbdf;--mint:#69e8cb;--out:#ffcd7e;--in:#9bb8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 0,#253e5b,transparent 40rem)}main{max-width:1080px;margin:auto;padding:20px clamp(12px,4vw,42px) 45px}a{color:var(--mint);text-underline-offset:4px}.eyebrow{margin:22px 0 5px;letter-spacing:.12em;font-size:.8rem;color:var(--mint);font-weight:750}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.18;margin:0 0 10px}h2{font-size:1.1rem;margin:0 0 8px}p{margin:0;color:var(--muted)}.panel{margin-top:18px;background:#15253e;border:1px solid #456480;border-radius:20px;overflow:hidden}.controls{padding:14px clamp(10px,3vw,22px)}.buttons{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid #6b8ba9;border-radius:10px;background:#243d59;color:inherit;min-width:44px;min-height:44px;padding:5px 12px}button[aria-pressed=true]{background:var(--mint);color:#082a28;font-weight:750}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ffcf86;outline-offset:2px}.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}.setting label{display:block;color:var(--muted);font-size:.88rem}.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center}.slider input{width:100%;min-width:0;min-height:44px;accent-color:var(--mint);margin:0}output{font-variant-numeric:tabular-nums;color:var(--mint);font-weight:700}
+.stage{display:grid;grid-template-columns:1.42fr 1fr;border-block:1px solid #456480;background:#0e1d32}.chart{min-width:0;padding:10px}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,sans-serif}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;padding:0 8px 8px;color:var(--muted)}.legend b{font-weight:700}.true{color:var(--mint)}.out{color:var(--out)}.in{color:var(--in)}.results{padding:15px 12px;display:grid;gap:9px;align-content:center;min-width:0}.stat{padding:10px 12px;border:1px solid #46617f;border-radius:12px;background:#172a45}.stat strong{display:block;font-size:1rem}.stat output{display:block;font-size:clamp(1.15rem,3vw,1.7rem);line-height:1.25}.stat p{font-size:.85rem;overflow-wrap:anywhere}.verdict{padding:13px clamp(10px,3vw,22px);color:var(--mint);font-weight:700}.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.lessons article{border:1px solid #456480;border-radius:15px;padding:13px;background:#142740}.formula{display:block;color:var(--mint);margin:6px 0;overflow-wrap:anywhere}.fine{font-size:.9rem}
+@media(max-width:700px){.stage,.lessons,.settings{grid-template-columns:1fr}.settings{gap:4px}.results{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}.stat:first-child{grid-column:1/-1}.stat{padding:8px}.chart{padding:4px}.buttons{gap:6px}}
+</style>
+</head>
+<body><main>
+<nav aria-label="展厅导航"><a href="/?category=community-tools#daily-gallery">← 返回每日互动展</a> · <a href="/">返回展厅</a></nav>
+<p class="eyebrow">每日互动展 · 2026-12-25 · 实验误差</p>
+<h1>伏安法：离真曲线近，测得的电阻就更准吗？</h1>
+<p>同一个非线性元件，电流表内接和外接都会引入误差。先看图上的距离，再比较同一真实工作点的测阻误差，看看答案会不会反转。</p>
+<section class="panel" aria-label="伏安法测量误差互动实验">
+<div class="controls">
+<div class="buttons" role="group" aria-label="比较基准">
+<button id="display" aria-pressed="true">同一电流读数</button><button id="actual" aria-pressed="false">同一真实工作点</button><button id="preset">反转示例</button><button id="play" aria-pressed="false">播放扫描</button>
+</div>
+<div class="settings">
+<div class="setting"><label for="u">真实元件电压 U：<output id="u-value"></output></label><div class="slider"><button data-step="u,-1" aria-label="减小电压">−</button><input id="u" type="range" min="0.05" max="0.65" step="0.01" value="0.24"><button data-step="u,1" aria-label="增大电压">+</button></div></div>
+<div class="setting"><label for="ra">电流表内阻 Rₐ：<output id="ra-value"></output></label><div class="slider"><button data-step="ra,-1" aria-label="减小电流表内阻">−</button><input id="ra" type="range" min="0" max="8" step="0.5" value="2"><button data-step="ra,1" aria-label="增大电流表内阻">+</button></div></div>
+<div class="setting"><label for="rv">电压表内阻 Rᵥ：<output id="rv-value"></output></label><div class="slider"><button data-step="rv,-1" aria-label="减小电压表内阻">−</button><input id="rv" type="range" min="100" max="1000" step="25" value="200"><button data-step="rv,1" aria-label="增大电压表内阻">+</button></div></div>
+</div></div>
+<div class="stage">
+<div class="chart">
+<svg id="graph" viewBox="0 0 540 340" role="img" aria-labelledby="graph-title graph-desc"><title id="graph-title">真实、外接与内接的伏安曲线</title><desc id="graph-desc">横轴是电压读数，纵轴是电流读数。三条曲线和选中工作点随参数变化。</desc><defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#466580" opacity=".42"/></pattern></defs><rect x="48" y="22" width="465" height="266" rx="8" fill="url(#dots)"/><g id="grid"/><g fill="none" stroke-width="3.5" stroke-linecap="round"><path id="curveTrue" stroke="#69e8cb"/><path id="curveOut" stroke="#ffcd7e" stroke-dasharray="8 4"/><path id="curveIn" stroke="#9bb8ff" stroke-dasharray="3 4"/></g><path id="guide" fill="none" stroke="#ccdae9" stroke-width="1.4" stroke-dasharray="6 5"/><g id="markers"></g><g fill="#bccfe3" font-size="15"><text x="48" y="15">I / mA</text><text x="487" y="326">U / V</text></g></svg>
+<div class="legend"><b class="true">━ 真实</b><b class="out">╌ 外接</b><b class="in">⋯ 内接</b></div>
+</div>
+<div class="results">
+<div class="stat"><strong class="true">真实工作点</strong><output id="truth"></output><p id="point"></p></div>
+<div class="stat"><strong class="out">电流表外接</strong><output id="out-value"></output><p id="out-detail"></p></div>
+<div class="stat"><strong class="in">电流表内接</strong><output id="in-value"></output><p id="in-detail"></p></div>
+</div></div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+<div class="lessons">
+<article><h2>① 外接：电压读数准，电流偏大</h2><p>电压表并联在待测元件两端，电流表同时测到元件电流与电压表分流。</p><span class="formula">Uₘ = U；Iₘ = I + U/Rᵥ</span><p>同一真实工作点的测阻相对偏差大小：Rₓ/(Rₓ+Rᵥ)。</p></article>
+<article><h2>② 内接：电流读数准，电压偏大</h2><p>电压表测量元件与电流表串联后的总电压，包含电流表自身的压降。</p><span class="formula">Iₘ = I；Uₘ = U + IRₐ</span><p>同一真实工作点的测阻相对偏差大小：Rₐ/Rₓ。</p></article>
+</div>
+<p class="fine">教学模型：I(U) = 20U + 100U²（I 的单位为 mA，U 的单位为 V）。Rₓ = U/I 是该工作点的静态电阻，不是微分电阻。理想供电与可调压，忽略其他电路误差；数据是原创示例，并非高考原题数据。曲线横向距离比较与同一真实工作点的相对测阻误差是两个不同问题。</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const I=u=>20*u+100*u*u;
+const outAt=(u,rv)=>I(u)+1000*u/rv;
+const uForOut=(i,rv)=>{const b=20+1000/rv;return 2*i/(b+Math.sqrt(b*b+400*i))};
+const model=(u,ra,rv)=>{
+ const i=I(u), r=1000*u/i, uo=uForOut(i,rv), ui=u+i*ra/1000;
+ return {i,r,uo,ui,do:u-uo,di:ui-u,io:outAt(u,rv),eo:r/(r+rv)*100,ei:ra/r*100};
+};
+let mode='display', timer=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const playLabel=()=>reduced.matches?'单步扫描':'播放扫描';
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent=playLabel();$('play').setAttribute('aria-pressed','false');$('verdict').setAttribute('aria-live','polite')}
+function setMode(m){mode=m;for(const id of ['display','actual'])$(id).setAttribute('aria-pressed',String(id===mode));draw()}
+function draw(){
+ const u=+$('u').value,ra=+$('ra').value,rv=+$('rv').value,m=model(u,ra,rv);
+ $('u-value').textContent=u.toFixed(2)+' V';$('ra-value').textContent=ra.toFixed(1)+' Ω';$('rv-value').textContent=rv+' Ω';
+ const maxI=70,maxU=1.4,x=v=>48+465*v/maxU,y=i=>288-266*i/maxI;
+ let grid='';for(let n=0;n<=7;n++){const v=n*0.2;grid+='<path d="M'+x(v)+' 22V288" stroke="#36516d" opacity=".5"/><text x="'+x(v)+'" y="309" text-anchor="middle" fill="#b7c9dd" font-size="14">'+v.toFixed(1)+'</text>'}
+ for(let n=0;n<=7;n++){const v=n*10;grid+='<path d="M48 '+y(v)+'H513" stroke="#36516d" opacity=".5"/><text x="40" y="'+(y(v)+5)+'" text-anchor="end" fill="#b7c9dd" font-size="14">'+v+'</text>'}
+ $('grid').innerHTML=grid;
+ const curve=(fn)=>{let points=[];for(let n=0;n<=180;n++){const v=n/180*.75,[a,b]=fn(v);if(a>maxU||b>maxI)break;points.push((n?'L':'M')+x(a).toFixed(2)+' '+y(b).toFixed(2));}return points.join(' ')};
+ $('curveTrue').setAttribute('d',curve(v=>[v,I(v)]));
+ $('curveOut').setAttribute('d',curve(v=>[v,outAt(v,rv)]));
+ $('curveIn').setAttribute('d',curve(v=>[v+I(v)*ra/1000,I(v)]));
+ const same=mode==='display', ext=same?[m.uo,m.i]:[u,m.io], inner=[m.ui,m.i];
+ const marker=(v,i,c)=>'<circle cx="'+x(v)+'" cy="'+y(i)+'" r="6" fill="'+c+'" stroke="#101b2b" stroke-width="2"/>';
+ $('markers').innerHTML=marker(u,m.i,'#69e8cb')+marker(...ext,'#ffcd7e')+marker(...inner,'#9bb8ff');
+ $('guide').setAttribute('d',same?'M48 '+y(m.i)+'H'+x(m.ui):'M'+x(u)+' '+y(m.io)+'V'+y(m.i)+'H'+x(m.ui));
+ $('truth').textContent=m.r.toFixed(2)+' Ω';$('point').textContent='U = '+u.toFixed(2)+' V · I = '+m.i.toFixed(2)+' mA';
+ if(same){
+  $('out-value').textContent=(m.do*1000).toFixed(2)+' mV';$('in-value').textContent=(m.di*1000).toFixed(2)+' mV';
+  $('out-detail').textContent='横向偏差 · Uₘ='+m.uo.toFixed(5)+' V';$('in-detail').textContent='横向偏差 · Uₘ='+m.ui.toFixed(5)+' V';
+  $('verdict').textContent=Math.abs(m.do-m.di)<1e-9?'同一电流读数：两条曲线横向偏差相同。':'同一电流读数：'+(m.do<m.di?'外接':'内接')+'曲线更靠近真实曲线。切换比较基准试试看！';
+ }else{
+  $('out-value').textContent=m.eo.toFixed(2)+'%';$('in-value').textContent=m.ei.toFixed(2)+'%';
+  $('out-detail').textContent='测阻偏小 · Iₘ='+m.io.toFixed(2)+' mA';$('in-detail').textContent='测阻偏大 · Uₘ='+m.ui.toFixed(5)+' V';
+  $('verdict').textContent=Math.abs(m.eo-m.ei)<1e-9?'同一真实工作点：两种方法的测阻相对误差相同。':'同一真实工作点：'+(m.eo<m.ei?'外接':'内接')+'测得的静态电阻相对误差更小。';
+ }
+}
+for(const id of ['u','ra','rv'])$(id).addEventListener('input',()=>{stop();draw()});
+for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>{const [id,d]=b.dataset.step.split(',');stop();$(id).stepUp(+d);draw()};
+$('display').onclick=()=>{stop();setMode('display')};$('actual').onclick=()=>{stop();setMode('actual')};
+$('preset').onclick=()=>{stop();$('u').value=.24;$('ra').value=2;$('rv').value=200;setMode('display')};
+$('play').onclick=()=>{if(timer!==null){stop();return}if(reduced.matches){const s=$('u');if(+s.value>=+s.max)s.value=s.min;else s.stepUp();draw();return}$('verdict').setAttribute('aria-live','off');$('play').textContent='暂停扫描';$('play').setAttribute('aria-pressed','true');timer=setInterval(()=>{const s=$('u');if(+s.value>=+s.max)s.value=s.min;else s.stepUp();draw()},120)};
+$('play').textContent=playLabel();reduced.addEventListener('change',stop);draw();
+</script>
+</body>
+</html>
