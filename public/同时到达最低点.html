@@ -8,6 +8,8 @@
   <title>竖直圆周等速射心：同时到达最低点</title>
   <link rel="stylesheet" href="/lab-common.css">
   <script src="/lab-runtime.js"></script>
+  <link rel="stylesheet" href="/gaokao-bank/vendor/katex/katex.min.css">
+  <script src="/gaokao-bank/vendor/katex/katex.min.js"></script>
   <style>
     :root{--bg:#07111f;--panel:#101c2d;--line:#26374d;--text:#edf6ff;--muted:#91a4bb;--cyan:#39d5ff;--gold:#ffc857;--pink:#ff6b9e;--green:#55e6a5}
     *{box-sizing:border-box}
@@ -16,8 +18,9 @@
     h1{font-size:1.3rem;margin:0 0 5px}
     .lead{margin:0 0 12px;color:var(--muted);font-size:.85rem;line-height:1.5}
     .formula{padding:10px;margin:10px 0 14px;border:1px solid #2b4a66;border-radius:11px;background:#071421;color:#cceeff;text-align:center;font-family:Cambria,"Times New Roman",serif;font-size:.95rem;line-height:1.6}
-    .formula strong{display:block;color:var(--gold);font-size:1.05rem}
-    .formula small{display:block;color:#8da4ba;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:.74rem;margin-top:2px}
+    .formula .katex{color:#eaf6ff}
+    .formula .tex-main .katex{color:var(--gold);font-size:1.08em}
+    .formula small{display:block;color:#8da4ba;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:.74rem;margin-top:4px}
     .group{margin:10px 0}
     .group label{display:flex;justify-content:space-between;color:var(--muted);font-size:.84rem;margin-bottom:4px}
     .value{color:var(--cyan);font-variant-numeric:tabular-nums;font-weight:700}
@@ -35,7 +38,8 @@
     details{margin-top:14px;border-top:1px solid var(--line);padding-top:11px}
     summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:.9rem}
     .derivation{color:#b7c6d8;font-size:.8rem;line-height:1.65}
-    .derivation .eq{display:block;color:#eaf6ff;text-align:center;font-family:Cambria,"Times New Roman",serif;margin:6px 0}
+    .derivation .katex-display{margin:6px 0;overflow-x:auto;overflow-y:hidden}
+    .derivation .katex{font-size:1.02em}
     .note{padding:8px 10px;border-left:3px solid var(--gold);background:#ffc85710;border-radius:0 7px 7px 0;margin:8px 0 0}
     .stage{position:relative;flex:1;min-width:0;min-height:0}
     canvas{display:block;width:100%;height:100%}
@@ -60,8 +64,8 @@
     <h1>竖直圆周等速射心</h1>
     <p class="lead">竖直圆面上的点同时以相同速率射向圆心，观察自由落体参考系中的“收缩圆”与同时汇聚。</p>
     <div class="formula" id="formula">
-      <strong>v₀* = √(gR/2) ， T = √(2R/g)</strong>
-      <span>r<sub>i</sub>(t) = C + (1 − v₀t/R)(P<sub>i</sub> − C) − ½gt² ĵ</span>
+      <div class="tex-main" data-tex="v_0^*=\sqrt{\dfrac{gR}{2}},\quad T=\sqrt{\dfrac{2R}{g}}" data-display></div>
+      <div data-tex="\vec r_i(t)=\vec C+\Big(1-\dfrac{v_0t}{R}\Big)(\vec P_i-\vec C)-\tfrac12 g t^2\,\hat{\jmath}" data-display></div>
       <small id="statusNote">当前恰好同时汇聚于圆周最低点 B</small>
     </div>
     <div class="group"><label>圆半径 R <span class="value" id="rText"></span></label><input id="radius" type="range" min="1" max="5" step="0.1" value="2"></div>
@@ -89,12 +93,12 @@
     <details open>
       <summary>公式推导与参考系解释</summary>
       <div class="derivation">
-        <p>以圆心 C 为参考原点（y 轴向上），圆周上任一点 P<sub>i</sub> 沿指向圆心的单位矢量射出，运动方程为：</p>
-        <span class="eq">r<sub>i</sub>(t) = C + (1 − v₀t/R)(P<sub>i</sub> − C) − (0, ½gt²)</span>
-        <p>在自由落体参考系中看，所有点均以速率 v₀ 沿半径匀速直线射向圆心 C(t) = C − (0, ½gt²)，始终共圆于半径为 R − v₀t 的收缩圆。</p>
-        <p>当 T = R/v₀ 时，收缩圆半径缩为 0，所有质点同时在圆心正下方 ½gT² = gR²/(2v₀²) 处相遇。</p>
-        <span class="eq">令 ½gT² = R ⇒ v₀* = √(gR/2)，T = √(2R/g)</span>
-        <p class="note">特例检验：最低点竖直上抛再落回，往返时间 T = 2v₀*/g = √(2R/g)；左右端点水平位移 R、竖直下落 ½gT² = R，同样到达最低点 B。</p>
+        <p>以圆心 <span data-tex="C"></span> 为参考原点（<span data-tex="y"></span> 轴向上），圆周上任一点 <span data-tex="P_i"></span> 沿指向圆心的单位矢量射出，运动方程为：</p>
+        <div data-tex="\vec r_i(t)=\vec C+\Big(1-\dfrac{v_0t}{R}\Big)(\vec P_i-\vec C)-\tfrac12 g t^2\,\hat{\jmath}" data-display></div>
+        <p>在自由落体参考系中看，所有点均以速率 <span data-tex="v_0"></span> 沿半径匀速直线射向圆心 <span data-tex="\vec C(t)=\vec C-\big(0,\tfrac12 gt^2\big)"></span>，始终共圆于半径为 <span data-tex="R-v_0t"></span> 的收缩圆。</p>
+        <p>当 <span data-tex="T=R/v_0"></span> 时，收缩圆半径缩为 0，所有质点同时在圆心正下方 <span data-tex="\tfrac12 gT^2=\dfrac{gR^2}{2v_0^2}"></span> 处相遇。</p>
+        <div data-tex="\tfrac12 gT^2=R\;\Rightarrow\; v_0^*=\sqrt{\dfrac{gR}{2}},\quad T=\sqrt{\dfrac{2R}{g}}" data-display></div>
+        <p class="note">特例检验：最低点竖直上抛再落回，往返时间 <span data-tex="T=\dfrac{2v_0^*}{g}=\sqrt{\dfrac{2R}{g}}"></span>；左右端点水平位移 <span data-tex="R"></span>、竖直下落 <span data-tex="\tfrac12 gT^2=R"></span>，同样到达最低点 <span data-tex="B"></span>。</p>
       </div>
     </details>
   </aside>
@@ -128,6 +132,25 @@ const ui = {
 const readout = $('readout'), readoutDrag = $('readoutDrag'), readoutMin = $('readoutMin'), readoutBody = $('readoutBody');
 let sim = { playing: false, t: 0 }, dpr = 1, W = 0, H = 0, animation = null;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+function renderTex(root = document) {
+  if (!window.katex) return;
+  root.querySelectorAll('[data-tex]').forEach(el => {
+    try {
+      katex.render(el.dataset.tex, el, { displayMode: el.hasAttribute('data-display'), throwOnError: false });
+    } catch (e) { el.textContent = el.dataset.tex; }
+  });
+}
+const tex = s => (window.katex ? katex.renderToString(s, { throwOnError: false }) : s);
+let LBL = null;
+function initLabels() {
+  if (LBL) return;
+  LBL = {
+    t: tex('t'), T: tex('T'), v0: tex('v_0'), vs: tex('v_0^*'),
+    r: tex('R - v_0 t'), drop: tex('\\tfrac12 gt^2'),
+    k1: tex('k\\approx 1'), kgt: tex('k > 1'), klt: tex('k < 1')
+  };
+}
 
 function params() {
   const R = +ui.radius.value, g = +ui.g.value, N = +ui.count.value, k = +ui.ratio.value;
@@ -201,7 +224,7 @@ function draw() {
 
   // Center C and Lowest point B
   ctx.fillStyle = '#91a4bb'; ctx.beginPath(); ctx.arc(cxPx, cyPx, 3.5, 0, Math.PI * 2); ctx.fill();
-  ctx.font = '12px "Segoe UI", sans-serif'; ctx.fillText('C', cxPx + 7, cyPx - 5);
+  ctx.font = '12px "Segoe UI", sans-serif'; ctx.fillText('C', cxPx - 18, cyPx - 5);
 
   ctx.fillStyle = '#ffc857'; ctx.beginPath(); ctx.arc(cxPx, bxPx, 5, 0, Math.PI * 2); ctx.fill();
   ctx.fillText('B (最低点)', cxPx + 8, bxPx + 4);
@@ -235,7 +258,7 @@ function draw() {
       ctx.setLineDash([]);
     }
     ctx.fillStyle = '#55e6a5'; ctx.beginPath(); ctx.arc(ctX, ctY, 4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillText('C(t)', ctX + 8, ctY - 4);
+    if (drop > 0.02 * p.R) ctx.fillText('C(t)', ctX + 8, ctY - 4);
   }
 
   // Trails, particles, velocity vectors
@@ -283,29 +306,31 @@ function updateUI(p, t, rShrink, drop) {
   $('tText').textContent = `${t.toFixed(3)} / ${p.T.toFixed(3)} s`;
   ui.scrub.value = p.T > 0 ? clamp(t / p.T, 0, 1) : 0;
 
+  initLabels();
   const note = $('statusNote');
   if (Math.abs(p.k - 1) <= 0.015) {
-    note.textContent = '当前 k ≈ 1：所有质点同时汇聚于圆周最低点 B';
+    note.innerHTML = LBL.k1 + '：所有质点同时汇聚于最低点 B';
     note.style.color = '#55e6a5';
   } else if (p.k > 1) {
-    note.textContent = `当前 k > 1：汇聚点距圆心 ${p.meetDrop.toFixed(2)} m，在最低点 B 上方`;
+    note.innerHTML = LBL.kgt + '：汇聚点在圆心下方 ' + tex('R/k^2=' + p.meetDrop.toFixed(2) + '\\,\\text{m}') + '，位于 B 上方';
     note.style.color = '#ffc857';
   } else {
-    note.textContent = `当前 k < 1：汇聚点距圆心 ${p.meetDrop.toFixed(2)} m，在最低点 B 下方`;
+    note.innerHTML = LBL.klt + '：汇聚点在圆心下方 ' + tex('R/k^2=' + p.meetDrop.toFixed(2) + '\\,\\text{m}') + '，位于 B 下方';
     note.style.color = '#ff6b9e';
   }
 
   readoutBody.innerHTML =
-    `t = <b>${t.toFixed(3)} s</b> / T = <b>${p.T.toFixed(3)} s</b><br>` +
-    `v₀ = <b>${p.v0.toFixed(2)} m/s</b> (v₀* = ${p.vStar.toFixed(2)})<br>` +
-    `收缩圆半径 = <b>${rShrink.toFixed(2)} m</b><br>` +
-    `圆心下落 ½gt² = <b>${drop.toFixed(2)} m</b>`;
+    `${LBL.t} = <b>${t.toFixed(3)} s</b> / ${LBL.T} = <b>${p.T.toFixed(3)} s</b><br>` +
+    `${LBL.v0} = <b>${p.v0.toFixed(2)} m/s</b> (${LBL.vs} = ${p.vStar.toFixed(2)})<br>` +
+    `收缩圆半径 ${LBL.r} = <b>${rShrink.toFixed(2)} m</b><br>` +
+    `圆心下落 ${LBL.drop} = <b>${drop.toFixed(2)} m</b>`;
 }
 
 function setPlaying(on) {
   sim.playing = on;
   ui.togglePlay.textContent = on ? '⏸ 暂停' : '▶ 播放';
   ui.togglePlay.classList.toggle('running', on);
+  if (animation) animation.invalidate();
 }
 
 ui.togglePlay.onclick = () => {
@@ -313,11 +338,11 @@ ui.togglePlay.onclick = () => {
   if (!sim.playing && sim.t >= p.T - 1e-4) sim.t = 0;
   setPlaying(!sim.playing);
 };
-ui.resetTime.onclick = () => { setPlaying(false); sim.t = 0; draw(); };
-ui.resetSpeed.onclick = () => { ui.ratio.value = '1'; sim.t = Math.min(sim.t, params().T); draw(); };
-ui.scrub.oninput = () => { setPlaying(false); sim.t = +ui.scrub.value * params().T; draw(); };
+ui.resetTime.onclick = () => { setPlaying(false); sim.t = 0; animation.invalidate(); };
+ui.resetSpeed.onclick = () => { ui.ratio.value = '1'; sim.t = Math.min(sim.t, params().T); animation.invalidate(); };
+ui.scrub.oninput = () => { setPlaying(false); sim.t = +ui.scrub.value * params().T; animation.invalidate(); };
 [ui.radius, ui.g, ui.count, ui.ratio, ui.playSpeed, ui.showTrails, ui.showShrink, ui.showVel, ui.showAim].forEach(el => {
-  el.addEventListener('input', () => { sim.t = clamp(sim.t, 0, params().T); draw(); });
+  el.addEventListener('input', () => { sim.t = clamp(sim.t, 0, params().T); animation.invalidate(); });
 });
 
 readoutMin.onclick = e => {
@@ -349,6 +374,7 @@ function advance(dt) {
 
 animation = PhysicsLab.createAnimation({ update: advance, render: draw, isActive: () => sim.playing });
 window.addEventListener('resize', resize);
+renderTex();
 resize();
 animation.start();
 </script>
