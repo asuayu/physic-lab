@@ -427,16 +427,104 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
 .focusCard .ctrl{background:#efece4}
 .focusCard .card h3{font-size:1.02em}
 .focusCard .card h3 .demoBadge{display:none}
-/* Interactive Card Demos (Scheme C) */
+/* Interactive Studio & Discovery Controls (Scheme C Pro) */
+.card.has-demo{border-left:3px solid color-mix(in srgb,var(--tone) 55%,transparent)}
 .demoBadge{
   font:600 .66em/1.45 "PingFang SC","Microsoft YaHei",sans-serif;
   color:var(--tone);
   background:var(--mist);
   border:1px solid var(--line);
   border-radius:999px;
-  padding:.04em .52em;
+  padding:.05em .56em;
   white-space:nowrap;
   flex-shrink:0;
+  cursor:pointer;
+  transition:background .15s,color .15s,transform .12s;
+}
+.demoBadge.is-live{
+  background:color-mix(in srgb,var(--tone) 12%,#fff);
+  border-color:color-mix(in srgb,var(--tone) 38%,#fff);
+}
+.demoBadge:hover{background:var(--tone);color:#fff;transform:translateY(-1px)}
+
+.demoFilterBtn{
+  background:color-mix(in srgb,var(--brand-accent) 10%,#fff);
+  color:var(--brand-accent);
+  border:1px solid color-mix(in srgb,var(--brand-accent) 26%,#e2ddd3);
+  gap:.38em;
+}
+.demoFilterBtn:hover{background:var(--brand-accent);color:#fff;border-color:var(--brand-accent)}
+.demoFilterBtn em{
+  font:700 11.5px/18px Georgia,serif;
+  font-style:normal;
+  background:var(--brand-accent);
+  color:#fff;
+  border-radius:999px;
+  padding:0 6px;
+  transition:background .15s,color .15s;
+}
+.demoFilterBtn:hover em{background:#fff;color:var(--brand-accent)}
+
+.searchTabs{
+  display:flex;
+  gap:6px;
+  padding:10px 18px 2px;
+  flex-wrap:wrap;
+}
+.searchTabs button{
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink-muted);
+  background:#f1eee7;
+  border:1px solid transparent;
+  transition:background .15s,color .15s;
+}
+.searchTabs button:hover{background:#e6e1d5;color:var(--brand)}
+.searchTabs button.is-active{background:var(--brand);color:#fff}
+
+.demoOnlyNav{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  color:var(--ink-muted);
+  cursor:pointer;
+  user-select:none;
+}
+.demoOnlyNav input{accent-color:var(--tone);cursor:pointer;width:15px;height:15px}
+
+/* Studio Modal: Left Interactive Stage + Right Principle Guide */
+.focusCard.is-studio{
+  width:min(1140px,96vw);
+  max-height:92dvh;
+  padding:16px 20px 14px;
+  font-size:15px;
+  overflow:auto;
+}
+.focusCard.is-studio .row{padding:0 0 10px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.focusCard.is-studio .inside{padding:.68em .85em;line-height:1.65;font-size:.95em}
+.focusCard.is-studio .card .pic{display:none}
+.studioGrid{
+  display:grid;
+  grid-template-columns:minmax(0,1.28fr) minmax(0,0.92fr);
+  gap:16px;
+  align-items:start;
+}
+.studioStageCol{
+  border:1px solid var(--border);
+  border-top:3px solid var(--tone);
+  border-radius:10px;
+  background:#fff;
+  padding:12px 14px 14px;
+  min-width:0;
+}
+.studioGuideCol{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
 }
 .demoBox{
   margin-top:.8em;
@@ -447,10 +535,10 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
   padding:.7em .85em;
   font-size:14px;
 }
-.demoHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.5em;flex-wrap:wrap}
-.demoTitle{font-weight:700;color:var(--ink);font-size:13.5px;letter-spacing:.04em}
+.demoHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.demoTitle{font-weight:700;color:var(--ink);font-size:14px;letter-spacing:.04em}
 .demoLabLink{
-  font-size:12.5px;
+  font-size:12px;
   font-weight:600;
   color:#fff;
   background:var(--tone);
@@ -459,10 +547,45 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
   transition:opacity .15s;
 }
 .demoLabLink:hover{opacity:.88;color:#fff}
-.demoStage{display:flex;justify-content:center;background:#faf9f6;border:1px solid #ece7dc;border-radius:6px;padding:6px}
+.demoPresets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.demoPresetBtn{
+  font-size:12px;
+  font-weight:600;
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid var(--border-strong);
+  background:#f7f5f0;
+  color:var(--ink-main);
+  transition:all .14s;
+}
+.demoPresetBtn:hover{border-color:var(--tone);color:var(--tone);background:var(--mist)}
+.demoPresetBtn.is-active{background:var(--tone);color:#fff;border-color:var(--tone)}
+.demoStage{display:flex;justify-content:center;background:#faf9f6;border:1px solid #ece7dc;border-radius:8px;padding:6px}
 .demoCanvas{display:block;border-radius:4px}
-.demoControls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:9px}
-.demoSlider{display:flex;flex-direction:column;gap:2px;flex:1 1 135px;min-width:120px;font-size:12px;color:var(--ink-muted)}
+.demoMetrics{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(106px,1fr));
+  gap:7px;
+  margin-top:9px;
+}
+.metricChip{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  padding:6px 9px;
+  border:1px solid #ece7dc;
+  background:#faf9f6;
+  border-radius:7px;
+  font-size:11.5px;
+  min-width:0;
+}
+.metricHead{display:flex;align-items:center;gap:5px;width:100%;min-width:0}
+.metricDot{width:7px;height:7px;border-radius:50%;flex:none}
+.metricLabel{color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;line-height:1.3}
+.metricValue{color:var(--ink-main);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3;padding-left:12px}
+.demoControls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}
+.demoSlider{display:flex;flex-direction:column;gap:2px;flex:1 1 128px;min-width:112px;font-size:12px;color:var(--ink-muted)}
 .demoSliderHead{display:flex;justify-content:space-between;gap:6px}
 .demoSliderHead strong{color:var(--ink);font-variant-numeric:tabular-nums}
 .demoSlider input[type=range]{width:100%;accent-color:var(--tone);cursor:pointer;height:18px}
@@ -477,17 +600,66 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
   white-space:nowrap;
 }
 .demoBtn:hover{background:#e7e2d7;color:var(--brand)}
-.demoReadout{
-  margin-top:8px;
-  padding:6px 10px;
-  border-radius:5px;
-  background:#f7f5f0;
-  color:#2b3a48;
+.demoVerifyBar{
+  margin-top:10px;
+  padding:7px 11px;
+  border-radius:6px;
+  border:1px solid #e6dfd2;
+  background:#f8f6f1;
+  color:#3c4b59;
   font-size:12.5px;
   line-height:1.5;
-  font-variant-numeric:tabular-nums;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.demoVerifyBar.is-hit{
+  background:#e6f4ee;
+  border-color:#98cfb8;
+  color:#145a46;
+  font-weight:600;
 }
 .demoOnlyLab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-muted)}
+
+/* Right-Column Principle Breakdown */
+.principleBox{
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#f8f6f1;
+  padding:11px 14px;
+  font-size:13.5px;
+  line-height:1.62;
+  color:#273746;
+}
+.principleTitle{
+  margin:0 0 7px;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--ink);
+  letter-spacing:.04em;
+  padding-bottom:5px;
+  border-bottom:1px solid var(--border);
+}
+.principleSteps{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.principleNote{margin:8px 0 0;font-size:13px;line-height:1.55}
+.principleTag{
+  display:inline-block;
+  font-size:11.5px;
+  font-weight:700;
+  padding:1px 6px;
+  border-radius:4px;
+  margin-right:6px;
+  vertical-align:1px;
+}
+.principleNote.is-watch .principleTag{background:#e5eef6;color:#1c4d73}
+.principleNote.is-pitfall .principleTag{background:#fae5e8;color:#9b2638}
+
+@media screen and (max-width:900px){
+  .studioGrid{grid-template-columns:1fr}
+  .focusCard.is-studio{width:min(760px,96vw);padding:12px}
+}
+@media screen and (max-width:780px){
+  .demoFilterBtn span{display:none}
+  .demoFilterBtn{padding:0 9px}
+}
 
 /* Responsive */
 @media screen and (max-width:1180px){
@@ -569,7 +741,8 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
 @media print{
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none!important;transition:none!important}
   html,body{background:#fff!important;background-image:none!important;margin:0!important;padding:0!important;font-size:12px}
-  .top,.rail,dialog,.footer a,.hint,.onscreen,.demoBadge,.demoBox{display:none!important}
+  .top,.rail,dialog,.footer a,.hint,.onscreen,.demoBadge,.demoBox,.demoFilterBtn,.searchTabs,.demoOnlyNav{display:none!important}
+  .card.has-demo{border-left:1px solid var(--border)!important}
   .sheet{background:#fff;display:flex;flex-direction:column;width:210mm;height:296.5mm;break-after:page;break-inside:avoid;margin:0;padding:8mm 10mm 6.2mm 9.5mm;border:none;border-radius:0;font-size:12.2px}
   .sheet:last-child{margin:0;break-after:auto}
   .cover{padding:20mm 16mm 12mm 20mm;background:#fdfcf9;justify-content:space-between;position:relative;overflow:hidden;border-left:6mm solid #132a3e}
@@ -634,6 +807,7 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
 <a href="/" class="brand" id="home" title="返回物理互动演示实验室"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#132a3e"/><path d="M7 25.5H29M9 28V8" stroke="#7fb0cc" fill="none" stroke-width="1.3"/><path d="M9 25.5Q18 -1 28.5 25.5" stroke="#fdfcf9" fill="none" stroke-width="2"/><circle cx="19" cy="12" r="2.8" fill="#d99b43"/></svg>高中物理二级结论速查卡</a><div class="spacer"></div>
 <a class="ctrl" href="#toc"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6h1M3 12h1M3 18h1"/></svg>目录</a>
 <div class="pages"><button id="back" title="上一章" aria-label="上一章"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span id="pos">目录 / 14</span><button id="next" title="下一章" aria-label="下一章"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<button id="openDemos" class="ctrl demoFilterBtn" aria-label="浏览全部互动演示"><span>互动演示</span><em id="demoCountBadge">20</em></button>
 <button id="openSearch" class="ctrl searchBtn" aria-label="搜索结论"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg><span>搜索结论</span><kbd>/</kbd></button>
 <button id="print" class="ctrl printBtn" aria-label="打印全部或另存为 PDF"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6ZM17 11h1"/></svg><span>打印</span></button></div></header>
 <nav class="rail" aria-label="专题页签"><a href="#c01" title="直线运动 · 相互作用 · 牛顿运动定律" aria-label="01 直线运动 · 相互作用 · 牛顿运动定律" style="--tone:#1e4d6b;--end:#3b7ea1;--offset:0">01</a><a href="#c02" title="曲线运动 · 万有引力 · 机械能" aria-label="02 曲线运动 · 万有引力 · 机械能" style="--tone:#1b6b63;--end:#3a998e;--offset:1">02</a><a href="#c03" title="静电场 · 恒定电流" aria-label="03 静电场 · 恒定电流" style="--tone:#a84a28;--end:#d47850;--offset:2">03</a><a href="#c04" title="动量守恒定律" aria-label="04 动量守恒定律" style="--tone:#963242;--end:#c45c6c;--offset:3">04</a><a href="#c05" title="机械振动 · 机械波" aria-label="05 机械振动 · 机械波" style="--tone:#4c4685;--end:#766fb0;--offset:4">05</a><a href="#c06" title="光" aria-label="06 光" style="--tone:#78426f;--end:#a66c9c;--offset:5">06</a><a href="#c07" title="安培力与洛伦兹力" aria-label="07 安培力与洛伦兹力" style="--tone:#2f4878;--end:#5572ab;--offset:6">07</a><a href="#c08" title="电磁感应" aria-label="08 电磁感应" style="--tone:#2d6a4f;--end:#529475;--offset:7">08</a><a href="#c09" title="交变电流 · 电磁振荡与电磁波" aria-label="09 交变电流 · 电磁振荡与电磁波" style="--tone:#a86420;--end:#d49048;--offset:8">09</a><a href="#c10" title="热学" aria-label="10 热学" style="--tone:#1e6478;--end:#4591a6;--offset:9">10</a><a href="#c11" title="光电效应 · 波粒二象性" aria-label="11 光电效应 · 波粒二象性" style="--tone:#59417d;--end:#8469ab;--offset:10">11</a><a href="#c12" title="原子结构 · 玻尔模型" aria-label="12 原子结构 · 玻尔模型" style="--tone:#9c3850;--end:#c9627a;--offset:11">12</a><a href="#c13" title="原子核" aria-label="13 原子核" style="--tone:#3d6b47;--end:#64966e;--offset:12">13</a><a href="#c14" title="易混概念辨析" aria-label="14 易混概念辨析" style="--tone:#2c4154;--end:#516d85;--offset:13">14</a></nav>
@@ -909,8 +1083,8 @@ dialog .row{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bo
 </div>
 <a class="flag" style="--tone:#2c4154;--end:#516d85;--offset:13" href="#c14">14</a><footer class="footer"><span>高中物理二级结论速查卡</span><b>先看适用条件，再用推论。计算题写明依据。</b><a href="#toc">返回目录 ↑</a><span>16</span></footer></section>
 </main>
-<dialog id="search" aria-label="搜索结论"><div class="row"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg><input id="keyword" type="search" placeholder="输入关键词，如平抛、变压器" aria-label="搜索关键词" autocomplete="off"><button class="close" aria-label="关闭搜索"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div><div class="matches"><h2 aria-live="polite">查找结论</h2><div class="results"></div></div></dialog>
-<dialog class="focusCard" id="focus" aria-labelledby="fcLabel"><div class="row"><strong id="fcLabel"></strong><button class="close" aria-label="关闭放大阅读"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div><div id="slot"></div><div class="nextrow"><button class="ctrl" id="lastCard"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>上一张</button><button class="ctrl" id="nextCard">下一张<svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></dialog>
+<dialog id="search" aria-label="搜索结论"><div class="row"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0"/></svg><input id="keyword" type="search" placeholder="输入关键词，如平抛、变压器" aria-label="搜索关键词" autocomplete="off"><button class="close" aria-label="关闭搜索"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div><div class="matches"><div class="searchTabs" role="tablist" aria-label="筛选卡片类型"><button type="button" data-filter="all" class="is-active">全部</button><button type="button" data-filter="demo">互动演示</button><button type="button" data-filter="lab">完整实验</button></div><h2 aria-live="polite">查找结论</h2><div class="results"></div></div></dialog>
+<dialog class="focusCard" id="focus" aria-labelledby="fcLabel"><div class="row"><strong id="fcLabel"></strong><button class="close" aria-label="关闭放大阅读"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div><div id="slot"></div><div class="nextrow"><button class="ctrl" id="lastCard"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>上一张</button><label class="demoOnlyNav"><input type="checkbox" id="demoOnlySwitch"><span>仅切互动卡</span></label><button class="ctrl" id="nextCard">下一张<svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></dialog>
 <script>
 (function(){
 'use strict';
@@ -932,63 +1106,129 @@ $('#back').onclick=()=>move(pos-1);$('#next').onclick=()=>move(pos+1);
 $('#print').onclick=()=>window.print();
 addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('load',sync);sync();
 const focus=$('#focus'),search=$('#search'),inp=$('#keyword'),list=$('.results');
+const demoOnlySwitch=$('#demoOnlySwitch'),tabsFilter=all('.searchTabs button');
 const byId=new Map(cards.map(c=>[c.id,c]));
-let idx=0;
+const idxById=new Map(cards.map((c,i)=>[c.id,i]));
+let idx=0,filterMode='all';
+function demoIndexes(){return cards.map((c,i)=>window.CardDemos?.hasDemo(c.id)?i:-1).filter(i=>i>=0)}
+function updateNavButtons(){
+ if(demoOnlySwitch?.checked){
+  const listIdx=demoIndexes();const posInDemo=listIdx.indexOf(idx);
+  $('#lastCard').disabled=posInDemo<=0;
+  $('#nextCard').disabled=posInDemo===-1||posInDemo>=listIdx.length-1;
+ }else{
+  $('#lastCard').disabled=idx===0;$('#nextCard').disabled=idx===cards.length-1;
+ }
+}
 function expand(index){
  const original=cards[index];if(!original)return;idx=index;
  const sect=original.closest('.chapter'),card=original.cloneNode(true);
- card.removeAttribute('id');card.classList.remove('selected');
- const title=card.querySelector('h3 button');title.replaceWith(document.createTextNode(title.textContent));
+ card.removeAttribute('id');card.classList.remove('selected','has-demo');
+ const title=card.querySelector('h3 button:not(.demoBadge)');if(title)title.replaceWith(document.createTextNode(title.textContent));
+ card.querySelector('.demoBadge')?.remove();
  focus.style.cssText=sect.style.cssText;
- $('#fcLabel').textContent=sect.querySelector('h2').textContent+' · '+(idx+1)+' / '+cards.length;
+ const chName=sect.querySelector('h2').textContent;
+ const listIdx=demoIndexes();
+ if(demoOnlySwitch?.checked&&listIdx.includes(idx)){
+  $('#fcLabel').textContent='互动演示 '+(listIdx.indexOf(idx)+1)+' / '+listIdx.length+' · '+chName;
+ }else{
+  $('#fcLabel').textContent=chName+' · '+(idx+1)+' / '+cards.length;
+ }
  $('#slot').className=sect.classList.contains('compare')?'compare':'';
- $('#slot').replaceChildren(card);$('#lastCard').disabled=idx===0;$('#nextCard').disabled=idx===cards.length-1;
  if(!focus.open)focus.showModal();focus.scrollTop=0;
- window.CardDemos?.mount(original.id,sect.style.getPropertyValue('--tone').trim());
+ if(window.CardDemos?.mount){
+  window.CardDemos.mount(original.id,sect.style.getPropertyValue('--tone').trim(),card);
+ }else{
+  $('#slot').replaceChildren(card);
+ }
+ updateNavButtons();
 }
-focus.addEventListener('close',()=>window.CardDemos?.unmount());
-$('#lastCard').onclick=()=>expand(idx-1);$('#nextCard').onclick=()=>expand(idx+1);
+function stepCard(dir){
+ if(demoOnlySwitch?.checked){
+  const listIdx=demoIndexes();if(!listIdx.length)return;
+  const p=listIdx.indexOf(idx);
+  if(p===-1){const next=dir>0?listIdx.find(i=>i>idx):[...listIdx].reverse().find(i=>i<idx);if(next!==undefined)expand(next);return;}
+  if(listIdx[p+dir]!==undefined)expand(listIdx[p+dir]);
+ }else{
+  expand(idx+dir);
+ }
+}
+window.openCardById=id=>{const i=idxById.get(id);if(i!==undefined)expand(i)};
+focus.addEventListener('close',()=>{window.CardDemos?.unmount();focus.classList.remove('is-studio');$('#slot').classList.remove('studioGrid')});
+$('#lastCard').onclick=()=>stepCard(-1);$('#nextCard').onclick=()=>stepCard(1);
+demoOnlySwitch?.addEventListener('change',()=>{
+ const listIdx=demoIndexes();
+ if(demoOnlySwitch.checked&&listIdx.length&&!listIdx.includes(idx))expand(listIdx[0]);
+ else updateNavButtons();
+});
 for (const d of [focus,search]){
  d.querySelector('.close').onclick=()=>d.close();
  d.addEventListener('click',ev=>{if(ev.target===d){const r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)d.close()}});
 }
 const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[\s·，、。]/g,'');
 const data=cards.map((c,i)=>{
- c.querySelector('button').onclick=()=>expand(i);
- const ch=c.closest('.chapter'),name=ch.querySelector('h2').textContent,title=c.querySelector('button').textContent;
- return {c,name,title,num:ch.id.slice(1),key:normalize(title+c.querySelector('.inside').textContent),label:normalize(name),color:ch.style.getPropertyValue('--tone')};
+ c.querySelector('h3 button:not(.demoBadge)').onclick=()=>expand(i);
+ const ch=c.closest('.chapter'),name=ch.querySelector('h2').textContent,title=c.querySelector('h3 button:not(.demoBadge)').textContent;
+ return {c,id:c.id,name,title,num:ch.id.slice(1),key:normalize(title+c.querySelector('.inside').textContent),label:normalize(name),color:ch.style.getPropertyValue('--tone')};
 });
+function setFilterMode(mode){
+ filterMode=mode;
+ tabsFilter.forEach(b=>b.classList.toggle('is-active',b.dataset.filter===mode));
+ showMatches();
+}
+tabsFilter.forEach(b=>b.onclick=()=>setFilterMode(b.dataset.filter));
 function showMatches(){
- const query=inp.value.trim(),keys=query.split(/\s+/).map(normalize);
+ const query=inp.value.trim(),keys=query?query.split(/\s+/).map(normalize):[];
  list.replaceChildren();list.scrollTop=0;
- const hits=data.filter(item=>keys.every(key=>item.key.includes(key)||item.label.includes(key))).sort((x,y)=>Number(normalize(y.title).includes(normalize(query)))-Number(normalize(x.title).includes(normalize(query))));
- $('.matches h2').textContent=hits.length?(query?'找到 '+hits.length+' 张结论卡':'全部 '+hits.length+' 张结论卡'):'没有匹配的卡片，试试“平抛”或“电容器”。';
+ const base=data.filter(item=>{
+  if(filterMode==='demo'&&!window.CardDemos?.hasDemo(item.id))return false;
+  if(filterMode==='lab'&&!window.CardDemos?.hasLab(item.id))return false;
+  return keys.every(key=>item.key.includes(key)||item.label.includes(key));
+ });
+ const hits=query?base.sort((x,y)=>Number(normalize(y.title).includes(normalize(query)))-Number(normalize(x.title).includes(normalize(query)))):base;
+ const label=filterMode==='demo'?'互动演示卡':filterMode==='lab'?'完整实验直达卡':'结论卡';
+ $('.matches h2').textContent=hits.length?(query?'找到 '+hits.length+' 张'+label:'全部 '+hits.length+' 张'+label):'没有匹配的卡片，试试“平抛”或“电容器”。';
  for(const item of hits){
   const a=document.createElement('a');a.href='#'+item.c.id;a.style.setProperty('--tone',item.color);
-  const num=document.createElement('em'),span=document.createElement('span'),b=document.createElement('b'),sub=document.createElement('small');num.textContent=item.num;b.textContent=item.title;sub.textContent=item.name;
+  const num=document.createElement('em'),span=document.createElement('span'),b=document.createElement('b'),sub=document.createElement('small');
+  num.textContent=item.num;b.textContent=item.title;
+  const tagTxt=window.CardDemos?.hasDemo(item.id)?' · ▶ 可交互':window.CardDemos?.hasLab(item.id)?' · ↗ 完整实验':'';
+  sub.textContent=item.name+tagTxt;
   span.append(b,sub);a.append(num,span);
-  a.onclick=event=>{event.preventDefault();search.close();if(location.hash!==a.hash)history.pushState(null,'',a.hash);locate()};
+  a.onclick=event=>{
+   event.preventDefault();search.close();
+   if(filterMode==='demo'||window.CardDemos?.hasDemo(item.id)){
+    if(demoOnlySwitch)demoOnlySwitch.checked=filterMode==='demo';
+    window.openCardById(item.id);
+   }else{
+    if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+    locate();
+   }
+  };
   list.append(a);
  }
 }
-function find(){showMatches();search.showModal();inp.select();inp.focus()}
+function find(mode='all'){filterMode=mode;tabsFilter.forEach(b=>b.classList.toggle('is-active',b.dataset.filter===mode));showMatches();search.showModal();inp.select();inp.focus()}
 function locate(){
  const target=byId.get(location.hash.slice(1));all('.selected').forEach(c=>c.classList.remove('selected'));
- if(target){target.classList.add('selected');target.querySelector('button').focus({preventScroll:true});target.scrollIntoView({block:'center'});}
+ if(target){target.classList.add('selected');target.querySelector('h3 button:not(.demoBadge)')?.focus({preventScroll:true});target.scrollIntoView({block:'center'});}
 }
 addEventListener('hashchange',locate);if(location.hash)requestAnimationFrame(locate);
-$('#openSearch').onclick=find;inp.addEventListener('input',showMatches);
+$('#openSearch').onclick=()=>find('all');
+$('#openDemos')?.addEventListener('click',()=>find('demo'));
+inp.addEventListener('input',showMatches);
 inp.addEventListener('keydown',ev=>{if(ev.isComposing)return;if(ev.key==='Enter'){ev.preventDefault();list.querySelector('a')?.click()}if(ev.key==='ArrowDown'){ev.preventDefault();list.querySelector('a')?.focus()}});
 list.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();if(ev.key==='ArrowUp')(ev.target.previousElementSibling||inp).focus();else ev.target.nextElementSibling?.focus()}});
 document.addEventListener('keydown',ev=>{
  if(ev.ctrlKey||ev.metaKey||ev.altKey||search.open||ev.isComposing)return;
- if(ev.key==='/'&&!focus.open){ev.preventDefault();find()}
+ if(ev.key==='/'&&!focus.open){ev.preventDefault();find('all')}
  if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){
-  ev.preventDefault();const dir=ev.key==='ArrowRight'?1:-1;if(focus.open)expand(idx+dir);else move(pos+dir);
+  ev.preventDefault();const dir=ev.key==='ArrowRight'?1:-1;if(focus.open)stepCard(dir);else move(pos+dir);
  }
 });
 })();
 
 </script>
 <script src="/scripts/card-demos.js" defer></script>
+<script src="/scripts/card-demos-more.js" defer></script>
 </body></html>
