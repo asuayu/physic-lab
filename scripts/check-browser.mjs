@@ -204,7 +204,7 @@ try {
         await page.getByRole("heading", { name: "目录与使用说明" }).waitFor();
         assert.equal(await page.locator(".chapter").count(), 14);
         await page.locator('.toc a[href="#c01"]').click();
-        await page.locator("#k01-01 button").click();
+        await page.locator('#k01-01 button[title="放大阅读"]').click();
         await page.locator("#focus[open]").waitFor();
         await page.keyboard.press("Escape");
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Conclusion cards must fit the viewport");
