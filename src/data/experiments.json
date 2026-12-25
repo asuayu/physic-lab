@@ -5,6 +5,13 @@
     "color": "#f59e0b",
     "animations": [
       {
+        "title": "速度矢端图：实际空间与速度空间",
+        "desc": "平移速度箭头，同步观察平抛运动、匀速圆周运动和摆线运动的轨迹与速度圆。",
+        "image": "/covers/velocity-space.svg",
+        "link": "/velocity-space.html",
+        "publishedAt": "2026-12-25T10:38:00+08:00"
+      },
+      {
         "title": "追及相遇：匀加速追匀速",
         "desc": "用同一把刻度尺观察甲乙两车，逐步辨析速度相等、距离最大和位置相同。",
         "image": "/covers/pursuit.svg",

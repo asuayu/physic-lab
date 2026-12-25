@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>速度矢端图 · 实际空间与速度空间</title>
+<link rel="stylesheet" href="/lab-common.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#143550;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1176px;margin:auto;padding:18px 22px 50px}a{color:#135978;text-decoration:none}nav,header,.bar,.actions,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,header,.bar{justify-content:space-between}nav{font-size:14px;color:#547188}header{margin:16px 0}h1{font-size:30px;margin:0;letter-spacing:.06em}p{margin:4px 0;color:#42617a}
+button,select{font:inherit;cursor:pointer;border:1px solid #c9d7e1;background:white;color:#183d56;border-radius:10px;padding:8px 15px}
+button:hover,select:hover{border-color:#168878}button:disabled{opacity:.45;cursor:default}.tabs{background:#dfe9ef;padding:4px;gap:2px;border-radius:14px}.tabs button{background:none;border:0;font-weight:600}.tabs [aria-pressed=true]{background:white;color:#006e60;box-shadow:0 1px 5px #24415b21}
+section{background:white;border-radius:18px;border:1px solid #d7e1ea;overflow:hidden;box-shadow:0 8px 30px #193e6209}
+#scene{display:block;width:100%;height:auto;background:white}
+.bar{border-top:1px solid #dbe6ed;padding:13px 20px}#play{background:#123b5e;color:white;min-width:94px}#move{background:#e5f6f1;color:#006857;border-color:#aadbcf;font-weight:600}
+input{accent-color:#007c70;cursor:pointer}#seek{flex:1;min-width:110px;height:24px}output{font-variant-numeric:tabular-nums;font-weight:600}label{display:flex;align-items:center;gap:6px}#insight{padding:14px 20px;background:#f2faf8;color:#115c53;border-top:1px solid #d4ebe5}
+@media(max-width:760px){main{padding:10px 8px 30px}h1{font-size:23px}body{font-size:14px}header{margin:9px 4px}.bar,.actions{gap:6px}.bar{padding:9px}.tabs{width:100%;flex-wrap:nowrap}.tabs button{flex:1;white-space:nowrap;padding:9px 3px}button,select{padding:7px 10px}#play{min-width:72px}#insight{padding:10px}}
+html,body{height:auto!important;overflow:auto!important}body{position:relative;padding-bottom:90px!important}body .lab-tools,body #pl-comments-root .pl-comments-launcher{position:static!important;margin:8px 16px!important}body #pl-comments-root .pl-comments-launcher{float:right}body .lab-tools{float:left;left:18px;right:auto;width:max-content;max-width:calc(100vw - 36px)}body .lab-tools[open]{z-index:10000}.bar .lab-range-steps{flex:1;min-width:120px}
+@media(max-width:680px){.bar:first-of-type{display:grid;grid-template-columns:auto 1fr auto}.bar .lab-range-steps{grid-area:2/1/3/4}#clock{text-align:center}}
+</style></head>
+<body><main>
+<nav><a href="/">← 返回实验展厅</a><span>运动学　/　运动的合成与分解</span></nav>
+<header><div><h1>速度矢端图</h1><p>把绿色速度箭头平移到原点，观察箭头末端的轨迹。</p></div>
+<div class="tabs" role="group" aria-label="运动模型"><button data-mode="throw">平抛运动</button><button data-mode="circle">匀速圆周运动</button><button data-mode="cycloid">摆线运动</button></div></header>
+<section>
+<svg id="scene" data-lab-export="速度矢端图" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="左侧为实际轨迹，右侧为速度矢端图，窄屏下上下排列" viewBox="0 0 1120 432"></svg>
+<div class="bar"><button id="play">播放</button><input aria-label="运动进度" data-lab-precision="off" id="seek" type="range" min="0" max="1200" step="1"><output id="clock"></output>
+<select id="rate" aria-label="演示速度"><option value=".5">慢放</option><option value="1" selected>常速</option><option value="2">快放</option></select></div>
+<div class="bar"><div class="actions"><button id="reset">回到起点</button><button id="step">下一刻</button><button id="move">平移速度箭头</button></div>
+<div class="actions"><label><input type="checkbox" id="guide" checked>辅助线</label><label><input type="checkbox" id="trail" checked>完整轨迹</label><button id="key">关键时刻</button></div></div>
+<div id="insight"></div>
+</section></main>
+<script src="/lab-runtime.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), scene=$('scene');
+const modes=['throw','circle','cycloid'],tau=2*Math.PI,{sin,cos,abs,hypot}=Math;
+const ink='#163952',blue='#145fc5',green='#007e69',orange='#c05118',grey='#7895aa',light='#c4d9ef';
+const query=new URLSearchParams(location.search);
+let mode=Math.max(0,modes.indexOf(query.get('mode'))), f=0,playing=false,moveStart=null,last=0;
+const keyframes=[.65,1/6,.32];
+const mobile=matchMedia('(max-width:680px)');
+function sample(k){
+ const a=tau*k;
+ if(mode===0)return [8*k,-5*k*k,8,-10*k];
+ if(mode===1)return [2*sin(a),2*(1-cos(a)),4*cos(a),4*sin(a)];
+ return [a-sin(a),1-cos(a),2*(1-cos(a)),2*sin(a)];
+}
+const add=(p,v)=>[p[0]+v[0],p[1]+v[1]];
+const fmt=x=>(abs(x)<.005?0:x).toFixed(2).replace(/\.00$/,'');
+function text(p,s,c=ink,size=20,anchor='middle'){
+ return '<text x="'+p[0]+'" y="'+p[1]+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'" dominant-baseline="central" stroke="#fff" stroke-width="4" paint-order="stroke">'+s+'</text>';
+}
+function line(p,q,c=grey,w=1.7,dash=''){
+ return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+}
+function arrow(p,q,c=green,w=4){
+ let x=q[0]-p[0],y=q[1]-p[1],d=hypot(x,y);
+ if(d<.6)return '';
+ let k=Math.min(d*.48,w*2+5)/d;
+ let h=[q[0]-x*k,q[1]-y*k];
+ return line(p,h,c,w)+'<polygon fill="'+c+'" points="'+[q,add(h,[-y*k*.43,x*k*.43]),add(h,[y*k*.43,-x*k*.43])].map(p=>p.join(',')).join(' ')+'"/>';
+}
+function dot(p,c=ink,r=5){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="white" stroke-width="1.8" fill="'+c+'"/>'}
+function path(fn,z,c,w,dash=''){
+ const n=Math.ceil(144*z)||1;
+ const pts=Array.from({length:n+1},(_,i)=>fn(z*i/n).map(x=>x.toFixed(2)).join(',')).join(' ');
+ return '<polyline fill="none" stroke-linejoin="round" points="'+pts+'" stroke="'+c+'" stroke-dasharray="'+dash+'" stroke-width="'+w+'"/>';
+}
+function render(ghost=null){
+ const small=mobile.matches, a=f*tau, g=$('guide').checked;
+ const [x,y,vx,vy]=sample(f),v=hypot(vx,vy);
+ const base=[[79,98],[265,329],[65,287]][mode], origin=[[738,132],[838,224],[715,224]][mode];
+ const scale=[25,52,48][mode],unit=[17,26,52][mode];
+ const pos=k=>{let [x,y]=sample(k);return add(base,[x*scale,-y*scale])};
+ const vel=k=>{let [,,x,y]=sample(k);return add(origin,[x*unit,-y*unit])};
+ const P=pos(f),V=vel(f),vec=[vx*unit,-vy*unit],tip=add(P,vec);
+ const O=origin,C=[265,225],D=[819,224];
+ let l=text([280,31],'实际空间  ·  粒子的位置',ink,24),r=text([840,31],'速度空间  ·  箭头的末端',ink,24);
+ const axes=(o,x1,x2,top,bottom,xx,yy)=>arrow([x1,o[1]],[x2,o[1]],grey,1.8)+arrow([o[0],bottom],[o[0],top],grey,1.8)+text([x2+15,o[1]],xx)+text([o[0]-24,top],yy);
+ r+=axes(O,599,1062,70,368,'vₓ','vᵧ');
+ if(mode===0)l+=axes(base,48,495,62,367,'x','y')+text([58,119],'O');
+ if(mode===2)l+=line([40,287],[518,287])+text([65,309],'A')+text([367,309],'B');
+ if($('trail').checked){l+=path(pos,1,light,3,'6 5');r+=path(vel,1,light,3,'6 5')}
+ if(g){
+ if(mode===0){
+ l+=arrow([458,149],[458,233],orange,3)+text([482,188],'g',orange);
+ r+=dot(vel(0),blue,4)+arrow(add(vel(0),[24,0]),add(V,[24,0]),orange,3)+text([V[0]+54,215],'Δv',orange)+text([V[0]+14,109],'P₀',ink,18);
+ l+=line(P,[tip[0],P[1]],grey,2,'5 4')+line([tip[0],P[1]],tip,grey,2,'5 4');
+ }else if(mode===1){
+ l+=line(C,base,grey,2,'6 4')+line(C,P,grey,2,'6 4')+dot(C)+text([244,211],'C')+text([247,286],'r');
+ r+=arrow(O,vel(0),grey,3)+arrow(vel(0),V,orange,3);
+ if(f>.04&&f<.96)r+=text([(V[0]+942)/2+39,(V[1]+224)/2-12],'Δv',orange,18);
+ const arc=(c,offset)=>path(z=>add(c,[33*cos(offset-tau*z),33*sin(offset-tau*z)]),f,orange,2);
+ l+=arc(C,Math.PI/2);r+=arc(O,0);
+ if(f>.06&&f<.93){l+=text(add(C,[54*sin(a/2),54*cos(a/2)]),'θ',orange);r+=text(add(O,[54*cos(a/2),-54*sin(a/2)]),'θ',orange)}
+ l+=text([244,350],'A');r+=text([967,242],'A′');
+ }else{
+ const hub=[65+48*a,239];
+ l+='<circle cx="'+hub[0]+'" cy="239" r="48" stroke="'+grey+'" fill="none" stroke-dasharray="5 4" stroke-width="1.7"/>'+line(hub,P,grey)+dot(hub);
+ r+=arrow(O,D,orange,3)+arrow(D,V,blue,3)+dot(D)+text([819,244],'C')+text([767,244],'v₁',orange);
+ if(abs(sin(a))>.25)r+=text([(D[0]+V[0])/2+17,(224+V[1])/2],'v₂',blue);
+ }}
+ l+=path(pos,f,blue,4)+arrow(P,tip)+dot(P,blue,6);
+ r+=path(vel,f,blue,4)+arrow(O,V)+dot(O)+dot(V,green,6)+text([O[0]-17,O[1]+21],'O');
+ if(mode===1&&f>.04&&f<.96){
+ l+=text(add(P,[20*sin(a),20*cos(a)]),'B',blue);
+ r+=text(add(V,[22*cos(a),-22*sin(a)]),'B′',green);
+ }else if(mode===0)r+=text(add(V,[21,16]),'P',green);
+ if(v>.25){
+ const off=[-vec[1]/v/unit*20,vec[0]/v/unit*20];
+ l+=text(add(add(P,vec.map(x=>x*.69)),off),'v',green,22);
+ if(mode!==1||!g)r+=text(add(add(O,vec.map(x=>x*.67)),mode===2?off.map(x=>-x):off),'v',green,22);
+ }
+ l+=text([280,405],'(x, y) = ('+fmt(x)+', '+fmt(y)+') m',ink,21);
+ r+=text([840,405],'(vₓ, vᵧ) = ('+fmt(vx)+', '+fmt(vy)+') m/s',ink,21);
+ const trans=small?[-560,432]:[0,0],height=small?864:432;
+ scene.setAttribute('viewBox','0 0 '+(small?560:1120)+' '+height);
+ let fly='';
+ if(ghost!==null){let goal=add(O,trans),q=P.map((x,i)=>x+(goal[i]-x)*ghost);fly=arrow(q,add(q,vec),green,6)+dot(q,green)}
+ scene.innerHTML='<rect width="100%" height="100%" fill="white"/><g font-family="Microsoft YaHei, sans-serif" font-weight="600">'+l+'<g transform="translate('+trans.join(' ')+')">'+r+'</g>'+(small?line([15,432],[545,432],light,1):line([560,14],[560,418],light,1))+fly+'</g>';
+ $('clock').textContent=mode===0?'t = '+fmt(f)+' s':Math.round(f*360)+'° · '+fmt(f)+' T';
+ $('seek').value=Math.round(1200*f);$('move').disabled=v<.0001;
+}
+
+function stop(){playing=false;moveStart=null;$('play').textContent=f===1?'重播':'播放'}
+function seek(k){f=k;stop();render()}
+function selectModel(i){
+ mode=i;
+ if(location.protocol.startsWith('http')){const url=new URL(location.href);url.searchParams.set('mode',modes[i]);history.replaceState(null,'',url)}
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===modes[i])));
+ $('insight').textContent=[
+ '平抛运动　水平速度保持 8 m/s，竖直速度每秒减小 10 m/s。左图是抛物线，右图的速度点沿竖线向下移动。',
+ '匀速圆周运动　半径 2 m，速率 4 m/s。两图同向转过相同的角度。右图橙色箭头从初速度末端指向当前速度末端。',
+ '标准摆线　橙色 v₁ 水平向右，蓝色 v₂ 绕 C 顺时针转动。两者大小均为 2 m/s。经过一拱，速度归零，粒子向右前进 2π m。'
+ ][mode];
+ seek(keyframes[i]);
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectModel(modes.indexOf(b.dataset.mode)));
+$('seek').oninput=e=>seek(Number(e.target.value)/1200);
+$('step').onclick=()=>seek(f>=1?0:Math.min(1,f+1/24));
+$('key').onclick=()=>seek(keyframes[mode]);
+$('reset').onclick=()=>seek(0);
+$('guide').onchange=$('trail').onchange=()=>render();
+$('play').onclick=()=>{
+ if(playing){stop();return}
+ moveStart=null;if(f===1)f=0;
+ last=performance.now();playing=true;$('play').textContent='暂停';
+};
+$('move').onclick=()=>{stop();moveStart=performance.now()};
+function frame(now){
+ if(playing){
+  f=Math.min(1,f+Math.max(0,Math.min(80,now-last))*Number($('rate').value)/8000);
+  last=now;render();if(f===1)stop();
+ }else if(moveStart!==null){
+  const k=Math.min(1,Math.max(0,(now-moveStart)/1450));
+  if(k===1){moveStart=null;render()}else render(k*k*(3-2*k));
+ }
+ requestAnimationFrame(frame)
+}
+mobile.addEventListener('change',()=>render());
+selectModel(Math.max(0,modes.indexOf(query.get('mode'))));
+requestAnimationFrame(frame);
+</script>
+</body></html>
