@@ -2,6 +2,7 @@
 import { categories, visibleExperiments as animations } from '../data/experiments.mjs';
 // DAILY EXHIBIT: newest date first. Not part of the main gallery catalog.
 const dailyExhibits: { date: string; title: string; description: string; href: string; cover?: string; icon?: string }[] = [
+    { date: '2026-12-26', title: '半偏了，为什么分流电阻还不等于表头内阻？', description: '亲手调到半偏，再切换恒压与带载分压器，观察三个测阻结果的偏差。', href: '/daily-lab/2026-12-26.html', cover: '/daily-lab/covers/half-deflection.svg' },
     { date: '2026-12-25', title: '伏安法：离真曲线近，测得的电阻就更准吗？', description: '从同一电流读数切换到同一真实工作点，观察内接、外接误差的排序反转。', href: '/daily-lab/2026-12-25.html', cover: '/daily-lab/covers/voltammetry.svg' },
     { date: '2026-12-21', title: '电桥有电流，电压表为什么读零？', description: '拨动电阻，比较两个节点的电势；换一块内阻较小的表，看看读数会不会变。', href: '/daily-lab/2026-12-21.html', cover: '/daily-lab/covers/bridge.svg' },
     { date: '2026-12-20', title: '俄歇电子：换一种测法，谁偏得更远？', description: '切换电场与磁场，看高能电子的落点顺序如何反转；再移动探测屏，反算动能。', href: '/daily-lab/2026-12-20.html', cover: '/daily-lab/covers/auger.svg' },

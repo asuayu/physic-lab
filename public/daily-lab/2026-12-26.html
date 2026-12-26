@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101a2c"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>半偏了，为什么分流电阻还不等于表头内阻？</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#101a2c;color:#eef5ff;--mint:#7fe6d2;--amber:#ffd487;--blue:#9abafa;--muted:#bdcce1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% 0,#304761,transparent 40rem)}main{max-width:1120px;margin:auto;padding:22px clamp(12px,4vw,44px) 44px}a{color:var(--mint);text-underline-offset:4px}h1{font-size:clamp(1.8rem,5vw,3.1rem);line-height:1.17;margin:0 0 10px}h2{font-size:1.13rem;margin:0 0 6px}p{color:var(--muted);margin:0}.eyebrow{font-size:.8rem;letter-spacing:.1em;color:var(--mint);font-weight:700;margin:21px 0 6px}.panel{margin:18px 0;background:#172841;border:1px solid #456482;border-radius:20px;overflow:hidden}button{font:inherit;cursor:pointer;font-size:.9rem;color:inherit;background:#263e5a;border:1px solid #6987a4;border-radius:10px;padding:6px 12px;min-width:44px;min-height:44px}button[aria-pressed=true]{color:#0c302d;background:var(--mint);border-color:var(--mint);font-weight:750}button:hover{border-color:white}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}button:disabled{opacity:.5;cursor:default}.controls{padding:14px clamp(10px,3vw,22px)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}.slider input{width:100%;min-width:0;min-height:44px;accent-color:var(--mint);margin:0}label{font-size:.9rem;color:var(--muted)}output{font-variant-numeric:tabular-nums;color:var(--mint);font-weight:750}.stage{display:grid;grid-template-columns:1.35fr 1fr;align-items:stretch;background:#102036;border-block:1px solid #425e7b}.circuit{padding:12px;min-width:0;align-self:center}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,sans-serif}svg .wire{stroke:#91a9c4;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}svg .active{stroke:var(--mint);stroke-width:3.5;fill:none;stroke-dasharray:7 11;animation:flow 1.2s linear infinite;pointer-events:none}svg .shunt{stroke:var(--amber)}@keyframes flow{to{stroke-dashoffset:-18}}.meter{padding:10px 14px 14px;border-left:1px solid #385571;min-width:0}.meter svg{max-width:340px;margin:auto}.digital{text-align:center;margin:-6px 0 8px}.digital output{font-size:1.9rem}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:8px;background:#1b314d;border:1px solid #49637e;border-radius:10px;min-width:0}.metric span{display:block;font-size:.78rem;color:var(--muted)}.metric output{font-size:1.14rem}.verdict{font-weight:700;color:var(--mint);padding:12px clamp(10px,3vw,22px)}.estimates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 clamp(10px,3vw,22px) 16px}.est{padding:12px;border:1px solid #41617f;background:#102038;border-radius:12px;min-width:0}.est strong,.est span{display:block}.est span{color:var(--muted);font-size:.82rem}.est output{font-size:clamp(1.12rem,3vw,1.55rem);display:block;line-height:1.4}.est .err{color:var(--amber);font-size:.88rem}.est:last-child .err{color:var(--mint)}.lessons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.lessons article{background:#172841;border:1px solid #456482;border-radius:14px;padding:13px}.formula{display:block;overflow-wrap:anywhere;color:var(--mint);margin:6px 0}.fine{font-size:.9rem}.note{color:var(--mint);font-size:.9rem;margin-top:6px}
+@media(max-width:700px){.stage,.lessons,.estimates{grid-template-columns:1fr}.meter{border-left:none;border-top:1px solid #385571}.estimates{gap:7px}.est{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}.est span{grid-column:1}.est output{grid-column:2;grid-row:1}.est .err{grid-column:2;grid-row:2;text-align:right}.circuit{padding:5px}.meter svg{max-width:280px}.row{gap:6px}}@media(prefers-reduced-motion:reduce){svg .active{animation:none}}
+</style></head><body><main>
+<nav aria-label="展厅导航"><a href="/?category=community-tools#daily-gallery">← 返回每日互动展</a> · <a href="/">返回展厅</a></nav>
+<p class="eyebrow">每日互动展 · 2026-12-26 · 实验误差</p><h1>半偏了，为什么分流电阻还不等于表头内阻？</h1><p>先让表头满偏，保持供电设置不动，接通分流电阻并调到半偏。再比较理想恒压与滑片不动的实际分压器：表针都是一半，算出的内阻却可能不同。</p>
+<section class="panel" aria-label="半偏法仿真实验">
+<div class="controls">
+<div class="row" role="group" aria-label="电源模式"><button id="ideal" aria-pressed="true">理想恒压 OP</button><button id="loaded" aria-pressed="false">实际分压器 · 有内阻</button></div>
+<div class="row" role="group" aria-label="操作"><button id="switch" aria-pressed="false">接通分流</button><button id="half">调到半偏</button><button id="quarter">调到 1/4 偏</button><button id="reset">回到满偏</button></div>
+<label for="rm">分流电阻 Rₘ：<output id="rm-value"></output></label><div class="slider"><button id="minus" aria-label="减小分流电阻 25 欧姆">−</button><input id="rm" type="range" min="0" max="8000" step=".01" value="2400"><button id="plus" aria-label="增加分流电阻 25 欧姆">+</button></div>
+<p class="note" id="mode-note"></p></div>
+<div class="stage"><div class="circuit">
+<svg viewBox="0 0 570 335" role="img" aria-labelledby="circuit-title circuit-desc">
+<title id="circuit-title">等效电源串联内阻和限流电阻，表头与可调分流电阻并联</title><desc id="circuit-desc">电源等效电动势 Vth 与输出电阻 r 串联，P 是 r 后节点，O 为下方公共端。RN 在 P 后串联，表头 G 与开关 S、分流电阻 RM 支路并联。</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#5a7893" opacity=".5"/></pattern><linearGradient id="component"><stop stop-color="#263c59"/><stop offset="1" stop-color="#162940"/></linearGradient></defs><rect width="570" height="335" fill="url(#grid)" rx="10"/>
+<g class="wire"><path d="M52 105V168 M52 224V286H498V105H447 M52 105H100 M205 105H285 M390 105H498 M420 105V161 M420 179V226 M420 254V286 M498 105V160 M498 218V286"/><path d="M32 180H72 M43 212H61 M52 168V180 M52 212V224"/></g>
+<g fill="url(#component)" stroke="#89a9c9" stroke-width="2.4"><rect x="100" y="92" width="105" height="26" rx="5"/><rect x="285" y="92" width="105" height="26" rx="5"/><circle cx="498" cy="189" r="29"/><rect x="408" y="226" width="24" height="28" rx="4"/></g>
+<g fill="#dce9fa" font-size="21" text-anchor="middle"><text id="vth-label" x="57" y="248">Vth</text><text id="r-label" x="152" y="78">r = 0 Ω</text><text x="337" y="78">Rₙ = 8 kΩ</text><text x="498" y="197" font-weight="800">G</text><text x="498" y="237">Rɡ = 2 kΩ</text><text x="395" y="248" text-anchor="end" fill="#ffd487">Rₘ</text><text id="source-label" x="57" y="136" font-size="18">等效源</text></g>
+<g fill="var(--mint)" font-size="20" font-weight="700"><circle cx="242" cy="105" r="5"/><text x="242" y="91" text-anchor="middle">P</text><circle cx="242" cy="286" r="5"/><text x="242" y="311" text-anchor="middle">O</text></g>
+<path d="M242 118V273" stroke="#7fe6d2" stroke-width="1.5" stroke-dasharray="4 7" opacity=".65"/><text id="op-svg" x="229" y="204" text-anchor="end" fill="#7fe6d2" font-size="20">1.000 V</text>
+<g fill="#ffd487"><circle cx="420" cy="161" r="5"/><circle cx="420" cy="179" r="5"/></g><path id="blade" d="M420 161L444 178" stroke="#ffd487" stroke-width="4" stroke-linecap="round"/><text id="s-label" x="409" y="159" text-anchor="end" fill="#ffd487" font-size="18">断开</text>
+<path id="flow-main" class="active" d="M62 105H98 M206 105H283 M391 105H498V157 M498 221V286H62"/>
+<path id="flow-shunt" class="active shunt" d="M420 123V158 M420 181V226 M420 254V286"/>
+<g fill="#dce9fa" font-size="19"><text id="in-svg" x="337" y="52" text-anchor="middle">Iₙ</text><text id="ig-svg" x="498" y="78" text-anchor="middle" fill="#7fe6d2">Iɡ</text><text id="im-svg" x="403" y="211" text-anchor="end" fill="#ffd487">Iₘ</text></g>
+</svg><p class="fine">绿色：主电路与表头电流；金色：分流支路。虚线 P–O 仅表示电压测量位置，不是导线。</p>
+</div><div class="meter">
+<svg viewBox="0 0 320 200" role="img" aria-labelledby="meter-title"><title id="meter-title">满偏 100 微安的指针表</title><defs><radialGradient id="dial"><stop stop-color="#304763"/><stop offset="1" stop-color="#15263f"/></radialGradient></defs><rect x="7" y="8" width="306" height="183" rx="20" fill="url(#dial)" stroke="#7896b4" stroke-width="2"/><g id="ticks"></g><path d="M63.02 105.78 A107 107 0 0 1 256.98 105.78" fill="none" stroke="#91aac5" stroke-width="2"/><path d="M160 43v12" stroke="#ffd487" stroke-width="4"/><text x="160" y="31" fill="#ffd487" text-anchor="middle" font-size="15">50</text><text x="160" y="105" fill="#9db3cc" text-anchor="middle" font-size="16">μA</text><g id="needle"><path d="M156 151L160 51L164 151Z" fill="#ffd487"/><circle cx="160" cy="151" r="7" fill="#ffd487" stroke="#16243a" stroke-width="2"/></g><text x="160" y="179" fill="#cbd7e7" text-anchor="middle" font-size="13">表头满偏 100 μA</text></svg>
+<div class="digital"><output id="ig">100.00 μA</output> <span id="fraction">100%</span></div>
+<div class="metrics"><div class="metric"><span>总电流 Iₙ</span><output id="in">100.00 μA</output></div><div class="metric"><span>分流 Iₘ</span><output id="im">0.00 μA</output></div><div class="metric"><span>接通前 OP</span><output id="before">1.000 V</output></div><div class="metric"><span>当前 OP</span><output id="op">1.000 V</output></div></div>
+</div></div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<div class="estimates" aria-label="三种内阻估算">
+<div class="est"><strong>① 误认为总电流不变</strong><span>(1−k)Rₘ/k</span><output id="naive">—</output><div class="err" id="naive-error">—</div></div>
+<div class="est"><strong>② 假设 OP 恒压</strong><span>只计入 Rₙ 修正</span><output id="exam">—</output><div class="err" id="exam-error">—</div></div>
+<div class="est"><strong>③ 考虑分压器带载</strong><span>计入 Rₙ+r 修正</span><output id="correct">—</output><div class="err" id="correct-error">—</div></div>
+</div></section>
+<div class="lessons"><article><h2>半偏不代表分流电流也刚好为一半</h2><p>满偏时只有表头支路。分流接入后，并联电阻变小，总电流增加，所以即使表头刚好半偏，Iₘ 一般也不等于 Iɡ。</p><span class="formula">Rₚ = RɡRₘ/(Rɡ+Rₘ)，Iₙ = Vth/(Rₙ+r+Rₚ)</span></article><article><h2>滑片不动，并不等于输出电压不变</h2><p>固定滑片意味着等效电源的 Vth、r 不变。负载电流变了，r 上的压降也变了。</p><span class="formula">UOP = Vth−rIₙ；Rɡ = 1/[k/((1−k)Rₘ)−1/(Rₙ+r)]</span><p>其中 k = Iɡ / 满偏电流，且 0&lt;k&lt;1。</p></article></div>
+<p class="fine">本页为原创理想化教学模型，Rɡ=2 kΩ、Rₙ=8 kΩ；实际分压器模式取 r=2 kΩ，切换模式后重新调满偏，接入分流时供电设置固定。<a href="/gaokao-bank/?year=2023">相关原题：2023 海南物理 Q15（6）</a> 明确假定 OP 电压恒定，因此该题的恒压修正公式并没有错。</p>
+</main><script>
+const $=id=>document.getElementById(id);
+const RG=2000,RN=8000,I0=100e-6;
+const calc=(r,rm,closed)=>{
+ const s=RN+r,vth=I0*(s+RG),rp=closed?RG*rm/(RG+rm):RG;
+ const inow=vth/(s+rp),ig=inow*rp/RG,im=closed?inow-ig:0,op=vth-r*inow,k=ig/I0;
+ const valid=closed&&rm>0&&k>0&&k<1;
+ const naive=valid?(1-k)*rm/k:null;
+ const infer=t=>{if(!valid)return null;const inv=k/((1-k)*rm)-1/t;return inv>0?1/inv:null};
+ return {vth,inow,ig,im,op,k,naive,exam:infer(RN),correct:infer(s)};
+};
+const target=(r,k)=>k/(1-k)*(RN+r)*RG/(RN+r+RG);
+let r=0,closed=false,rm=2400;
+const fmt=(v,d=2)=>v.toFixed(d),micro=v=>fmt(v*1e6)+' μA';
+const polar=(a,rad)=>[160+rad*Math.sin(a*Math.PI/180),151-rad*Math.cos(a*Math.PI/180)];
+function ticks(){
+ let t='';for(let i=0;i<=10;i++){let a=-65+i*13,[x,y]=polar(a,107),[xx,yy]=polar(a,i%5===0?95:100);t+='<path d="M'+x+' '+y+'L'+xx+' '+yy+'" stroke="#b2c4dc" stroke-width="'+(i%5===0?2.7:1.3)+'"/>';if(i===0||i===10){const [tx,ty]=polar(a,83);t+='<text x="'+tx+'" y="'+(ty+5)+'" fill="#cbd7e7" text-anchor="middle" font-size="14">'+(i*10)+'</text>'}}$('ticks').innerHTML=t;
+}
+function value(id,v){$(id).textContent=v===null?'—':fmt(v)+' Ω';const err=v===null?null:(v/RG-1)*100;$(id+'-error').textContent=err===null?'暂不可反算':(Math.abs(err)<.005?'0.00%':(err>0?'+':'')+fmt(err)+'%');}
+function draw(){
+ const m=calc(r,rm,closed);$('ideal').setAttribute('aria-pressed',String(r===0));$('loaded').setAttribute('aria-pressed',String(r!==0));$('switch').setAttribute('aria-pressed',String(closed));$('switch').textContent=closed?'断开分流':'接通分流';
+ $('rm-value').textContent=fmt(rm)+' Ω'+(closed?'':'（未接入）');$('mode-note').textContent='每次切换模式先调满偏；接通后等效源 Vth = '+fmt(m.vth,3)+' V、r = '+r+' Ω 固定。';
+ $('r-label').textContent='r = '+(r===0?'0 Ω':'2 kΩ');$('vth-label').textContent=fmt(m.vth,2)+' V';$('op-svg').textContent=fmt(m.op,3)+' V';$('blade').setAttribute('d',closed?'M420 161V179':'M420 161L444 178');$('s-label').textContent=closed?'接通':'断开';$('flow-shunt').style.visibility=closed&&m.im>0?'visible':'hidden';$('flow-main').setAttribute('d',m.ig>1e-12?'M62 105H98 M206 105H283 M391 105H498V157 M498 221V286H62':'M62 105H98 M206 105H283 M391 105H420 M420 286H62');
+ $('in-svg').textContent='Iₙ '+fmt(m.inow*1e6,1)+' μA';$('ig-svg').textContent='Iɡ '+fmt(m.ig*1e6,1)+' μA';$('im-svg').textContent='Iₘ '+fmt(m.im*1e6,1)+' μA';
+ $('needle').setAttribute('transform','rotate('+(-65+130*m.k)+' 160 151)');$('ig').textContent=micro(m.ig);$('fraction').textContent=fmt(m.k*100,2)+'%';$('in').textContent=micro(m.inow);$('im').textContent=micro(m.im);$('op').textContent=fmt(m.op,3)+' V';$('before').textContent='1.000 V';
+ value('naive',m.naive);value('exam',m.exam);value('correct',m.correct);
+ $('verdict').textContent=!closed?'表头满偏，先接通分流，再调到一半。':rm===0?'分流短接，表头电流为零；零偏转不能用反算公式。':Math.abs(m.k-.5)<.00005?(r===0?'恰好半偏，但总电流并未保持不变；恒压修正才恢复真值。':'恰好半偏，OP 却从 1.000 V 降至 '+fmt(m.op,3)+' V；恒压修正也出现偏差。'):'移动分流滑条，观察表头、OP 和测阻误差同步变化。';
+}
+function setRm(v){rm=Math.min(8000,Math.max(0,v));$('rm').value=rm;draw()}
+function setMode(v){r=v;closed=false;setRm(2400)}
+$('ideal').onclick=()=>setMode(0);$('loaded').onclick=()=>setMode(2000);
+$('switch').onclick=()=>{closed=!closed;draw()};$('half').onclick=()=>{closed=true;setRm(target(r,.5))};$('quarter').onclick=()=>{closed=true;setRm(target(r,.25))};$('reset').onclick=()=>{closed=false;setRm(2400)};
+$('rm').oninput=()=>{rm=+$('rm').value;draw()};$('minus').onclick=()=>setRm(rm-25);$('plus').onclick=()=>setRm(rm+25);
+$('rm').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowDown','ArrowRight','ArrowUp'].includes(e.key)){e.preventDefault();setRm(rm+(['ArrowLeft','ArrowDown'].includes(e.key)?-25:25))}});
+ticks();draw();
+</script></body></html>
