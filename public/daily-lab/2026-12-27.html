@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101a2c"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>光为什么要拐弯？用两束光比一场赛跑</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#0c182b;color:#f0f6ff;--mint:#72e9d4;--gold:#ffd38a;--blue:#abc7ff;--muted:#bbcee6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 0,#2a4467,transparent 38rem)}main{max-width:1120px;margin:auto;padding:20px clamp(12px,4vw,44px) 42px}a{color:var(--mint);text-underline-offset:4px}h1{font-size:clamp(1.8rem,5vw,3.1rem);line-height:1.18;margin:0 0 9px}h2{font-size:1.12rem;margin:0 0 6px}p{margin:0;color:var(--muted)}.eyebrow{font-size:.78rem;letter-spacing:.12em;color:var(--mint);font-weight:750;margin:22px 0 6px}.panel{background:#15263e;border:1px solid #456582;border-radius:20px;overflow:hidden;margin:18px 0}.controls{padding:13px clamp(10px,3vw,22px)}button{color:inherit;cursor:pointer;font:inherit;font-size:.89rem;padding:5px 11px;border:1px solid #6988a2;background:#263d58;min-width:44px;min-height:44px;border-radius:9px}button[aria-pressed=true]{background:var(--mint);color:#0b302c;font-weight:750}button:hover{border-color:white}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.buttons{display:flex;gap:8px;flex-wrap:wrap}.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:8px}.setting label,.time label{color:var(--muted);font-size:.88rem;display:block}.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center}.slider input{width:100%;min-width:0;min-height:44px;margin:0;accent-color:var(--mint)}output{font-variant-numeric:tabular-nums;color:var(--mint);font-weight:750}.stage{display:grid;grid-template-columns:1.38fr 1fr;background:#0e2036;border-block:1px solid #43617e}.diagram,.chart{min-width:0;padding:10px 12px;align-self:center}.chart{border-left:1px solid #3a586f}.stage svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,sans-serif}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;padding:0 6px 8px}.green{color:var(--mint)}.gold{color:var(--gold)}.time{padding:11px clamp(10px,3vw,22px);border-bottom:1px solid #43617e}.results{padding:12px clamp(10px,3vw,22px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stat{padding:8px 10px;background:#12243c;border:1px solid #486481;border-radius:11px;min-width:0}.stat span{display:block;font-size:.81rem;color:var(--muted)}.stat output{display:block;font-size:clamp(1.12rem,3vw,1.55rem);line-height:1.35}.stat:first-child output{color:var(--gold)}.stat p{font-size:.82rem}.verdict{padding:0 clamp(10px,3vw,22px) 15px;color:var(--mint);font-weight:700}.lessons{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}.lessons article{border:1px solid #456482;background:#172840;border-radius:14px;padding:13px}.formula{display:block;color:var(--mint);margin:6px 0;overflow-wrap:anywhere}.fine{font-size:.88rem}
+@media(max-width:700px){.settings,.stage,.lessons{grid-template-columns:1fr}.settings{gap:4px}.chart{border-left:none;border-top:1px solid #3a586f}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram,.chart{padding:5px}.buttons{gap:6px}}
+</style></head><body><main>
+<nav aria-label="展厅导航"><a href="/?category=community-tools#daily-gallery">← 返回每日互动展</a> · <a href="/">返回展厅</a></nav>
+<p class="eyebrow">每日互动展 · 2026-12-27 · 几何光学</p><h1>光为什么要拐弯？用两束光比一场赛跑</h1><p>两个固定点分别在两种介质中。直线距离最短，但光在较慢介质里走得越久就越慢。试着改变过界位置，再让两条路径同时出发：哪条先到？</p>
+<section class="panel" aria-label="费马原理互动仿真">
+<div class="controls"><div class="buttons" role="group" aria-label="路径预设"><button id="straight">几何直线</button><button id="optimal">寻找最快路径</button><button id="swap">交换介质</button><button id="same">同种介质</button><button id="reset">恢复初始</button></div>
+<div class="settings">
+<div class="setting"><label for="x">界面穿越位置 x：<output id="x-value"></output></label><div class="slider"><button data-step="x,-1" aria-label="向左微调穿越位置">−</button><input id="x" type="range" min="0" max="4" step=".01" value="2"><button data-step="x,1" aria-label="向右微调穿越位置">+</button></div></div>
+<div class="setting"><label for="n1">上方折射率 n₁：<output id="n1-value"></output></label><div class="slider"><button data-step="n1,-1" aria-label="减小上方折射率">−</button><input id="n1" type="range" min="1" max="2.5" step=".05" value="1"><button data-step="n1,1" aria-label="增大上方折射率">+</button></div></div>
+<div class="setting"><label for="n2">下方折射率 n₂：<output id="n2-value"></output></label><div class="slider"><button data-step="n2,-1" aria-label="减小下方折射率">−</button><input id="n2" type="range" min="1" max="2.5" step=".05" value="1.5"><button data-step="n2,1" aria-label="增大下方折射率">+</button></div></div>
+</div></div>
+<div class="stage">
+<div class="diagram"><svg viewBox="0 0 600 365" role="img" aria-labelledby="diagram-title"><title id="diagram-title">两种均匀介质中，从 A 到 B 的候选光路和最短时间光路</title>
+<defs><linearGradient id="upper" x2="0" y2="1"><stop stop-color="#254261"/><stop offset="1" stop-color="#162f4c"/></linearGradient><linearGradient id="lower" x2="0" y2="1"><stop stop-color="#164d55"/><stop offset="1" stop-color="#102b40"/></linearGradient><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a6cadc" opacity=".20"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<rect x="19" y="11" width="562" height="171" rx="12" fill="url(#upper)"/><rect x="19" y="182" width="562" height="172" rx="12" fill="url(#lower)"/><rect x="19" y="11" width="562" height="343" rx="12" fill="url(#grid)"/>
+<path d="M19 182H581" stroke="#9cbccc" stroke-width="2"/><text x="35" y="36" font-size="18" fill="#d8e8fa" id="upper-label">n₁</text><text x="35" y="340" font-size="18" fill="#d8e8fa" id="lower-label">n₂</text>
+<g fill="#bdd1e5" font-size="15" text-anchor="middle"><text x="90" y="204">0 m</text><text x="300" y="204">2 m</text><text x="510" y="204">4 m</text></g>
+<path id="normal" d="" stroke="#acc6da" stroke-width="1.4" stroke-dasharray="5 6" opacity=".8"/>
+<path id="best-path" stroke="#72e9d4" stroke-width="8" opacity=".13" fill="none" stroke-linecap="round"/>
+<path id="best-line" stroke="#72e9d4" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="try-line" stroke="#ffd38a" stroke-width="3" fill="none" stroke-dasharray="8 5" stroke-linejoin="round"/>
+<g fill="#e7f2ff" font-size="22" font-weight="750"><circle cx="90" cy="56" r="5"/><text x="73" y="53">A</text><circle cx="510" cy="308" r="5"/><text x="523" y="313">B</text></g>
+<circle id="best-cross" cy="182" r="5" fill="#72e9d4"/><circle id="try-cross" cy="182" r="7" fill="#ffd38a" stroke="#182b42" stroke-width="2"/>
+<circle id="best-pulse-glow" r="12" fill="#72e9d4" filter="url(#glow)"/><circle id="best-pulse" r="6" fill="#b5fff0"/><circle id="try-pulse" r="5" fill="#ffd38a" stroke="#223247" stroke-width="1.5"/>
+</svg><div class="legend"><b class="green">━ 最短时间路径</b><b class="gold">╌ 你指定的候选路径</b></div></div>
+<div class="chart"><svg viewBox="0 0 420 300" role="img" aria-labelledby="chart-title"><title id="chart-title">不同入射点横坐标对应的总传播时间曲线</title><rect x="50" y="24" width="346" height="224" rx="5" fill="#152b44"/>
+<g id="chart-grid"></g><path id="time-curve" d="" fill="none" stroke="#abc7ff" stroke-width="3.5" stroke-linecap="round"/>
+<path id="min-guide" d="" fill="none" stroke="#72e9d4" stroke-width="1.5" stroke-dasharray="5 4"/><path id="try-guide" d="" fill="none" stroke="#ffd38a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle id="min-dot" r="6" fill="#72e9d4"/><circle id="try-dot" r="5" fill="#ffd38a" stroke="#12243a" stroke-width="1.2"/>
+<g font-size="15" fill="#c7d9eb"><text x="50" y="17">T / ns</text><text x="365" y="287">x / m</text></g></svg><p class="fine">曲线的最低点就是最短传播时间，不一定对应直线。</p></div>
+</div>
+<div class="time"><div class="buttons"><button id="race" aria-pressed="false">同时出发</button><button id="restart-time">回到起点</button><button id="end-time">查看终点</button></div><label for="progress">慢放进度：<output id="elapsed"></output></label><div class="slider"><button data-step="progress,-1" aria-label="后退一格时间">−</button><input id="progress" type="range" min="0" max="1000" step="10" value="0"><button data-step="progress,1" aria-label="前进一格时间">+</button></div><p id="race-status" class="fine"></p></div>
+<div class="results">
+<div class="stat"><span>候选路径耗时</span><output id="try-time"></output><p id="try-length"></p></div>
+<div class="stat"><span>最快路径耗时</span><output id="best-time"></output><p id="best-position"></p></div>
+<div class="stat"><span>候选路多耗时</span><output id="loss"></output><p id="straight-time"></p></div>
+<div class="stat"><span>最快路的入射 / 折射角</span><output id="angles"></output><p id="snell"></p></div>
+</div><p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+<div class="lessons"><article><h2>① 光走的是最短时间路径</h2><p>上下两侧的垂直距离均为 1.2 m，A、B 水平相隔 4 m。光在均匀、透明且静止介质中的速度大小为 c/n。把界面交点设为 x，可以写出：</p><span class="formula">T(x) = [n₁√(1.2²+x²)+n₂√(1.2²+(4−x)²)]/c</span><p>调节 x 即可比较时间。对于这道平面界面传输题，T(x) 严格凸，存在唯一最小值。</p></article><article><h2>② 令时间的一阶导数为零</h2><span class="formula">dT/dx = (n₁ sin θ₁−n₂ sin θ₂)/c = 0</span><p>这就得到折射定律 n₁ sin θ₁ = n₂ sin θ₂。两介质折射率相同，最快路径变成直线；折射率不同，光路倾向于在速度较快的介质里走得更长。</p></article></div>
+<p class="fine">说明：候选折线路径是用于比较时间的假想光路，并非光在不满足折射定律时也会沿它传播。动画按各段传播时间的比例慢放；取真空光速 c=299 792 458 m/s，忽略色散、反射、吸收。费马原理一般表述为光程取驻值；本题限定平面界面、两点与直线分段，驻值是唯一最小值。</p>
+</main><script>
+const $=id=>document.getElementById(id);
+const C=299792458,H=1.2,D=4,NS=1e9/C;
+const path=(x,n1,n2)=>{const l1=Math.hypot(H,x),l2=Math.hypot(H,D-x),t1=n1*l1*NS,t2=n2*l2*NS;return {x,l1,l2,t1,t2,t:t1+t2,s1:x/l1,s2:(D-x)/l2};};
+const derivative=(x,n1,n2)=>{const p=path(x,n1,n2);return n1*p.s1-n2*p.s2};
+const minimum=(n1,n2)=>{let a=0,b=D;for(let i=0;i<70;i++){const m=(a+b)/2;if(derivative(m,n1,n2)<0)a=m;else b=m}return path((a+b)/2,n1,n2)};
+const point=(p,t)=>t<=p.t1?[p.x*Math.max(0,t)/p.t1, -H+H*Math.max(0,t)/p.t1]:[p.x+(D-p.x)*Math.min(1,(t-p.t1)/p.t2),H*Math.min(1,(t-p.t1)/p.t2)];
+let x=2,n1=1,n2=1.5,progress=0,raf=null,lastTime=null,selected,best;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const fmt=(n,d=2)=>n.toFixed(d),px=v=>90+105*v,py=v=>182+105*v;
+function stop(){if(raf!==null)cancelAnimationFrame(raf);raf=null;lastTime=null;$('race').textContent=reduced.matches?'单步竞速':'同时出发';$('race').setAttribute('aria-pressed','false')}
+function moveDot(id,p,t){const [xx,yy]=point(p,t);$(id).setAttribute('cx',px(xx));$(id).setAttribute('cy',py(yy))}
+function timeline(){
+ const t=selected.t*progress/1000;
+ $('progress').value=progress;$('elapsed').textContent=fmt(t)+' / '+fmt(selected.t)+' ns';
+ moveDot('try-pulse',selected,t);moveDot('best-pulse',best,t);moveDot('best-pulse-glow',best,t);
+ const done=t>=best.t-1e-9,trial=t>=selected.t-1e-9;
+ $('race-status').textContent=trial?'两条路径都已到达 B。':done?'最快路径已到达 B，候选路径仍在传播。':progress===0?'两束脉冲都从 A 出发。':'两束脉冲正在传播（按介质光速比例慢放）。';
+}
+function draw(){
+ selected=path(x,n1,n2);best=minimum(n1,n2);
+ $('x-value').textContent=fmt(x)+' m';$('n1-value').textContent=fmt(n1);$('n2-value').textContent=fmt(n2);
+ $('upper-label').textContent='上方 n₁='+fmt(n1);$('lower-label').textContent='下方 n₂='+fmt(n2);
+ const route=p=>'M90 56L'+px(p.x)+' 182L510 308';
+ $('best-path').setAttribute('d',route(best));$('best-line').setAttribute('d',route(best));$('try-line').setAttribute('d',route(selected));$('normal').setAttribute('d','M'+px(x)+' 95V276');$('best-cross').setAttribute('cx',px(best.x));$('try-cross').setAttribute('cx',px(x));
+ const tmin=best.t,tmax=Math.max(path(0,n1,n2).t,path(D,n1,n2).t),span=tmax-tmin,lo=tmin-span*.12,hi=tmax+span*.12;
+ const gx=v=>50+346*v/4,gy=t=>248-224*(t-lo)/(hi-lo);
+ let grid='';for(let i=0;i<=4;i++){const tx=gx(i);grid+='<path d="M'+tx+' 24V248" stroke="#3b5570"/><text x="'+tx+'" y="268" fill="#b8c9dd" text-anchor="middle" font-size="14">'+i+'</text>'}
+ for(let i=0;i<=4;i++){const t=lo+(hi-lo)*i/4,y=gy(t);grid+='<path d="M50 '+y+'H396" stroke="#3b5570"/><text x="43" y="'+(y+4)+'" text-anchor="end" fill="#b8c9dd" font-size="13">'+fmt(t,1)+'</text>'}
+ $('chart-grid').innerHTML=grid;let curve='';for(let i=0;i<=160;i++){const v=i/40;curve+=(i?'L':'M')+gx(v)+' '+gy(path(v,n1,n2).t)}$('time-curve').setAttribute('d',curve);
+ function chartPoint(id,guide,p){$(id).setAttribute('cx',gx(p.x));$(id).setAttribute('cy',gy(p.t));$(guide).setAttribute('d','M'+gx(p.x)+' 248V'+gy(p.t))}
+ chartPoint('min-dot','min-guide',best);chartPoint('try-dot','try-guide',selected);
+ $('try-time').textContent=fmt(selected.t)+' ns';$('try-length').textContent='几何长度 '+fmt(selected.l1+selected.l2)+' m';$('best-time').textContent=fmt(best.t)+' ns';$('best-position').textContent='x = '+fmt(best.x,3)+' m';
+ $('loss').textContent=fmt(Math.max(0,selected.t-best.t),3)+' ns';$('straight-time').textContent='直线耗时 '+fmt(path(2,n1,n2).t)+' ns';
+ $('angles').textContent=fmt(Math.asin(best.s1)*180/Math.PI,1)+'° / '+fmt(Math.asin(best.s2)*180/Math.PI,1)+'°';$('snell').textContent=fmt(n1*best.s1,4)+' = '+fmt(n2*best.s2,4);
+ $('verdict').textContent=Math.abs(x-best.x)<.000001?'选中了最短时间光路；这个界面交点满足折射定律。':'候选光路比最快光路多耗时 '+fmt(Math.max(0,selected.t-best.t),3)+' ns。拖动交点或点击寻找最快路径。';
+ timeline();
+}
+function resetTime(){stop();progress=0;draw()}
+function setX(v){x=Math.max(0,Math.min(4,v));$('x').value=x;resetTime()}
+function setN(a,b){n1=a;n2=b;$('n1').value=a;$('n2').value=b;resetTime()}
+for(const id of ['x','n1','n2'])$(id).oninput=()=>{x=+$('x').value;n1=+$('n1').value;n2=+$('n2').value;resetTime()};
+$('straight').onclick=()=>setX(2);$('optimal').onclick=()=>setX(minimum(n1,n2).x);$('swap').onclick=()=>setN(n2,n1);$('same').onclick=()=>setN(n1,n1);$('reset').onclick=()=>{x=2;$('x').value=2;setN(1,1.5)};
+function setProgress(v){stop();progress=Math.min(1000,Math.max(0,v));timeline()}
+for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>{const [id,d]=b.dataset.step.split(',');if(id==='progress'){setProgress(progress+10*+d);return}if(id==='x'){setX(x+.01*+d);return}$(id).stepUp(+d);n1=+$('n1').value;n2=+$('n2').value;resetTime()};
+$('progress').oninput=()=>setProgress(+$('progress').value);$('restart-time').onclick=()=>setProgress(0);$('end-time').onclick=()=>setProgress(1000);
+function tick(now){if(lastTime===null)lastTime=now;progress=Math.min(1000,progress+(now-lastTime)/6);lastTime=now;timeline();if(progress>=1000){stop();return}raf=requestAnimationFrame(tick)}
+$('race').onclick=()=>{if(raf!==null){stop();return}if(reduced.matches){setProgress(progress>=1000?0:progress+100);return}if(progress>=1000)progress=0;$('race').textContent='暂停竞速';$('race').setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick)};
+reduced.addEventListener('change',stop);stop();draw();
+</script></body></html>
