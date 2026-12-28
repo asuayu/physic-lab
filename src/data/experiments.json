@@ -207,7 +207,22 @@
     "id": "math",
     "name": "数学探究",
     "color": "#6366f1",
-    "animations": []
+    "animations": [
+      {
+        "title": "三力平衡与费马点",
+        "desc": "拖动绳结，比较三段距离之和。改变顶角，找出最优点移到顶点的临界条件。",
+        "image": "/covers/fermat-knot.svg",
+        "link": "/fermat-knot.html",
+        "publishedAt": "2026-12-28T20:31:00+08:00"
+      },
+      {
+        "title": "椭圆反射与垂足轨迹",
+        "desc": "高考拔尖 · 从焦点向动切线作垂线，追踪垂足，再用反射与中点定理证明轨迹。",
+        "image": "/covers/ellipse-focus.svg",
+        "link": "/ellipse-focus.html",
+        "publishedAt": "2026-12-28T20:30:00+08:00"
+      }
+    ]
   },
   {
     "id": "community-tools",

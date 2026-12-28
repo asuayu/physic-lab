@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三力平衡与费马点 · 数学探究</title>
+<link rel="stylesheet" href="/lab-common.css">
+<link rel="stylesheet" href="/math-inquiry.css">
+<script src="/lab-runtime.js"></script>
+<script type="module" src="/math-inquiry.js"></script>
+</head>
+<body data-topic="fermat">
+<main>
+<nav><a href="/">← 返回展厅</a>数学探究　/　强基拓展</nav>
+<h1>三力平衡与费马点</h1>
+<p>三根轻绳穿过 A、B、C 处的光滑小孔，各挂一个等重砝码。绳结 P 停在哪里时，重力势能最低？</p>
+<div class="layout">
+<section>
+<canvas width="1600" height="1120" aria-label="拖动绳结，比较三段距离之和。改变顶角，找出最优点移到顶点的临界条件。"></canvas>
+<footer>拖动蓝点 P 试一试。橙色箭头表示三股等大拉力，绿色箭头表示合力。</footer>
+</section>
+<aside>
+<strong>等腰三角形　·　AB = AC = 5</strong>
+<label for="angle">顶角 ∠BAC <output id="degrees"></output></label>
+<input id="angle" type="range" min="40" max="150" value="78">
+<div class="row"><button data-angle="60">60°</button><button data-angle="120">120°</button><button data-angle="140">140°</button></div>
+<div class="row"><button id="play"></button><button id="reset">重置</button></div>
+<label><input type="checkbox" id="hint"> 标出最优点及最小值</label>
+<div id="readings"></div>
+<div id="note"></div>
+</aside>
+</div>
+<details><summary>推导　为什么会出现 120°？</summary>
+<p>① 绳长固定，桌面上每段绳长增加多少，对应砝码就上升多少。记 S = PA + PB + PC，则总势能 U = mgS + 常量。图中箭头按静态张力绘制，动画展示寻优过程，时间不代表真实运动时间。</p>
+<p>② 在内部平衡时，三股等大拉力的矢量和为零，首尾相接构成等边三角形，所以两两夹角为 120°。若最优点在顶点，不能直接套用这个条件。</p>
+<p>③ 沿对称轴反射 P 得到 P′，取 PP′ 的中点 M。由三角不等式，MA ≤ (PA + P′A)/2，对 B、C 也成立。相加得 S(M) ≤ S(P)，因此只需在对称轴上找最小值。</p>
+<p>④ 设底边中点为 D，BD = w，AD = h。投影到线段 AD 可排除两端以外的点。令 DP = y，则 S = h − y + 2√(w² + y²)，0 ≤ y ≤ h。</p>
+<p>⑤ S′ = −1 + 2y/√(w² + y²)，先负后正的分界在 y = w/√3。若 h ≤ w/√3，即 ∠A ≥ 120°，最优点就在 A；否则取 y = w/√3。</p>
+</details>
+</main></body></html>

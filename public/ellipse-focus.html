@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>椭圆反射与垂足轨迹 · 数学探究</title>
+<link rel="stylesheet" href="/lab-common.css">
+<link rel="stylesheet" href="/math-inquiry.css">
+<script src="/lab-runtime.js"></script>
+<script type="module" src="/math-inquiry.js"></script>
+</head>
+<body data-topic="ellipse">
+<main>
+<nav><a href="/">← 返回展厅</a>数学探究　/　高考拔尖</nav>
+<h1>椭圆反射与垂足轨迹</h1>
+<p>从左焦点 F₁ 向椭圆在 P 处的切线作垂线，垂足 H 会画出什么曲线？</p>
+<div class="layout">
+<section>
+<canvas width="1600" height="1120" aria-label="高考拔尖 · 从焦点向动切线作垂线，追踪垂足，再用反射与中点定理证明轨迹。"></canvas>
+<footer>拖动蓝点 P 改变入射光路，绿色点 H 为垂足。</footer>
+</section>
+<aside>
+<strong>长半轴 a = 5　·　短半轴 b = 3</strong>
+<label for="angle">偏心角 t <output id="degrees"></output></label>
+<input id="angle" type="range" min="0" max="360" value="64">
+<div class="row"><button data-angle="0">0°</button><button data-angle="90">90°</button><button data-angle="180">180°</button></div>
+<div class="row"><button id="play"></button><button id="reset">重置</button></div>
+<label><input type="checkbox" id="hint"> 显示镜像点 Q 与辅助线</label>
+<div id="readings"></div>
+<div id="note"></div>
+</aside>
+</div>
+<details><summary>高考探究　怎样证明轨迹？</summary>
+<p>设椭圆 x²/25 + y²/9 = 1，F₁、F₂ 分别为 (−4, 0)、(4, 0)。用 P = (5 cos t, 3 sin t) 表示切点。注意 t 是偏心角。</p>
+<p>① 把 F₁ 关于切线对称到 Q。对切线上任意点 X，有 QX + XF₂ = F₁X + XF₂ ≥ 2a，因为切线上的点都在椭圆上或外部，等号仅在 P 处成立。</p>
+<p>② Q 与 F₂ 分居切线两侧，连接它们的线段与切线的交点使折线最短，所以交点就是 P。这也证明了从 F₁ 射来的光经切线反射后通过 F₂，且 F₂Q = 2a。</p>
+<p>③ O、H 分别是 F₁F₂、F₁Q 的中点，因此向量 OH = ½ 向量 F₂Q，OH = a。长轴端点处也可直接验证。</p>
+<p>④ 反过来，从 F₂ 沿任意方向作射线，因 F₂ 在椭圆内部，射线必与椭圆相交于唯一一点 P。由上式，OH 能取遍所有方向，故轨迹是整圆 <b>x² + y² = 25</b>。</p>
+<p>再想一步：若右焦点到同一切线的距离为 d，证明 F₁H · d = b²。提示：把切线写成 3x cos t + 5y sin t = 15，用点到直线的距离公式。</p>
+</details>
+</main></body></html>

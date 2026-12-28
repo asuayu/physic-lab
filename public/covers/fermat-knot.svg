@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+<defs><pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#385675"/></pattern></defs>
+<rect width="640" height="400" fill="#112941"/><rect width="640" height="400" fill="url(#dot)"/>
+<g fill="none" stroke-width="4" stroke-linejoin="round">
+<path d="M320 46L90 330H550Z" stroke="#9cc7ff"/>
+<path d="M320 46V197.21L90 330M320 197.21L550 330" stroke="#57aedf"/>
+<path d="M320 197V108m-10 13 10-13 10 13M320 197l-77 44.5m5-16-5 16 17 3M320 197l77 44.5m-5-16 5 16-17 3" stroke="#ffb557" stroke-width="7"/>
+<circle cx="320" cy="197" r="44" stroke="#41dec4" stroke-dasharray="5 5"/>
+</g>
+<circle cx="320" cy="46" r="10" fill="#fff"/><circle cx="90" cy="330" r="10" fill="#fff"/><circle cx="550" cy="330" r="10" fill="#fff"/><circle cx="320" cy="197" r="10" fill="#fff"/>
+</svg>
