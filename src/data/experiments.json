@@ -134,7 +134,7 @@
       },
       {
         "title": "磁场中的受阻运动",
-        "desc": "调节线性阻力，叠加带电粒子的螺旋轨迹，探究极限位置与半圆的关系。",
+        "desc": "切换全空间受阻与圆外受阻，调节阻力系数，观察极限位置共圆与沿直线返回原点。",
         "image": "/covers/magnetic-drag.svg",
         "link": "/magnetic-drag.html",
         "publishedAt": "2026-12-28T20:01:05+08:00"
