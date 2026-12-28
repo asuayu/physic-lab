@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f2135">
+<meta name="description" content="拖动 a、b、c 观察二次函数 y = ax² + bx + c 的图象、顶点、对称轴与交点实时变化，含探究任务与随堂小测。">
+<title>二次函数动态探究 · y = ax² + bx + c · Physics Lab</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/lab-common.css">
+<script src="/lab-runtime.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#F4F1EA; --panel:#FFFFFF; --ink:#1C2B3A; --muted:#6B7C8F; --line:#E4EAF2;
+    --navy:#0F2135; --blue:#1D4ED8; --blue-soft:#EAF1FC; --orange:#EA580C; --orange-soft:#FDF0E7;
+    --green:#15803D; --green-soft:#E8F5EC; --amber:#D97706; --amber-soft:#FEF3DF; --red:#B93A2B;
+  }
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; min-height:100vh;
+  }
+  button{font-family:inherit;cursor:pointer}
+  .math{font-family:"Cambria Math","Times New Roman",Georgia,"Songti SC",serif}
+
+  /* ---------- 顶部 ---------- */
+  .hero{
+    background:radial-gradient(700px 260px at 92% -30%,rgba(252,211,77,.18),transparent 70%),linear-gradient(120deg,#0F2135 0%,#16324F 60%,#1B3A5A 100%);
+    color:#fff;padding:20px 28px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    box-shadow:0 14px 32px -20px rgba(15,33,53,.55);
+  }
+  .crumb{font-size:12px;letter-spacing:1.2px;color:rgba(255,255,255,.6);margin-bottom:6px}
+  .hero h1{font-size:25px;font-weight:700;letter-spacing:.6px;line-height:1.3}
+  .hero h1 .fx{font-family:"Cambria Math","Times New Roman",Georgia,serif;color:#FCD34D;font-weight:700;letter-spacing:.5px}
+  .hero-tip{
+    font-size:13px;color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);
+    padding:9px 16px;border-radius:999px;white-space:nowrap;
+  }
+
+  .site-header{background:#fff;border-bottom:1px solid var(--line)}
+  .site-header .shell{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
+  .site-header a{color:var(--blue);font-size:13.5px;font-weight:600;text-decoration:none}
+  .site-header a:hover{text-decoration:underline}
+  .site-header .site-mark{font-size:12px;color:var(--muted);letter-spacing:.4px}
+  .shell{width:min(1420px,calc(100% - 40px));margin:0 auto}
+  main.shell{padding:16px 0 96px}
+
+  .panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 1px 2px rgba(15,33,53,.03),0 16px 36px -28px rgba(15,33,53,.35);
+  }
+
+  /* ---------- 上半区 ---------- */
+  .stage{display:grid;grid-template-columns:348px minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+  .controls{padding:18px 18px 20px}
+
+  .formula-box{
+    background:linear-gradient(180deg,#F6F9FD,#EFF4FA);border:1px solid #DFE8F3;border-radius:14px;
+    padding:14px 10px 16px;text-align:center;
+  }
+  .formula-cap{font-size:11.5px;color:var(--muted);letter-spacing:1px;margin-bottom:4px}
+  .formula{
+    font-family:"Cambria Math","Times New Roman",Georgia,"Songti SC",serif;
+    font-size:clamp(23px,7vw,31px);font-weight:700;color:var(--ink);line-height:1.3;white-space:nowrap;
+    overflow-x:auto;overflow-y:hidden;
+  }
+  .formula .fy{color:#33475B}
+  .formula .ca{color:#2563EB}
+  .formula .cb{color:#EA580C}
+  .formula .cc{color:#16A34A}
+
+  .slider-row{margin-top:16px}
+  .slider-head{display:flex;align-items:center;gap:9px}
+  .var-badge{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-family:"Cambria Math",Georgia,serif;font-size:16px;font-weight:700;font-style:italic}
+  .va{background:var(--blue-soft);color:#2563EB}
+  .vb{background:var(--orange-soft);color:#EA580C}
+  .vc{background:var(--green-soft);color:#16A34A}
+  .var-desc{font-size:12.5px;color:var(--muted);flex:1}
+  .slider-out{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+  .out-a{color:#2563EB}.out-b{color:#EA580C}.out-c{color:#16A34A}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin-top:4px;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#E3EAF3}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-7px;
+    border:4px solid #2563EB;box-shadow:0 3px 8px rgba(15,33,53,.22);transition:transform .12s;
+  }
+  input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+  input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:#E3EAF3}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #2563EB;box-shadow:0 3px 8px rgba(15,33,53,.22)}
+  #rangeA{border-color:#2563EB}
+  #rangeA::-webkit-slider-thumb{border-color:#2563EB}
+  #rangeA::-moz-range-thumb{border-color:#2563EB}
+  #rangeB::-webkit-slider-thumb{border-color:#EA580C}
+  #rangeB::-moz-range-thumb{border-color:#EA580C}
+  #rangeC::-webkit-slider-thumb{border-color:#16A34A}
+  #rangeC::-moz-range-thumb{border-color:#16A34A}
+  .range-ends{display:flex;justify-content:space-between;font-size:11px;color:#93A3B5;padding:0 2px;margin-top:-2px}
+  .lab-range-steps{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .lab-range-steps input[type=range]{flex:1;min-width:0;margin-top:0}
+  .lab-range-step{
+    width:34px;height:34px;flex:none;border-radius:10px;border:1px solid #cfd9e4;background:#fff;color:#33475B;
+    font-size:18px;font-weight:700;line-height:1;display:grid;place-items:center;transition:.15s;
+  }
+  .lab-range-step:hover{border-color:#93B4E8;color:#1D4ED8;background:#F5F9FF}
+  .lab-range-step:disabled{opacity:.4;cursor:default}
+  .controls .lab-precision-entry{margin:14px 0 0}
+  .controls button.lab-precision-trigger{
+    background:#10243A;border-color:#10243A;color:#fff;border-radius:10px;min-height:38px;padding:8px 14px;font-size:13px;
+  }
+  .controls button.lab-precision-trigger:hover{background:#0B1A2B}
+
+  .warn{
+    display:none;margin-top:14px;background:#FFF7E6;border:1px solid #F3D9A6;color:#8A5A0B;
+    border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.55;
+  }
+  .warn.show{display:block}
+
+  .presets{margin-top:16px;padding-top:14px;border-top:1px dashed #E1E8F0}
+  .presets-title{font-size:12px;color:var(--muted);letter-spacing:.5px;margin-bottom:8px}
+  .preset-list{display:flex;flex-wrap:wrap;gap:7px}
+  .preset-btn{
+    border:1px solid #DCE5F0;background:#fff;border-radius:9px;padding:6px 10px;font-size:12.5px;color:#3D5165;
+    font-family:"Cambria Math","Times New Roman",Georgia,serif;transition:all .15s;line-height:1.2;
+  }
+  .preset-btn:hover{border-color:#93B4E8;color:#1D4ED8;background:#F5F9FF}
+
+  /* ---------- 图象卡 ---------- */
+  .graph-card{padding:14px 18px 14px}
+  .graph-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 2px 6px}
+  .graph-head h3{font-size:15px;font-weight:700;letter-spacing:.3px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .lg-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .graph-svg{display:block;width:100%;height:auto;background:#FCFDFE;border:1px solid #E9EEF5;border-radius:12px}
+
+  .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+  .stat{background:#F6F9FC;border:1px solid #EBF0F6;border-radius:12px;padding:8px 11px;min-width:0}
+  .stat-label{font-size:11.5px;color:var(--muted);letter-spacing:.4px}
+  .stat-val{font-size:15.5px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat-val.small{font-size:13px;line-height:1.5;white-space:normal}
+
+  /* ---------- 下半区 ---------- */
+  .lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .lower .panel{padding:18px 22px 20px}
+  .panel-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;letter-spacing:.3px;margin-bottom:12px}
+  .panel-title small{font-size:12px;color:var(--muted);font-weight:500;margin-left:4px;letter-spacing:0}
+
+  .task{background:#F8FAFC;border:1px solid #E7EEF6;border-radius:14px;padding:13px 15px}
+  .task + .task{margin-top:10px}
+  .task-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .task-badge{font-size:11.5px;font-weight:700;color:#1D4ED8;background:#E3EDFC;padding:3px 9px;border-radius:999px;letter-spacing:.5px}
+  .task-title{font-size:14.5px;font-weight:700}
+  .task-set{
+    margin-left:auto;border:1px solid #C9DAF2;background:#fff;color:#1D4ED8;border-radius:8px;
+    padding:5px 11px;font-size:12.5px;font-weight:600;transition:all .15s;white-space:nowrap;
+  }
+  .task-set:hover{background:#EFF5FE;border-color:#93B4E8}
+  .task p{font-size:13.5px;line-height:1.68;color:#3D5165;margin-top:7px}
+  .task details{margin-top:8px}
+  .task summary{cursor:pointer;font-size:13px;font-weight:600;color:#1D4ED8;user-select:none;outline:none}
+  .task details p{margin-top:6px;background:#fff;border:1px solid #E7EEF6;border-radius:10px;padding:9px 12px;font-size:13px;color:#33475B}
+  .task .hl{color:#1D4ED8;font-weight:600}
+
+  .q{padding:12px 0;border-bottom:1px dashed #E3EAF2}
+  .q:last-child{border-bottom:none;padding-bottom:0}
+  .q:first-of-type{padding-top:2px}
+  .q-title{font-size:14px;font-weight:600;line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+  .q-num{flex:none;width:22px;height:22px;border-radius:50%;background:#EAF1FB;color:#1D4ED8;font-size:12.5px;font-weight:700;display:inline-grid;place-items:center;margin-top:1px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 0 30px}
+  .opt{border:1px solid #DCE5F0;background:#fff;border-radius:10px;padding:7px 14px;font-size:13.5px;color:#33475B;transition:all .15s}
+  .opt:hover{border-color:#93B4E8;background:#F7FAFF}
+  .opt.correct{background:#E7F6EC;border-color:#7FC79A;color:#146C36;font-weight:700}
+  .opt.wrong{background:#FDECEA;border-color:#E29C93;color:#A3301F}
+  .fb{margin:8px 0 0 30px;font-size:12.5px;line-height:1.55;min-height:18px}
+  .fb.ok{color:#146C36}
+  .fb.no{color:#A3301F}
+
+  .foot{text-align:center;font-size:12px;color:#9AA9B8;margin-top:22px;letter-spacing:.4px}
+
+  @media (max-width:1080px){
+    .stage{grid-template-columns:1fr}
+    .lower{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .shell{width:calc(100% - 24px)}
+    main.shell{padding:12px 0 92px}
+    .hero{padding:16px 18px;border-radius:14px}
+    .hero h1{font-size:20px}
+    .hero-tip{display:none}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body class="document-lab">
+
+<header class="site-header">
+  <div class="shell">
+    <a href="/">&lsaquo; 返回展厅</a>
+    <span class="site-mark">Physics Lab · 互动演示</span>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <div>
+      <div class="crumb">人教版 · 九年级上册 · 第二十二章 二次函数</div>
+      <h1>二次函数 <span class="fx">y = ax² + bx + c</span> 的动态探究</h1>
+    </div>
+    <div class="hero-tip">拖动滑块或点击预设，图象实时变化</div>
+  </section>
+
+  <section class="stage">
+    <!-- 左侧：参数控制 -->
+    <aside class="panel controls">
+      <div class="formula-box">
+        <div class="formula-cap">当前函数解析式</div>
+        <div class="formula" id="formula">y = x²</div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="var-badge va">a</span>
+          <span class="var-desc">开口方向与开口大小</span>
+          <span class="slider-out out-a" id="outA">1</span>
+        </div>
+        <input type="range" id="rangeA" data-lab-precision-label="参数 a（开口方向与大小）" min="-3" max="3" step="0.25" value="1" aria-label="参数 a">
+        <div class="range-ends"><span>−3</span><span>3</span></div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="var-badge vb">b</span>
+          <span class="var-desc">与对称轴位置有关</span>
+          <span class="slider-out out-b" id="outB">0</span>
+        </div>
+        <input type="range" id="rangeB" data-lab-precision-label="参数 b（影响对称轴）" min="-6" max="6" step="0.5" value="0" aria-label="参数 b">
+        <div class="range-ends"><span>−6</span><span>6</span></div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="var-badge vc">c</span>
+          <span class="var-desc">与 y 轴交点的纵坐标</span>
+          <span class="slider-out out-c" id="outC">0</span>
+        </div>
+        <input type="range" id="rangeC" data-lab-precision-label="参数 c（与 y 轴交点）" min="-6" max="6" step="0.5" value="0" aria-label="参数 c">
+        <div class="range-ends"><span>−6</span><span>6</span></div>
+      </div>
+
+      <div class="warn" id="warn">当 a = 0 时，y = bx + c 是一次函数，图象变成一条直线，不再是二次函数。</div>
+
+      <div class="presets">
+        <div class="presets-title">快速预设</div>
+        <div class="preset-list">
+          <button class="preset-btn" data-a="1" data-b="0" data-c="0">y = x²</button>
+          <button class="preset-btn" data-a="3" data-b="0" data-c="0">y = 3x²</button>
+          <button class="preset-btn" data-a="1" data-b="-4" data-c="5">y = (x−2)² + 1</button>
+          <button class="preset-btn" data-a="-1" data-b="2" data-c="3">y = −x² + 2x + 3</button>
+          <button class="preset-btn" data-a="1" data-b="-2" data-c="1">y = (x−1)²</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧：图象与结论 -->
+    <div class="panel graph-card">
+      <div class="graph-head">
+        <h3>函数图象</h3>
+        <div class="legend">
+          <span><i class="lg-dot" style="background:#1D4ED8"></i>抛物线</span>
+          <span><i class="lg-dot" style="background:#F59E0B"></i>顶点</span>
+          <span><i class="lg-dot" style="background:#16A34A"></i>与 x 轴交点</span>
+          <span><i class="lg-dot" style="background:#15803D"></i>与 y 轴交点</span>
+          <span><i class="lg-dot" style="background:#F59E0B;opacity:.55"></i>对称轴</span>
+        </div>
+      </div>
+
+      <svg class="graph-svg" id="graph" viewBox="0 0 800 420" role="img" aria-label="二次函数 y = ax² + bx + c 的图象" data-lab-export>
+        <defs>
+          <clipPath id="plotClip"><rect x="40" y="0" width="720" height="420"></rect></clipPath>
+        </defs>
+        <g id="grid"></g>
+        <g id="axes"></g>
+        <g clip-path="url(#plotClip)">
+          <line id="symLine" x1="400" y1="0" x2="400" y2="420" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6 6" opacity=".8"></line>
+          <path id="parabola" d="" fill="none" stroke="#1D4ED8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </g>
+        <g id="points" clip-path="url(#plotClip)"></g>
+      </svg>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">开口方向</div>
+          <div class="stat-val" id="statOpen">向上 ↑</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">对称轴</div>
+          <div class="stat-val" id="statAxis">x = 0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">顶点坐标</div>
+          <div class="stat-val" id="statVertex">(0, 0)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">判别式 Δ = b² − 4ac</div>
+          <div class="stat-val" id="statDelta">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">与 x 轴的交点</div>
+          <div class="stat-val small" id="statRoots">(0, 0)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lower">
+    <!-- 探究任务 -->
+    <div class="panel">
+      <div class="panel-title">探究任务 <small>先拖一拖，再点“看看结论”核对</small></div>
+
+      <div class="task">
+        <div class="task-top">
+          <span class="task-badge">任务一</span>
+          <span class="task-title">a 决定什么？</span>
+          <button class="task-set" data-a="1" data-b="0" data-c="0">一键设置 b = 0，c = 0</button>
+        </div>
+        <p>固定 <span class="hl">b = 0，c = 0</span>，只拖动 <span class="hl">a</span>：观察开口方向怎样变化？开口大小又怎样变化？</p>
+        <details>
+          <summary>看看结论</summary>
+          <p>a &gt; 0 时开口向上，a &lt; 0 时开口向下；|a| 越大，开口越小。a 同时决定开口方向和大小。</p>
+        </details>
+      </div>
+
+      <div class="task">
+        <div class="task-top">
+          <span class="task-badge">任务二</span>
+          <span class="task-title">b 与对称轴</span>
+          <button class="task-set" data-a="1" data-b="-2" data-c="0">一键设置 a = 1，c = 0</button>
+        </div>
+        <p>固定 <span class="hl">a = 1，c = 0</span>，拖动 <span class="hl">b</span>：对称轴 <span class="hl">x = −b / 2a</span> 怎样跟着变化？它与 b 的符号有什么关系？</p>
+        <details>
+          <summary>看看结论</summary>
+          <p>对称轴是直线 x = −b / 2a。a 与 b 同号时，对称轴在 y 轴左侧；a 与 b 异号时，对称轴在 y 轴右侧（简称“左同右异”）。</p>
+        </details>
+      </div>
+
+      <div class="task">
+        <div class="task-top">
+          <span class="task-badge">任务三</span>
+          <span class="task-title">c 与 y 轴交点</span>
+          <button class="task-set" data-a="1" data-b="0" data-c="2">一键设置 a = 1，b = 0</button>
+        </div>
+        <p>固定 <span class="hl">a = 1，b = 0</span>，拖动 <span class="hl">c</span>：图象与 y 轴的交点位置怎样变化？交点坐标和 c 有什么关系？</p>
+        <details>
+          <summary>看看结论</summary>
+          <p>令 x = 0，得 y = c，所以图象一定经过点 (0, c)。c 决定图象与 y 轴交点的位置：c &gt; 0 在 y 轴正半轴，c &lt; 0 在负半轴。</p>
+        </details>
+      </div>
+    </div>
+
+    <!-- 随堂小测 -->
+    <div class="panel">
+      <div class="panel-title">随堂小测 <small>点选答案，立即反馈</small></div>
+      <div id="quiz">
+
+        <div class="q" data-answer="B" data-explain="a = −2 &lt; 0，开口向下。">
+          <p class="q-title"><span class="q-num">1</span>函数 y = −2x² 的图象开口方向是（　　）</p>
+          <div class="opts">
+            <button class="opt" data-opt="A">A. 向上</button>
+            <button class="opt" data-opt="B">B. 向下</button>
+            <button class="opt" data-opt="C">C. 无法确定</button>
+          </div>
+          <p class="fb"></p>
+        </div>
+
+        <div class="q" data-answer="B" data-explain="对称轴 x = −b / 2a = −(−4) / (2×1) = 2。">
+          <p class="q-title"><span class="q-num">2</span>抛物线 y = x² − 4x + 3 的对称轴是直线（　　）</p>
+          <div class="opts">
+            <button class="opt" data-opt="A">A. x = −2</button>
+            <button class="opt" data-opt="B">B. x = 2</button>
+            <button class="opt" data-opt="C">C. x = 4</button>
+          </div>
+          <p class="fb"></p>
+        </div>
+
+        <div class="q" data-answer="A" data-explain="Δ = b² − 4ac = 4 − 12 = −8 &lt; 0，方程没有实数根，所以与 x 轴没有交点。">
+          <p class="q-title"><span class="q-num">3</span>抛物线 y = x² + 2x + 3 与 x 轴的交点个数是（　　）</p>
+          <div class="opts">
+            <button class="opt" data-opt="A">A. 0 个</button>
+            <button class="opt" data-opt="B">B. 1 个</button>
+            <button class="opt" data-opt="C">C. 2 个</button>
+          </div>
+          <p class="fb"></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">已接入 Physics Lab 互动展厅 · 单页离线可用 · 适合课堂投屏</p>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- 坐标系映射：x ∈ [−12, 12]，y ∈ [−6.5, 6.5]，每单位 30px ---------- */
+  var PX = 30, X0 = 40, Y0 = 210;
+  function tx(x){ return X0 + (x + 12) * PX; }
+  function ty(y){ return Y0 - y * PX; }
+
+  var state = { a: 1, b: 0, c: 0 };
+
+  var formulaEl = $('#formula');
+  var warnEl = $('#warn');
+  var parabola = $('#parabola');
+  var symLine = $('#symLine');
+  var pointsEl = $('#points');
+  var rangeA = $('#rangeA'), rangeB = $('#rangeB'), rangeC = $('#rangeC');
+  var outA = $('#outA'), outB = $('#outB'), outC = $('#outC');
+  var statOpen = $('#statOpen'), statAxis = $('#statAxis'), statVertex = $('#statVertex');
+  var statDelta = $('#statDelta'), statRoots = $('#statRoots');
+
+  /* ---------- 数值格式化 ---------- */
+  function trimNum(n){
+    var r = Math.round(n * 100) / 100;
+    return String(r);
+  }
+  function fmtNum(n){
+    if(!isFinite(n)) return '—';
+    var r = Math.round(n * 100) / 100;
+    if(Object.is(r, -0)) r = 0;
+    var s = r.toFixed(2).replace(/\.?0+$/, '');
+    if(s === '-0') s = '0';
+    return s.replace('-', '−');
+  }
+
+  /* ---------- 解析式 HTML ---------- */
+  function eqHTML(a, b, c){
+    var h = '';
+    if(a !== 0){
+      var aa = Math.abs(a);
+      h += (a < 0 ? '−' : '') + '<span class="ca">' + (aa === 1 ? '' : trimNum(aa)) + '</span>x²';
+    }
+    if(b !== 0){
+      if(h) h += (b > 0 ? ' + ' : ' − ');
+      else h += (b < 0 ? '−' : '');
+      var ab = Math.abs(b);
+      h += '<span class="cb">' + (ab === 1 ? '' : trimNum(ab)) + '</span>x';
+    }
+    if(c !== 0){
+      if(h) h += (c > 0 ? ' + ' : ' − ');
+      else h += (c < 0 ? '−' : '');
+      h += '<span class="cc">' + trimNum(Math.abs(c)) + '</span>';
+    }
+    if(!h) h = '0';
+    return '<span class="fy">y</span> = ' + h;
+  }
+
+  /* ---------- 静态网格与坐标轴（只画一次） ---------- */
+  function buildStatic(){
+    var g = '', x, y;
+    for(x = -12; x <= 12; x++){
+      if(x === 0) continue;
+      var majorX = (x % 5 === 0);
+      g += '<line x1="' + tx(x) + '" y1="0" x2="' + tx(x) + '" y2="420" stroke="' + (majorX ? '#D3DEEB' : '#E8EEF6') + '" stroke-width="1"></line>';
+    }
+    for(y = -6; y <= 6; y++){
+      if(y === 0) continue;
+      var majorY = (y % 4 === 0);
+      g += '<line x1="40" y1="' + ty(y) + '" x2="760" y2="' + ty(y) + '" stroke="' + (majorY ? '#D3DEEB' : '#E8EEF6') + '" stroke-width="1"></line>';
+    }
+    $('#grid').innerHTML = g;
+
+    var ax = '';
+    // x 轴
+    ax += '<line x1="40" y1="210" x2="764" y2="210" stroke="#33475B" stroke-width="1.6"></line>';
+    ax += '<path d="M771 210 l-10 -5 v10 z" fill="#33475B"></path>';
+    ax += '<text x="776" y="200" text-anchor="end" font-size="13" font-style="italic" font-weight="700" fill="#33475B">x</text>';
+    // y 轴
+    ax += '<line x1="400" y1="420" x2="400" y2="10" stroke="#33475B" stroke-width="1.6"></line>';
+    ax += '<path d="M400 2 l-5 10 h10 z" fill="#33475B"></path>';
+    ax += '<text x="412" y="18" font-size="13" font-style="italic" font-weight="700" fill="#33475B">y</text>';
+    // 原点
+    ax += '<text x="391" y="228" text-anchor="end" font-size="12" font-style="italic" fill="#33475B">O</text>';
+
+    // x 轴刻度数字
+    [-10, -8, -6, -4, -2, 2, 4, 6, 8, 10].forEach(function(v){
+      ax += '<text x="' + tx(v) + '" y="227" text-anchor="middle" font-size="11" fill="#8CA0B5">' + fmtNum(v) + '</text>';
+    });
+    // y 轴刻度数字
+    [-6, -4, -2, 2, 4, 6].forEach(function(v){
+      ax += '<text x="392" y="' + (ty(v) + 4) + '" text-anchor="end" font-size="11" fill="#8CA0B5">' + fmtNum(v) + '</text>';
+    });
+    $('#axes').innerHTML = ax;
+  }
+
+  function circleSVG(cx, cy, r, fill, stroke, sw){
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"></circle>';
+  }
+
+  /* ---------- 核心：根据 a、b、c 刷新整页 ---------- */
+  function update(){
+    var a = state.a, b = state.b, c = state.c;
+
+    outA.textContent = fmtNum(a);
+    outB.textContent = fmtNum(b);
+    outC.textContent = fmtNum(c);
+    formulaEl.innerHTML = eqHTML(a, b, c);
+    warnEl.classList.toggle('show', a === 0);
+
+    // 抛物线路径
+    var d = '';
+    for(var px = 40; px <= 760; px += 2){
+      var xv = (px - X0) / PX - 12;
+      var yv = a * xv * xv + b * xv + c;
+      var py = ty(yv);
+      if(py > 6000) py = 6000;
+      if(py < -6000) py = -6000;
+      d += (d ? ' L ' : 'M ') + px + ' ' + py.toFixed(1);
+    }
+    parabola.setAttribute('d', d);
+
+    var hasQuad = Math.abs(a) > 1e-9;
+    var pts = '';
+    var vx = 0, vy = 0, delta = 0, roots = [];
+
+    if(hasQuad){
+      vx = -b / (2 * a);
+      vy = a * vx * vx + b * vx + c;
+      delta = b * b - 4 * a * c;
+
+      // 对称轴
+      if(vx >= -12 && vx <= 12){
+        symLine.style.display = '';
+        symLine.setAttribute('x1', tx(vx));
+        symLine.setAttribute('x2', tx(vx));
+      }else{
+        symLine.style.display = 'none';
+      }
+
+      // 顶点
+      if(vx >= -12 && vx <= 12 && vy >= -6.5 && vy <= 6.5){
+        var pxv = tx(vx), pyv = ty(vy);
+        pts += circleSVG(pxv, pyv, 6.5, '#F59E0B', '#FFFFFF', 2.5);
+        var label = '顶点 (' + fmtNum(vx) + ', ' + fmtNum(vy) + ')';
+        var goRight = vx < 7.8;
+        var lx = goRight ? pxv + 12 : pxv - 12;
+        var anchor = goRight ? 'start' : 'end';
+        var ly = vy > 5.2 ? pyv + 22 : pyv - 12;
+        pts += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '" font-size="12.5" font-weight="700" fill="#B45309" stroke="#FCFDFE" stroke-width="4" stroke-linejoin="round" paint-order="stroke">' + label + '</text>';
+      }
+
+      // 与 y 轴交点 (0, c)
+      if(c >= -6.5 && c <= 6.5){
+        pts += circleSVG(tx(0), ty(c), 5, '#15803D', '#FFFFFF', 2);
+      }
+
+      // 与 x 轴交点
+      if(delta > 1e-9){
+        var sq = Math.sqrt(delta);
+        var r1 = (-b - sq) / (2 * a);
+        var r2 = (-b + sq) / (2 * a);
+        roots = [Math.min(r1, r2), Math.max(r1, r2)];
+      }else if(Math.abs(delta) <= 1e-9){
+        roots = [-b / (2 * a)];
+      }
+
+      roots.forEach(function(r){
+        if(r >= -12 && r <= 12){
+          pts += circleSVG(tx(r), ty(0), 5.5, '#16A34A', '#FFFFFF', 2);
+        }
+      });
+    }else{
+      symLine.style.display = 'none';
+    }
+
+    pointsEl.innerHTML = pts;
+
+    // 结论数据
+    statOpen.textContent = hasQuad ? (a > 0 ? '向上 ↑' : '向下 ↓') : '— （一次函数）';
+    statAxis.textContent = hasQuad ? 'x = ' + fmtNum(vx) : '—';
+    statVertex.textContent = hasQuad ? '(' + fmtNum(vx) + ', ' + fmtNum(vy) + ')' : '—';
+    statDelta.textContent = hasQuad ? fmtNum(delta) : '—';
+
+    if(!hasQuad){
+      statRoots.textContent = '—';
+    }else if(roots.length === 2){
+      statRoots.textContent = '(' + fmtNum(roots[0]) + ', 0)　(' + fmtNum(roots[1]) + ', 0)';
+    }else if(roots.length === 1){
+      statRoots.textContent = '(' + fmtNum(roots[0]) + ', 0)';
+    }else{
+      statRoots.textContent = '无交点（Δ < 0）';
+    }
+  }
+
+  function setParams(a, b, c){
+    state.a = a; state.b = b; state.c = c;
+    rangeA.value = a; rangeB.value = b; rangeC.value = c;
+    update();
+  }
+
+  /* ---------- 事件 ---------- */
+  rangeA.addEventListener('input', function(){ state.a = Number(rangeA.value); update(); });
+  rangeB.addEventListener('input', function(){ state.b = Number(rangeB.value); update(); });
+  rangeC.addEventListener('input', function(){ state.c = Number(rangeC.value); update(); });
+
+  $$('button[data-a]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setParams(Number(btn.dataset.a), Number(btn.dataset.b), Number(btn.dataset.c));
+    });
+  });
+
+  /* ---------- 随堂小测 ---------- */
+  $('#quiz').addEventListener('click', function(e){
+    var btn = e.target.closest('.opt');
+    if(!btn) return;
+    var q = btn.closest('.q');
+    var correct = q.dataset.answer;
+    var chosen = btn.dataset.opt;
+
+    $$('.opt', q).forEach(function(o){ o.classList.remove('correct', 'wrong'); });
+
+    var ok = (chosen === correct);
+    if(ok){
+      btn.classList.add('correct');
+    }else{
+      btn.classList.add('wrong');
+      var right = q.querySelector('.opt[data-opt="' + correct + '"]');
+      if(right) right.classList.add('correct');
+    }
+    var fb = q.querySelector('.fb');
+    fb.textContent = (ok ? '回答正确：' : '再想一想：') + q.dataset.explain;
+    fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  });
+
+  /* ---------- 启动 ---------- */
+  buildStatic();
+  update();
+})();
+</script>
+</body>
+</html>

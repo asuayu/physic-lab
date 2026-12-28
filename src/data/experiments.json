@@ -197,6 +197,20 @@
     "animations": []
   },
   {
+    "id": "math",
+    "name": "数学探究",
+    "color": "#6366f1",
+    "animations": [
+      {
+        "title": "二次函数 y = ax² + bx + c 的动态探究",
+        "desc": "拖动 a、b、c 观察抛物线、顶点、对称轴与交点实时变化，配合三个探究任务与随堂小测完成图象教学。",
+        "image": "/covers/quadratic-curve.svg",
+        "link": "/二次函数动态探究.html",
+        "publishedAt": "2026-12-28T17:30:00+08:00"
+      }
+    ]
+  },
+  {
     "id": "community-tools",
     "name": "留言工具区",
     "color": "#14b8a6",
