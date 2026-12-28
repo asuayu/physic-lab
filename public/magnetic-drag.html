@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磁场中的受阻运动 · 黄老师物理实验室</title>
+<link rel="stylesheet" href="/lab-common.css">
+<style>
+body{margin:0;background:#071321;color:#eaf4ff;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1190px;margin:auto;padding:22px 28px 80px}
+nav,.line,.playbar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav,a,small,.note{color:#9fb8cf;text-decoration:none;font-size:14px}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:.04em;margin:16px 0 2px}p{margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:16px;margin-top:20px}
+section,aside,details{border:1px solid #274057;background:#0d2033;border-radius:18px}
+section{overflow:hidden;background:#071827;display:flex;flex-direction:column;justify-content:center}
+aside{padding:22px}
+canvas{display:block;width:100%;aspect-ratio:720/500;min-width:0}
+.playbar{border-top:1px solid #243b50;padding:14px;background:#0d2033}
+button{font:inherit;font-size:14px;line-height:1.3;cursor:pointer;color:#e4effb;border:1px solid #35516c;background:#122c43;border-radius:9px;padding:10px 13px}
+button:hover{border-color:#58e7d2}#play,button[aria-pressed=true]{background:#64ecda;color:#032923;font-weight:650;border-color:transparent}
+input[type=range]{min-width:0;width:100%;accent-color:#64ecda;cursor:pointer;margin:15px 0}
+input[type=checkbox]{accent-color:#64ecda;width:16px;height:16px;vertical-align:-2px}
+#seek{flex:1;margin:0}
+output,b{font-variant-numeric:tabular-nums;color:#7bf6e6}
+#clock{white-space:nowrap;width:5.4em;text-align:right}
+.row button{padding:8px 4px;flex:1}
+.row{gap:6px}
+hr{height:1px;border:none;background:#294054;margin:18px 0}
+h2{font-size:17px;margin:0 0 9px}
+.check{display:block;font-size:15px;margin:8px 0}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.read b{display:block;font-size:20px}
+#end{font:600 21px/1.8 system-ui;color:#ffc775}
+details{margin-top:16px;padding:14px 22px}summary{cursor:pointer;color:#a5edeb}
+details p{margin:14px 0} .formula{font:20px/1.8 Georgia,serif;color:#ffda9d}
+@media(max-width:840px){.grid{grid-template-columns:1fr}main{padding:14px 12px 85px}aside{padding:16px}.playbar{gap:7px;padding:10px}.playbar button{white-space:nowrap;padding:9px 6px}.playbar{flex-wrap:wrap}.playbar>div,.playbar>span{order:5;min-width:100%}.playbar output{margin-left:auto}#clock{font-size:14px}.note{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">← 返回实验展厅</a><span>电磁学　/　洛伦兹力</span></nav>
+<h1>磁场中的受阻运动</h1>
+<p class="note">正电荷从 O 沿 +x 方向出发，磁场垂直纸面向里。改变线性阻力 f = kv，观察极限位置。</p>
+<div class="grid">
+<section>
+<canvas id="scene" width="1440" height="1000" aria-label="正电荷的衰减螺旋轨迹与极限位置半圆"></canvas>
+<div class="playbar">
+<button id="play">暂停</button><button id="reset">重播</button>
+<input type="range" data-lab-precision="off" id="seek" aria-label="时间" min="0" max="5" step=".001" value="0">
+<output id="clock"></output>
+</div>
+</section>
+<aside>
+<div class="line"><label for="drag">阻力比 λ = k/(qB)</label><output id="value"></output></div>
+<input type="range" data-lab-precision="off" id="drag" aria-label="阻力比" min="0" max="5" step=".01" value=".32">
+<div class="row"><button data-k="0">无阻力</button><button data-k=".1">弱</button><button data-k="1">等大</button><button data-k="3">强</button></div>
+<hr>
+<label class="check"><input id="multi" type="checkbox" checked> 叠加不同阻力下的轨迹</label>
+<label class="check"><input id="locus" type="checkbox" checked> 显示极限位置半圆</label>
+<label class="check"><input id="vector" type="checkbox" checked> 显示当前速度</label>
+<div class="read"><div><small>当前速率 v/v₀</small><b id="speed"></b></div><div><small>累计偏转角</small><b id="angle"></b></div></div>
+<hr>
+<h2>极限位置 P∞ <small>　单位 r₀</small></h2>
+<div id="end"></div>
+<div id="hint" class="note"></div>
+</aside>
+</div>
+<details open><summary>为什么极限位置落在同一个半圆上？</summary>
+<p>固定 m、q、B 和初速 v₀，记 r₀ = mv₀/(qB)，T = 2πm/(qB)。阻力只改变速率，速度方向仍以 qB/m 匀速转动。每转一圈，速率变为前一圈的 e<sup>−2πλ</sup> 倍。</p>
+<p>取向右、向上为正。每一小段内，阻力的水平冲量为 −kΔx，磁力的水平冲量为 −qBΔy。对全过程逐段累加，粒子趋于静止时有</p>
+<div class="formula">mv₀ = kx + qBy　，　0 = qBx − ky</div>
+<p>解得 x/r₀ = λ/(1 + λ²)，y/r₀ = 1/(1 + λ²)。消去 λ 得</p>
+<div class="formula">x² + (y − r₀/2)² = (r₀/2)²　，　x &gt; 0</div>
+<p>半圆表示不同阻力对应的极限位置。上端是 k → 0⁺ 的极限，下端是 k → ∞ 的极限。有限正阻力下，粒子无限接近 P∞，不会在有限时间内停下。</p>
+</details>
+</main>
+<script src="/lab-runtime.js"></script>
+<script>
+const $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d'),tau=2*Math.PI;
+const mint='#6effee',gold='#ffca7c',pale='#c2d9ef';
+let time=0,playing=true,previous=0;
+const series=[[.06,'#a7c5ff'],[.15,'#90a4ff'],[.25,'#8ebcff'],[.5,'#bc91fb'],[.75,'#ef94cf'],[1,'#ff999c'],[1.6,'#ffa875'],[3,'#ffe286']];
+function pos(l,a){
+ const decay=Math.exp(-l*a),x=l/(1+l*l),y=1/(1+l*l);
+ return [x+decay*(y*Math.sin(a)-x*Math.cos(a)),y-decay*(y*Math.cos(a)+x*Math.sin(a))];
+}
+function render(){
+ const l=+$('drag').value,a=time*tau,v=Math.exp(-l*a),compact=canvas.clientWidth<520;
+ const ox=330,oy=437,s=191,X=x=>ox+x*s,Y=y=>oy-y*s;
+ ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle='#071827';ctx.fillRect(0,0,720,500);
+ function line(x,y,u,w,c,width=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,w);ctx.strokeStyle=c;ctx.lineWidth=width;ctx.stroke()}
+ function text(str,x,y,c=pale,n=17){ctx.fillStyle=c;ctx.font=(n+(compact?6:0))+'px system-ui';ctx.fillText(str,x,y)}
+ function dot(x,y,c,r,fill=true){ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=ctx.strokeStyle=c;ctx.lineWidth=2;fill?ctx.fill():ctx.stroke()}
+ for(let x=26;x<720;x+=40)for(let y=65;y<435;y+=40){
+ line(x-3,y-3,x+3,y+3,'#1b3649');line(x-3,y+3,x+3,y-3,'#1b3649')}
+ line(38,oy,680,oy,'#6586a3');line(ox,468,ox,28,'#486580');
+ text('x',682,444);text('y',309,34);text('O',303,466);
+ for(let n of [1,2]){line(ox-6,Y(n),ox+6,Y(n),pale);text(n===1?'r₀':'2r₀',278,Y(n)+6)}
+ text('⊗  B',30,37,pale,21);
+ function trail(k,c,active){
+  ctx.beginPath();ctx.moveTo(ox,oy);
+  const last=Math.min(a,k?10/k:tau);
+  for(let j=1,N=Math.max(1,Math.ceil(last*45));j<=N;j++){
+   const [x,y]=pos(k,last*j/N);ctx.lineTo(X(x),Y(y))}
+  ctx.lineWidth=active?3.5:2;ctx.strokeStyle=c;ctx.shadowBlur=active?15:5;ctx.shadowColor=c;ctx.stroke();ctx.shadowBlur=0;
+  if(!active){const [x,y]=pos(k,a);dot(X(x),Y(y),c,3.6)}
+ }
+ if($('multi').checked)for(let [k,c] of series)if(Math.abs(l-k)>.002)trail(k,c,false);
+ if($('locus').checked){
+  ctx.setLineDash([5,6]);ctx.beginPath();ctx.arc(ox,Y(.5),s/2,-Math.PI/2,Math.PI/2);ctx.lineWidth=2.2;ctx.strokeStyle=gold;ctx.stroke();ctx.setLineDash([]);
+  for(let [k,c] of series)if($('multi').checked)dot(X(k/(1+k*k)),Y(1/(1+k*k)),c,4,false);
+  text('极限位置',550,39,gold);
+ }
+ trail(l,mint,true);dot(ox,oy,'white',4);
+ const [x,y]=pos(l,a),px=X(x),py=Y(y);
+ if(l&&$('locus').checked){
+  const u=X(l/(1+l*l)),w=Y(1/(1+l*l));dot(u,w,gold,10,false);
+  line(u+10,w,535,w,gold);text('P∞',543,w+6,gold,20);
+ }
+ if($('vector').checked&&v>.07){
+ const b=px+64*v*Math.cos(a),d=py-64*v*Math.sin(a);
+ line(px,py,b,d,mint,3);
+ for(let h of [-.42,.42])line(b,d,b-Math.min(10,40*v)*Math.cos(a+h),d+Math.min(10,40*v)*Math.sin(a+h),mint,3);
+ }
+ ctx.shadowBlur=19;ctx.shadowColor=mint;dot(px,py,mint,7);ctx.shadowBlur=0;dot(px,py,'#fff',4);
+ text('●  当前粒子',30,484,mint,16);
+ $('seek').value=time;$('clock').value=time.toFixed(2)+' T';$('speed').textContent=v<.0005?'< 0.001':v.toFixed(3);
+ $('angle').textContent=Math.round(360*time)+'°';$('value').value=l.toFixed(2);
+ $('end').textContent=l?'('+ (l/(1+l*l)).toFixed(3)+' , '+(1/(1+l*l)).toFixed(3)+')':'无极限位置';
+ $('hint').textContent=!l?'无阻力时一直做匀速圆周运动。':l===1?'阻力与磁力等大，极限位置最靠右。':'调到 λ = 1，观察极限位置的横坐标。';
+ $('play').textContent=playing?'暂停':time>=5?'再播':'播放';
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===l)));
+}
+function frame(now){
+ if(playing){time=Math.min(5,time+Math.min(60,now-previous)/4000);if(time>=5)playing=false;render()}
+ previous=now;requestAnimationFrame(frame)
+}
+$('play').onclick=()=>{if(time>=5)time=0;playing=!playing;render()};
+$('reset').onclick=()=>{time=0;playing=true;render()};
+$('seek').oninput=e=>{time=+e.target.value;playing=false;render()};
+$('drag').oninput=render;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('drag').value=b.dataset.k;render()});
+for(const id of ['multi','locus','vector'])$(id).onchange=render;
+window.addEventListener('resize',render);render();requestAnimationFrame(frame);
+</script>
+</body></html>

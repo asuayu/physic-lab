@@ -133,6 +133,13 @@
         "has3d": true
       },
       {
+        "title": "磁场中的受阻运动",
+        "desc": "调节线性阻力，叠加带电粒子的螺旋轨迹，探究极限位置与半圆的关系。",
+        "image": "/covers/magnetic-drag.svg",
+        "link": "/magnetic-drag.html",
+        "publishedAt": "2026-12-28T20:01:05+08:00"
+      },
+      {
         "title": "有界单磁场全模型：边界、动态圆与磁效应",
         "desc": "一站式动态演示单磁场 12 大核心模型：直线/条形/圆形/正方形/三角形边界、平移圆、放缩圆、旋转圆、磁汇聚、磁发散、环形磁约束与磁覆盖。",
         "image": "/covers/bounded-magnetic-circle.svg",
