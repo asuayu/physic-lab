@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101626"><link rel="icon" href="/favicon.svg">
+<title>光绘工作室：两种振动，画出一朵光花</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#090f1c;color:#f0f5ff;--mint:#79eddf;--muted:#a8b7ce;--line:#314057;--card:#172135}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 43% 0,#242948,transparent 50rem)}main{max-width:1160px;margin:auto;padding:22px clamp(12px,3.5vw,40px) 44px}a{color:var(--mint)}nav{font-size:.94rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.eyebrow{color:var(--mint);letter-spacing:.11em;font-size:.78rem;font-weight:750;margin:28px 0 6px}h1{font-size:clamp(1.7rem,3.8vw,2.75rem);line-height:1.18;margin:0;letter-spacing:-.025em}header p:last-child{color:var(--muted);margin:12px 0 25px;max-width:75ch}button,input{font:inherit}button{border:1px solid #43556f;border-radius:9px;background:#202d44;color:#eff6ff;min-height:44px;padding:8px 13px;cursor:pointer;font-weight:600}button:hover{background:#324760}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffdc89;outline-offset:3px}button[aria-pressed=true],.primary{background:#76e5d5;color:#082d34;border-color:#76e5d5}.primary:hover{background:#a5f5e8}button:disabled{opacity:.45;cursor:default}.studio{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(285px,1fr);gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#151f31;box-shadow:0 16px 56px #05091070}.canvas-pane{padding:12px 18px 18px;background:radial-gradient(ellipse at center,#121e33,#0a1222 75%);min-width:0;border-right:1px solid var(--line)}.canvas-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:.8rem;letter-spacing:.07em;margin:4px 5px 0}.canvas-top b{color:#79eddf;letter-spacing:.1em}.canvas-top span:last-child{font-variant-numeric:tabular-nums}svg{display:block;width:100%;height:auto;margin:auto;max-height:560px}.timeline{margin:0 5px}.timeline label,.control label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:#dbe8fb;font-weight:650}.timeline output,.control output{color:#85f5e5;font-variant-numeric:tabular-nums}.stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:9px;margin:6px 0 12px}.stepper button{padding:0;font-size:1.15rem}.stepper input{width:100%;min-width:0;accent-color:#71e4d6;min-height:32px;margin:0}.row{display:flex;flex-wrap:wrap;gap:7px}.timeline .row button{flex:1}.tools{padding:20px;min-width:0}.tools h2{font-size:1.07rem;margin:0 0 8px}.tools .sub{font-size:.84rem;color:var(--muted);margin:0 0 16px}.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:20px}.preset{padding:9px 9px;text-align:left;font-size:.87rem;line-height:1.25}.preset small{display:block;color:#b8c8dd;font-size:.72rem;margin-top:4px;font-weight:500}.preset[aria-pressed=true] small{color:#204c53}.control{margin:8px 0 13px}.control label span{font-size:.92rem}.display-settings{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0}.palette{display:inline-flex;gap:5px;align-items:center}.palette button{height:44px;width:44px;padding:6px}.palette button span{display:block;width:25px;height:25px;border-radius:50%;margin:auto;background:var(--swatch);border:1px solid #fff5}.guide{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.86rem}.guide input{width:20px;height:20px;accent-color:#79eddf}.export{width:100%}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}.stat{background:#0d1728;border:1px solid #2e4059;border-radius:11px;padding:10px 9px;min-width:0}.stat small{font-size:.72rem;color:var(--muted);display:block}.stat output{font-size:clamp(.93rem,2vw,1.25rem);color:var(--mint);font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.explanation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.explanation article{border:1px solid var(--line);background:#141e30;padding:17px 19px;border-radius:15px}.explanation h2{font-size:1.05rem;margin:0 0 6px}.explanation p{font-size:.92rem;color:#c6d3e7;margin:.55em 0}.formula{background:#0b1527;color:#b5fff0;border-radius:9px;padding:10px 13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.fine{font-size:.81rem;color:var(--muted)}.status{min-height:1.45em;color:#b9cbe3;font-size:.83rem;margin:9px 0 0}.hidden{display:none}
+@media(max-width:780px){.studio{grid-template-columns:1fr}.canvas-pane{border-right:0;border-bottom:1px solid var(--line);padding:10px 9px 16px}.tools{padding:15px}.explanation{grid-template-columns:1fr}.canvas-top{letter-spacing:0}.timeline{margin:0 3px}}@media(max-width:370px){.stats{gap:5px}.stat{padding:7px 5px}.canvas-top{font-size:.72rem}.timeline .row button{padding:8px}.tools{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main>
+<nav aria-label="展厅导航"><a href="/?category=community-tools#daily-gallery">← 返回每日互动展</a>　·　<a href="/">返回展厅</a></nav>
+<header><p class="eyebrow">每日互动展 · 2026-12-28 · VIBRATION ART</p><h1>光绘工作室：两种振动，画出一朵光花</h1><p>如果一个光点同时做水平和竖直简谐运动，它会画出怎样的轨迹？试试把频率变成整数比，再转动相位，做一张属于自己的数学光绘。</p></header>
+<section class="studio" aria-label="李萨如图形互动工作室">
+<div class="canvas-pane">
+<div class="canvas-top"><b>XY 光绘示波屏</b><span id="canvas-ratio">3 : 2</span></div>
+<svg id="screen" viewBox="0 0 510 480" role="img" aria-labelledby="screen-title">
+<title id="screen-title">光点的水平和竖直振动，以及合成的李萨如轨迹</title>
+<defs><radialGradient id="screen-bg"><stop stop-color="#15263d"/><stop offset="1" stop-color="#0b1425"/></radialGradient><linearGradient id="ink" x1="0%" y1="100%" x2="100%" y2="0%"><stop id="color-a" stop-color="#58e9ff"/><stop id="color-b" offset=".52" stop-color="#a994ff"/><stop id="color-c" offset="1" stop-color="#ffb6dd"/></linearGradient><pattern id="grid" width="31" height="31" patternUnits="userSpaceOnUse" x="111" y="89"><path d="M31 0H0V31" stroke="#a0b4d1" stroke-opacity=".12" fill="none"/></pattern></defs>
+<rect x="111" y="89" width="310" height="310" rx="7" fill="url(#screen-bg)" stroke="#3d536f"/>
+<g id="guides">
+<rect x="111" y="89" width="310" height="310" rx="7" fill="url(#grid)"/>
+<path d="M111 244H421M266 89V399" stroke="#748ca8" opacity=".55" stroke-dasharray="5 5"/>
+<path d="M111 55H421M77 89V399" stroke="#5a7293" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="#aabbcf" font-size="13" text-anchor="middle"><text x="111" y="73">−A</text><text x="266" y="73">0</text><text x="421" y="73">+A</text><text x="52" y="94">+A</text><text x="56" y="248">0</text><text x="52" y="403">−A</text></g>
+<text x="266" y="34" fill="#79e9ff" font-size="14" text-anchor="middle">水平振动 x</text><text transform="translate(25 244) rotate(-90)" fill="#ffc3df" font-size="14" text-anchor="middle">竖直振动 y</text>
+<path id="projection" d="" stroke="#c6d7f5" stroke-dasharray="5 5" opacity=".48" fill="none"/>
+<circle id="x-dot" cy="55" r="6" fill="#79e9ff"/><circle id="y-dot" cx="77" r="6" fill="#ffc3df"/>
+</g>
+<path id="ghost" fill="none" stroke="url(#ink)" opacity=".16" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="glow-line" fill="none" stroke="url(#ink)" opacity=".10" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="art" fill="none" stroke="url(#ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="cursor-halo" r="11" fill="#78e8ff" opacity=".20"/><circle id="cursor" r="4.5" fill="#ffffff" stroke="#829bff" stroke-width="1.4"/>
+<text id="coordinates" x="266" y="432" fill="#c5d7ee" text-anchor="middle" font-size="14" font-variant-numeric="tabular-nums">x/A = 0　 y/A = 0</text>
+<text x="266" y="455" text-anchor="middle" font-size="12" fill="#8fa5c0">彩色曲线表示光点运动过的真实位置，淡线为完整轨迹预览</text>
+</svg>
+<div class="timeline">
+<div class="row"><button id="play" class="primary" aria-pressed="false">重新绘制</button><button id="start">清空轨迹</button><button id="finish">完整图案</button></div>
+<label for="time">绘制进度 <output id="time-read"></output></label>
+<div class="stepper"><button data-step="time,-1" aria-label="退后一步">−</button><input id="time" type="range" min="0" max="1000" step="10" value="1000"><button data-step="time,1" aria-label="前进一步">+</button></div>
+</div></div>
+<div class="tools">
+<h2>01 / 选一枚图案</h2><p class="sub">点击预设，再改变频率和相位观察。</p>
+<div class="presets" role="group" aria-label="图案预设">
+<button class="preset" data-preset="1,1,90" aria-pressed="false">◯ 圆轨<small>1 : 1 · 90°</small></button>
+<button class="preset" data-preset="2,1,0" aria-pressed="false">∞ 双叶<small>2 : 1 · 0°</small></button>
+<button class="preset" data-preset="3,2,45" aria-pressed="true">✧ 光花<small>3 : 2 · 45°</small></button>
+<button class="preset" data-preset="5,4,65" aria-pressed="false">❋ 编织<small>5 : 4 · 65°</small></button>
+</div>
+<h2>02 / 调整振动</h2>
+<div class="control"><label for="fx"><span>水平频率 fₓ</span><output id="fx-read">3 Hz</output></label><div class="stepper"><button data-step="fx,-1" aria-label="降低水平频率">−</button><input id="fx" type="range" min="1" max="6" step="1" value="3"><button data-step="fx,1" aria-label="提高水平频率">+</button></div></div>
+<div class="control"><label for="fy"><span>竖直频率 fᵧ</span><output id="fy-read">2 Hz</output></label><div class="stepper"><button data-step="fy,-1" aria-label="降低竖直频率">−</button><input id="fy" type="range" min="1" max="6" step="1" value="2"><button data-step="fy,1" aria-label="提高竖直频率">+</button></div></div>
+<div class="control"><label for="phase"><span>竖直初相 φ</span><output id="phase-read">45°</output></label><div class="stepper"><button data-step="phase,-1" aria-label="减小竖直初相">−</button><input id="phase" type="range" min="0" max="360" step="5" value="45"><button data-step="phase,1" aria-label="增大竖直初相">+</button></div></div>
+<div class="row"><button id="surprise">✦ 随机光绘</button><button id="reset">恢复初始</button></div>
+<div class="stats"><div class="stat"><small>最简频率比</small><output id="ratio-read">3 : 2</output></div><div class="stat"><small>共同周期</small><output id="period-read">1.000 s</output></div><div class="stat"><small>一周期振动次数</small><output id="cycles-read">3 / 2</output></div></div>
+<div class="display-settings"><div class="palette" role="group" aria-label="光绘配色">
+<button data-palette="0" aria-pressed="true" aria-label="极光配色"><span style="--swatch:linear-gradient(135deg,#58e9ff,#ffb6dd)"></span></button>
+<button data-palette="1" aria-pressed="false" aria-label="日落配色"><span style="--swatch:linear-gradient(135deg,#fff7a1,#ff6c9d)"></span></button>
+<button data-palette="2" aria-pressed="false" aria-label="翡翠配色"><span style="--swatch:linear-gradient(135deg,#a0ffd9,#86bfff)"></span></button>
+</div><label class="guide"><input id="show-guides" type="checkbox" checked>显示投影线</label></div>
+<button id="export" class="export">下载完整光绘 SVG</button><p class="status" id="status" role="status">当前图案已完整绘出，可以直接保存。</p>
+</div></section>
+<div class="explanation">
+<article><h2>为什么两个振动会画出花？</h2><p>两个互相垂直的简谐运动合成一个平面运动。在两方向振幅相等、频率各自恒定时，光点的位置满足：</p><div class="formula">x = A sin(2πfₓt)<br>y = A sin(2πfᵧt + φ)</div><p>这里用 A 为单位长度，水平初相为零，φ 是竖直初相。整数 Hz 的两个频率具有共同周期 T = 1 / gcd(fₓ,fᵧ)，所以轨迹会重合回到起点。</p></article>
+<article><h2>三次小挑战</h2><p>① 选圆轨，把初相改成 0° 或 180°。圆为什么塌成两条不同方向的直线？</p><p>② 把 3 : 2 改成 6 : 4，保持 φ 不变。图案不变，但共同周期由 1 s 变成 0.5 s。</p><p>③ 隐藏投影线、随机生成图案并换颜色。导出的是完整图案，不依赖当前播放进度。</p></article>
+</div><p class="fine">理想化模型：等振幅、无阻尼、两振动方向正交。播放是每个共同周期统一慢放约 6 秒；真实周期显示在参数区。初相指在 t=0 时的竖直初相，不是始终固定的相位差；两频率不同时相位差会随时间改变。本页不使用音频或网络资源。</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), gcd=(a,b)=>b?gcd(b,a%b):a;
+const N=1440, CX=266,CY=244,R=155;
+const palettes=[['#58e9ff','#a994ff','#ffb6dd'],['#fff7a1','#ffb268','#ff6c9d'],['#a0ffd9','#4ee5cd','#86bfff']];
+const model=(fx,fy,phase,fraction)=>{const g=gcd(fx,fy),t=fraction/g;return [Math.sin(2*Math.PI*fx*t),Math.sin(2*Math.PI*fy*t+phase*Math.PI/180)]};
+const pixel=([x,y])=>[CX+R*x,CY-R*y], pos=([x,y])=>x.toFixed(3)+' '+y.toFixed(3);
+let fx=3,fy=2,phase=45,progress=1000,palette=0,raf=null,last=null,segments=[],fullPath='';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function text(id,v){$(id).textContent=v}
+function dot(id,x,y){$(id).setAttribute('cx',x);$(id).setAttribute('cy',y)}
+function stop(){if(raf!==null)cancelAnimationFrame(raf);raf=null;last=null;$('play').setAttribute('aria-pressed','false');text('play',reduced.matches?'单步绘制':progress>=1000?'重新绘制':progress===0?'开始绘制':'继续绘制')}
+function setPalette(i){palette=i;['a','b','c'].forEach((k,j)=>$('color-'+k).setAttribute('stop-color',palettes[i][j]));document.querySelectorAll('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.palette===i)))}
+function timeline(){
+ const f=progress/1000,k=Math.min(N,Math.floor(f*N)),actual=model(fx,fy,phase,f),[x,y]=pixel(actual);
+ let part=segments[k]||'';if(k<N && f*N>k+1e-10)part+='L'+pos([x,y]);
+ $('art').setAttribute('d',part);$('glow-line').setAttribute('d',part);
+ dot('cursor',x,y);dot('cursor-halo',x,y);dot('x-dot',x,55);dot('y-dot',77,y);
+ $('projection').setAttribute('d','M'+x+' 55V'+y+'H77');
+ const fmt=v=>(Math.abs(v)<.0005?0:v).toFixed(3);
+ text('coordinates','x/A = '+fmt(actual[0])+'　 y/A = '+fmt(actual[1]));
+ $('time').value=progress; text('time-read',(progress/10).toFixed(1)+'% · '+(f/gcd(fx,fy)).toFixed(3)+' s');
+}
+function rebuild(){
+ const d=gcd(fx,fy);segments=[];let s='';
+ for(let i=0;i<=N;i++){s+=(i?'L':'M')+pos(pixel(model(fx,fy,phase,i/N)));segments.push(s)}
+ fullPath=s;$('ghost').setAttribute('d',s);
+ $('fx').value=fx;$('fy').value=fy;$('phase').value=phase;
+ text('fx-read',fx+' Hz');text('fy-read',fy+' Hz');text('phase-read',phase+'°');text('ratio-read',fx/d+' : '+fy/d);text('canvas-ratio',fx+' : '+fy);text('period-read',(1/d).toFixed(3)+' s');text('cycles-read',fx/d+' / '+fy/d);
+ document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===[fx,fy,phase].join(','))));
+ timeline();
+}
+function setParams(a,b,p){stop();fx=a;fy=b;phase=p;progress=1000;rebuild();stop();text('status','参数已改变，完整轨迹已更新。')}
+function setProgress(p){progress=Math.max(0,Math.min(1000,p));stop();timeline();text('status',progress===1000?'一周期完成，光点已回到起点。':progress===0?'轨迹已清空，光点位于初始位置。':'已暂停，可精细移动进度。')}
+function tick(now){if(last===null)last=now;progress=Math.min(1000,progress+(now-last)/6);last=now;timeline();if(progress>=1000){stop();text('status','一周期完成，光点已回到起点。');return}raf=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(raf!==null){setProgress(Math.round(progress/10)*10);return}if(reduced.matches){setProgress(progress>=1000?0:progress+100);return}if(progress>=1000)progress=0;timeline();$('play').setAttribute('aria-pressed','true');text('play','暂停绘制');text('status','正在慢放一个共同周期…');raf=requestAnimationFrame(tick)};
+reduced.addEventListener('change',()=>{if(raf!==null)setProgress(Math.round(progress/10)*10);else stop()});
+$('start').onclick=()=>setProgress(0);$('finish').onclick=()=>setProgress(1000);$('time').oninput=()=>setProgress(+$('time').value);
+for(const id of ['fx','fy','phase'])$(id).oninput=()=>setParams(+$('fx').value,+$('fy').value,+$('phase').value);
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const [id,dir]=b.dataset.step.split(','),el=$(id),v=Math.max(+el.min,Math.min(+el.max,(id==='time'?Math.round(progress/10)*10:+el.value)+(+el.step)*+dir));el.value=v;el.dispatchEvent(new Event('input'))});
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>setParams(...b.dataset.preset.split(',').map(Number)));
+document.querySelectorAll('[data-palette]').forEach(b=>b.onclick=()=>setPalette(+b.dataset.palette));
+$('show-guides').onchange=()=>{$('guides').classList.toggle('hidden',!$('show-guides').checked)};
+$('surprise').onclick=()=>{let a,b,p;do{a=1+Math.floor(Math.random()*6);b=1+Math.floor(Math.random()*6);p=5*Math.floor(Math.random()*72)}while(a===fx&&b===fy&&p===phase);setParams(a,b,p);setPalette(Math.floor(Math.random()*palettes.length))};
+$('reset').onclick=()=>{setParams(3,2,45);setPalette(0);$('show-guides').checked=true;$('guides').classList.remove('hidden')};
+$('export').onclick=()=>{const c=palettes[palette],label=fx+':'+fy+' / '+phase+'°';const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 510 510"><title>振动光绘 '+label+'</title><defs><linearGradient id="c" x1="0%" y1="100%" x2="100%" y2="0%"><stop stop-color="'+c[0]+'"/><stop offset=".52" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient><radialGradient id="b"><stop stop-color="#182b43"/><stop offset="1" stop-color="#090f1c"/></radialGradient></defs><rect width="510" height="510" fill="url(#b)"/><g transform="translate(-11 11)"><path d="'+fullPath+'" stroke="url(#c)" opacity=".10" stroke-width="12" fill="none" stroke-linecap="round"/><path d="'+fullPath+'" stroke="url(#c)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="255" y="455" fill="#cbd9ef" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">XY  /  '+label+'</text></svg>';const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='vibration-art-'+fx+'-'+fy+'-'+phase+'.svg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);text('status','已生成当前完整图案的 SVG 下载。')};
+rebuild();stop();
+</script></body></html>
