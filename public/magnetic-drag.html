@@ -36,6 +36,38 @@ details{margin-top:16px;padding:14px 22px}summary{cursor:pointer;color:#a5edeb}
 details p{margin:14px 0} .formula{font:20px/1.8 Georgia,serif;color:#ffda9d}
 @media(max-width:840px){.grid{grid-template-columns:1fr}main{padding:14px 12px 85px}aside{padding:16px}.playbar{gap:7px;padding:10px}.playbar button{white-space:nowrap;padding:9px 6px}.playbar{flex-wrap:wrap}.playbar>div,.playbar>span{order:5;min-width:100%}.playbar output{margin-left:auto}#clock{font-size:14px}.note{font-size:13px}}
 button:disabled{opacity:.42;cursor:default}.switch{display:flex;gap:8px;margin:18px 0 10px}.switch button{flex:1}#clock{width:auto;min-width:4em}#end{font-size:18px}#jump,#finish{margin-top:12px}#hint{min-height:46px}
+[hidden]{display:none!important}
+#timing{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+#timing button{padding:8px 16px}
+#timing small{margin-left:8px}
+#rate{font:inherit;color:#92f2df;border:1px solid #35516c;background:#122c43;border-radius:8px;padding:6px}
+.rateBar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#0d2033;color:#bcd4e6;font-size:14px;flex-wrap:wrap}
+#progressNote{margin-left:auto}
+#scene{margin:auto}
+#records{padding:14px 20px;margin-top:14px;background:#0d2033;border-radius:16px;border:1px solid #274057}
+#records h2{margin-bottom:2px}
+#records table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+#records td,#records th{text-align:right;border-bottom:1px solid #233e55;padding:6px 5px}
+#records th{font-weight:500;color:#a8c6df}
+#records td:first-child,#records th:first-child{text-align:left}
+#records td:last-child{color:#ffcf91}
+#records tr.main{background:#10363f}
+#records button{padding:5px 10px;font-variant-numeric:tabular-nums;color:inherit}
+#records tr.main td:first-child{font-weight:700}
+#records .note{margin:0 0 8px}
+#records .swatch{display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:6px;background:currentColor}
+#caption{margin-bottom:4px}
+#clock{font-size:14px}
+@media(max-width:640px){
+#records{padding:10px 6px}#records td,#records th{padding:6px 2px;font-size:12px}
+#records button{font-size:12px;padding:6px 3px}
+#records .swatch{width:6px;height:6px;margin-right:3px}
+#records .note,#progressNote{font-size:12px}
+#timing small{margin-left:0;flex-basis:100%}
+#seek{flex-basis:100%;order:3;margin:6px 0}
+#records th span{display:block}
+#progressNote{width:100%}
+}
 </style>
 </head>
 <body>
@@ -43,6 +75,7 @@ button:disabled{opacity:.42;cursor:default}.switch{display:flex;gap:8px;margin:1
 <nav><a href="/">← 返回实验展厅</a><span>电磁学　/　洛伦兹力</span></nav>
 <h1>磁场中的受阻运动</h1>
 <div class="switch"><button data-model="limit">① 全空间 · 极限位置共圆</button><button data-model="return">② 圆外受阻 · 返回原点</button></div>
+<div id="timing" hidden><button id="real">真实时间</button><button id="compare">轨迹对比</button><small id="scale"></small></div>
 <p class="note" id="caption">正电荷从 O 沿 +x 方向出发，磁场垂直纸面向里。改变线性阻力 f = kv，观察极限位置。</p>
 <div class="grid">
 <section>
@@ -52,6 +85,9 @@ button:disabled{opacity:.42;cursor:default}.switch{display:flex;gap:8px;margin:1
 <input type="range" data-lab-precision="off" id="seek" aria-label="时间" min="0" max="5" step=".001" value="0">
 <output id="clock"></output>
 </div>
+<div class="rateBar"><label for="rate">播放倍速</label><select id="rate">
+<option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option><option>10×</option><option>50×</option><option>200×</option><option>1000×</option><option>10000×</option></select>
+<button id="next">下一个返回</button><span id="progressNote"></span></div>
 </section>
 <aside>
 <div class="line"><label for="drag">阻力比 λ = k/(qB)</label><output id="value"></output></div>
@@ -68,10 +104,17 @@ button:disabled{opacity:.42;cursor:default}.switch{display:flex;gap:8px;margin:1
 <div id="hint" class="note"></div>
 <div class="row"><button id="jump">到入圆点</button><button id="finish">看完整轨迹</button></div></aside>
 </div>
+<div id="records" hidden>
+<h2>各粒子的运动记录 <small>　时间单位 T</small></h2>
+<p class="note" id="tableHelp"></p>
+<table><thead><tr><th>阻力比 λ</th><th>状态</th><th>实时速率<span> v/v₀</span></th><th>入圆<span>时刻</span></th><th>返回 O<span> 时刻</span></th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
 <details id="returnInfo" open hidden><summary>为什么换了阻力系数，粒子仍能回到 O？</summary>
 <p>固定 m、q、B、v₀。令 r₀ = mv₀/(qB)，无场圆的直径为 r₀，圆心在 O 正上方。每次实验中 k 为正常数。调节滑块相当于从起点重算整条轨迹。</p>
-<p>设 OP 与初速度夹角为 α，则 OP = r₀ sin α。线性阻力的总冲量沿 PO，磁力总冲量垂直于 OP，大小为 qB·OP = mv₀ sin α，恰好抵消初动量垂直于 OP 的分量。粒子在 P 点向圆内运动，故沿 PO 匀速返回。</p>
-<p>前 60% 进度展示每条轨迹到达 P 的过程，后 40% 展示直线返程。不同颜色采用各自的时间尺度。T = 2πm/(qB)，表示速度方向在磁场内转一周的时间。</p></details>
+<p>设 OP 与初速度夹角为 β，则 OP = r₀ sin β。线性阻力的总冲量沿 PO，磁力总冲量垂直于 OP，大小为 qB·OP = mv₀ sin β，恰好抵消初动量垂直于 OP 的分量。粒子在 P 点向圆内运动，故沿 PO 匀速返回。</p>
+<p><strong>同点返回，会同时到达吗？</strong> 从出发到首次返回的总时间等于入圆时间加上 OP/vₚ。阻力改变入圆时刻、弦长和入圆速率 vₚ，因此返回同一点并不保证同时到达。入圆后粒子保持 vₚ 匀速运动，强阻力下看似停住时，可调高倍速或跳到下一次返回。</p>
+<p>T = 2πm/(qB) 是速度方向转一周的时间。记录到首次回到 O 为止，已返回的粒子保留抵达时的速率。轨迹对比模式将入圆和返回分别对齐到进度的 60% 和 100%，仅用于比较路径。</p></details>
 <details id="limitInfo" open><summary>为什么极限位置落在同一个半圆上？</summary>
 <p>固定 m、q、B 和初速 v₀，记 r₀ = mv₀/(qB)，T = 2πm/(qB)。阻力只改变速率，速度方向仍以 qB/m 匀速转动。每转一圈，速率变为前一圈的 e<sup>−2πλ</sup> 倍。</p>
 <p>取向右、向上为正。每一小段内，阻力的水平冲量为 −kΔx，磁力的水平冲量为 −qBΔy。对全过程逐段累加，粒子趋于静止时有</p>
@@ -107,12 +150,63 @@ function entry(k){
  const result={angle,x,y,speed,flight:Math.hypot(x,y)/speed};
  arrivals.set(k,result);return result;
 }
+// Real time uses T as the common unit. Comparison uses a 0–5 phase coordinate.
+let compare=false,stop=5,particles=[];
+const total=p=>(p.angle+p.flight)/tau;
+const fmt=t=>t.toFixed(t>=1000?2:3);
+function speedText(v){
+ if(!v)return '0';
+ if(v>=.001)return v.toFixed(4);
+ return v.toExponential(2).replace('e-','e−');
+}
 function sample(k){
- const p=returning&&k?entry(k):null;
- const angle=p?p.angle*Math.min(time/3,1):time*tau;
- const f=p?Math.max(0,(time-3)/2):0;
- const [x,y]=f?[p.x*(1-f),p.y*(1-f)]:pos(k,angle);
- return {p,angle,x,y,v:Math.exp(-k*angle),elapsed:(angle+(p?f*p.flight:0))/tau};
+ if(!returning){
+  const angle=time*tau,[x,y]=pos(k,angle);
+  return {angle,x,y,v:Math.exp(-k*angle),elapsed:time};
+ }
+ const p=entry(k),at=p.angle/tau,back=total(p);
+ const inside=compare?time>=3:time>=at;
+ const done=compare?time>=5:time>=back;
+ const angle=inside?p.angle:compare?p.angle*time/3:time*tau;
+ const f=done?1:!inside?0:compare?(time-3)/2:(time-at)/(back-at);
+ const [x,y]=inside?[p.x*(1-f),p.y*(1-f)]:pos(k,angle);
+ return {p,angle,x,y,inside,done,v:inside?p.speed:Math.exp(-k*angle),
+   elapsed:done?back:(angle+f*p.flight)/tau};
+}
+function jumpTo(t){time=Math.min(t,stop);playing=false;render()}
+function configure(){
+ const l=+$('drag').value,real=returning&&!compare;
+ const series=returning?[[.025,'#c4d9ff'],...comparisons.slice(0,7)]:comparisons;
+ particles=[[l,mint],...($('multi').checked?series.filter(([k])=>Math.abs(k-l)>.00001):[])];
+ stop=real?Math.max(...particles.map(([k])=>total(entry(k)))):5;
+ $('seek').max='100000';$('seek').step='any';
+ $('seek').setAttribute('aria-label',real?'共同时间':returning?'对比进度':'时间');
+ $('timing').hidden=$('records').hidden=!returning;
+ $('real').setAttribute('aria-pressed',String(!compare));
+ $('compare').setAttribute('aria-pressed',String(compare));
+ $('scale').textContent=real?'所有粒子共用一个时钟 · 1× 时 5 秒播放 1 T':'分别对齐入圆与返回 · 屏幕同时抵达不代表实际同时';
+ $('next').hidden=!real;
+ $('jump').textContent=real?'主粒子入圆':'到入圆点';
+ $('caption').textContent=returning?'正电荷从 O 向右出发。圆外磁场向里，阻力 f = kv，圆内无场、无阻力。青色为主粒子。':'正电荷从 O 向右出发，全平面磁场向里、阻力 f = kv。空心点表示不同阻力下的极限位置。';
+ $('tableHelp').textContent=real?'点击返回时刻可跳到该粒子首次回到 O 的瞬间。已返回的速率取抵达值。':'各行速率对应各自的进度。右侧列出实际入圆和返回时刻，均从出发算起。';
+ $('rows').replaceChildren();
+ if(!returning)return;
+ for(const [k,c] of particles){
+  const p=entry(k),row=$('rows').insertRow();
+  if(k===l)row.className='main';
+  const cell=row.insertCell();cell.style.color=c;
+  const dot=document.createElement('span');dot.className='swatch';
+  cell.append(dot,String(k));
+  row.insertCell();row.insertCell();row.insertCell().textContent=fmt(p.angle/tau);
+  const end=row.insertCell();
+  if(real){
+   const b=document.createElement('button');b.textContent=fmt(total(p));
+   b.title='跳到 λ = '+k+' 的返回时刻';b.onclick=()=>jumpTo(total(p));end.append(b);
+  }else end.textContent=fmt(total(p));
+ }
+}
+function start(run=true){
+ configure();time=0;playing=run;previous=performance.now();render();
 }
 function setMode(value){
  returning=value==='return';
@@ -122,23 +216,27 @@ function setMode(value){
  if(returning&&+$('drag').value===0)$('drag').value='.32';
  $('limitInfo').hidden=returning;$('returnInfo').hidden=!returning;
  $('jump').hidden=!returning;
- $('caption').textContent=returning?'正电荷从 O 向右出发。圆外 B 向里、阻力 f = kv，圆内无场无阻力。各轨迹按入圆、回程分段对齐，时间读数仅对应主粒子。':'正电荷从 O 向右出发，全平面磁场向里、阻力 f = kv。空心点表示不同阻力下的极限位置。';
+ compare=false;
  $('key').textContent=returning?' 标出入圆点与返回方向':' 显示极限位置半圆';
  $('readTitle').textContent=returning?'入圆点 P　单位 r₀':'极限位置 P∞　单位 r₀';
  $('seek').setAttribute('aria-label',returning?'分段进度':'时间');
  canvas.setAttribute('aria-label',returning?'圆外受阻偏转，在 P 点入圆后返回 O':'受阻螺旋与极限位置半圆');
- time=0;playing=true;render();
+ $('rate').value='1×';start();
 }
 modes.forEach(b=>b.onclick=()=>{
  const url=new URL(location.href);url.searchParams.set('mode',b.dataset.model);
  try{history.replaceState(null,'',url)}catch{}
  setMode(b.dataset.model);
 });
-$('jump').onclick=()=>{playing=false;time=3;render()};
-$('finish').onclick=()=>{playing=false;time=5;render()};
+$('jump').onclick=()=>jumpTo(compare?3:entry(+$('drag').value).angle/tau);
+$('finish').onclick=()=>jumpTo(stop);
+$('next').onclick=()=>jumpTo(Math.min(...particles.map(([k])=>total(entry(k))).filter(t=>t>time),stop));
+for(const id of ['compare','real'])$(id).onclick=()=>{
+ if(compare===(id==='compare'))return;
+ compare=id==='compare';$('rate').value='1×';start();
+};
 function render(){
  const l=+$('drag').value,main=sample(l),{angle:a,v}=main,compact=canvas.clientWidth<520;
- const series=returning?[[.025,"#c4d9ff"],...comparisons.slice(0,7)]:comparisons;
  const ox=330,oy=437,s=191,X=x=>ox+x*s,Y=y=>oy-y*s;
  ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle='#071827';ctx.fillRect(0,0,720,500);
  function line(x,y,u,w,c,width=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,w);ctx.strokeStyle=c;ctx.lineWidth=width;ctx.stroke()}
@@ -160,12 +258,12 @@ function render(){
  function trail(k,c,active){
   const t=sample(k),p=t.p;
   ctx.beginPath();ctx.moveTo(ox,oy);
-  const last=Math.min(t.angle,k?10/k:tau);
+  const last=Math.min(t.angle,k&&!returning?10/k:tau);
   for(let j=1,N=Math.max(1,Math.ceil(last*50));j<=N;j++){
    const [x,y]=pos(k,last*j/N);ctx.lineTo(X(x),Y(y))}
-  if(p&&time>=3)ctx.lineTo(X(t.x),Y(t.y));
+  if(p&&t.inside)ctx.lineTo(X(t.x),Y(t.y));
   ctx.lineWidth=active?3.5:2;ctx.strokeStyle=c;ctx.shadowBlur=active?12:3;ctx.shadowColor=c;ctx.stroke();ctx.shadowBlur=0;
-  if(p&&$('locus').checked&&time>=3){
+  if(p&&$('locus').checked&&t.inside){
    dot(X(p.x),Y(p.y),c,active?5:3);
    if(active){
     const side=p.x<0?-1:1;
@@ -176,10 +274,10 @@ function render(){
   }
   if(!active)dot(X(t.x),Y(t.y),c,3.6)
  }
- if($('multi').checked)for(let [k,c] of series)if(Math.abs(l-k)>.002)trail(k,c,false);
+ for(const [k,c] of particles.slice(1))trail(k,c,false);
  if(!returning&&$('locus').checked){
   ctx.setLineDash([5,6]);ctx.beginPath();ctx.arc(ox,Y(.5),s/2,-Math.PI/2,Math.PI/2);ctx.lineWidth=2.2;ctx.strokeStyle=gold;ctx.stroke();ctx.setLineDash([]);
-  for(let [k,c] of series)if($('multi').checked)dot(X(k/(1+k*k)),Y(1/(1+k*k)),c,4,false);
+  for(const [k,c] of particles.slice(1))dot(X(k/(1+k*k)),Y(1/(1+k*k)),c,4,false);
   text('○  极限位置',516,39,gold);
  }
  trail(l,mint,true);dot(ox,oy,'white',4);
@@ -188,36 +286,63 @@ function render(){
   const u=X(l/(1+l*l)),w=Y(1/(1+l*l));dot(u,w,gold,10,false);
   line(u+10,w,535,w,gold);text('P∞',543,w+6,gold,20);
  }
- if($('vector').checked&&v>.07&&!(returning&&time>=5)){
+ if($('vector').checked&&v>.07&&!main.done){
  const b=px+64*v*Math.cos(a),d=py-64*v*Math.sin(a);
  line(px,py,b,d,mint,3);
  for(let h of [-.42,.42])line(b,d,b-Math.min(10,40*v)*Math.cos(a+h),d+Math.min(10,40*v)*Math.sin(a+h),mint,3);
  }
  ctx.shadowBlur=19;ctx.shadowColor=mint;dot(px,py,mint,7);ctx.shadowBlur=0;dot(px,py,'#fff',4);
  text('●  λ = '+l.toFixed(2),30,484,mint,16);
- text(returning?(time<3?'受阻偏转':time===3?'进入圆内':time<5?'匀速返回':'回到 O'):l?'趋近极限位置':'匀速圆周运动',compact?485:545,482,gold,16);
- $('seek').value=time;$('clock').value=main.elapsed.toFixed(2)+' T';$('speed').textContent=v<.0005?'< 0.001':v.toFixed(3);
+ const phase=t=>t.done?'已返回':t.inside?'匀速返回':'受阻偏转';
+ text(returning?phase(main):l?'趋近极限位置':'匀速圆周运动',compact?480:545,482,gold,16);
+ const aligned=returning&&compare;
+ $('seek').value=100000*(stop>5?Math.log1p(time)/Math.log1p(stop):time/stop);
+ $('clock').value=aligned?(20*time).toFixed(1)+'%':fmt(time)+' T';
+ $('seek').setAttribute('aria-valuetext',$('clock').value);
+ $('speed').textContent=speedText(v);
+ $('progressNote').textContent=returning?(aligned?'主粒子用时 '+fmt(main.elapsed)+' T':''):'1× 时 5 秒播放 1 T';
  $('angle').textContent=Math.round(360*a/tau)+'°';$('value').value=l.toFixed(2);
  $('end').textContent=l?'('+ (l/(1+l*l)).toFixed(3)+' , '+(1/(1+l*l)).toFixed(3)+')':'无极限位置';
  $('hint').textContent=!l?'无阻力时一直做匀速圆周运动。':l===1?'阻力与磁力等大，极限位置最靠右。':'调到 λ = 1，观察极限位置的横坐标。';
  if(returning){
   const p=main.p;
   $('end').textContent='('+p.x.toFixed(3)+' , '+p.y.toFixed(3)+')';
-  $('hint').textContent='入圆 '+(p.angle/tau).toFixed(3)+' T　返回 '+((p.angle+p.flight)/tau).toFixed(3)+' T';
- }
- $('play').textContent=playing?'暂停':time>=5?'再播':'播放';
+  $('hint').textContent='入圆 '+fmt(p.angle/tau)+' T　返回 '+fmt(total(p))+' T';
+  let returned=0;
+  particles.forEach(([k],i)=>{
+   const t=i?sample(k):main,cells=$('rows').rows[i].cells;
+   if(t.done)returned++;
+   const label=phase(t),speed=speedText(t.v);
+   if(cells[1].textContent!==label)cells[1].textContent=label;
+   if(cells[2].textContent!==speed)cells[2].textContent=speed;
+  });
+  if(!compare)$('progressNote').textContent='已返回 '+returned+' / '+particles.length;
+  $('next').disabled=time>=stop;
+  $('speed').previousElementSibling.textContent=main.done?'抵达速率 v/v₀':'当前速率 v/v₀';
+ }else $('speed').previousElementSibling.textContent='当前速率 v/v₀';
+ $('play').textContent=playing?'暂停':time>=stop?'再播':'播放';
  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===l)));
 }
 function frame(now){
- if(playing){time=Math.min(5,time+Math.min(60,now-previous)/(returning?1750:4000));if(time>=5)playing=false;render()}
- previous=now;requestAnimationFrame(frame)
+ if(playing){
+  const delta=Math.max(0,Math.min(100,now-previous))*parseFloat($('rate').value);
+  time=Math.min(stop,time+delta/(returning&&compare?1750:5000));
+  if(time>=stop)playing=false;
+  render();
+ }
+ previous=now;requestAnimationFrame(frame);
 }
-$('play').onclick=()=>{if(time>=5)time=0;playing=!playing;render()};
-$('reset').onclick=()=>{time=0;playing=true;render()};
-$('seek').oninput=e=>{time=+e.target.value;playing=false;render()};
-$('drag').oninput=render;
-document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('drag').value=b.dataset.k;render()});
-for(const id of ['multi','locus','vector'])$(id).onchange=render;
-window.addEventListener('resize',render);setMode(new URLSearchParams(location.search).get("mode")==="return"?"return":"limit");requestAnimationFrame(frame);
+$('play').onclick=()=>{if(time>=stop)time=0;playing=!playing;previous=performance.now();render()};
+$('reset').onclick=()=>start();
+$('seek').oninput=e=>{
+ const f=+e.target.value/100000;
+ jumpTo(f>=1?stop:stop>5?Math.expm1(f*Math.log1p(stop)):stop*f);
+};
+function recalc(){const run=playing;configure();time=Math.min(time,stop);playing=run&&time<stop;render()}
+$('drag').oninput=recalc;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('drag').value=b.dataset.k;recalc()});
+$('multi').onchange=recalc;
+for(const id of ['locus','vector'])$(id).onchange=render;
+window.addEventListener('resize',render);setMode(new URLSearchParams(location.search).get("mode")==="limit"?"limit":"return");requestAnimationFrame(frame);
 </script>
 </body></html>
