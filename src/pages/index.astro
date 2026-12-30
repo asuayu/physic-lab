@@ -366,7 +366,7 @@ const structuredData = {
                 <input id="experiment-search" type="search" maxlength="120" placeholder="例如：干涉、粒子、圆周运动" autocomplete="off" aria-controls="gallery daily-gallery" />
                 <button id="clear-filters" type="button">清除筛选</button>
             </div>
-            <p class="result-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">共 {animations.length} 个实验与工具</p>
+            <p class="result-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">共 {animations.filter(anim => anim.categoryId !== 'math').length} 个实验与工具</p>
         </section>
 
         <!-- 横向分类栏 -->
@@ -442,6 +442,7 @@ const structuredData = {
                             class="card anim-card"
                             target="_blank"
                             rel="noopener noreferrer"
+                            hidden={anim.categoryId === 'math'}
                             data-category={anim.categoryId}
                             data-search={`${anim.title} ${anim.desc} ${anim.categoryName}${anim.has3d ? ' 3D 三维' : ''}`}
                             style={`border-top: 3px solid ${anim.categoryColor};`}
@@ -512,8 +513,11 @@ const structuredData = {
             function applyFilters(updateUrl = false) {
                 const terms = search.value.trim().toLocaleLowerCase('zh-CN').split(/\s+/).filter(Boolean);
                 let visibleCount = 0;
+                let totalCount = 0;
                 cards.forEach((card) => {
-                    const matches = (category === 'all' || card.dataset.category === category)
+                    const inCategory = category === 'all' ? card.dataset.category !== 'math' : card.dataset.category === category;
+                    if (inCategory) totalCount++;
+                    const matches = inCategory
                         && terms.every((term) => (card.dataset.search || '').toLocaleLowerCase('zh-CN').includes(term));
                     card.hidden = !matches;
                     if (matches) visibleCount++;
@@ -525,7 +529,7 @@ const structuredData = {
                 });
                 const exhibitCount = filterDaily(terms);
                 emptyState.hidden = visibleCount + exhibitCount > 0;
-                count.textContent = `显示 ${visibleCount} / ${cards.length} 个实验与工具`
+                count.textContent = `显示 ${visibleCount} / ${totalCount} 个实验与工具`
                     + (category === "community-tools" && exhibitCount ? `，${exhibitCount} 个每日互动` : "");
                 if (updateUrl) {
                     const url = new URL(location.href);
